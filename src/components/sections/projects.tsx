@@ -7,7 +7,12 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/shared/motion";
+import {
+  FadeIn,
+  HoverLift,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/shared/motion";
 import { TechBadge } from "@/components/shared/tech-badge";
 import { projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
@@ -33,9 +38,10 @@ export function ProjectsSection() {
         <StaggerContainer className="grid gap-6 lg:grid-cols-3">
           {projects.map((project) => (
             <StaggerItem key={project.id}>
+              <HoverLift>
               <Card
                 className={cn(
-                  "group h-full border-border/80 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl",
+                  "group h-full border-border/80 bg-card shadow-sm transition-all duration-300 hover:shadow-xl",
                   accentStyles[project.accent]
                 )}
               >
@@ -74,6 +80,7 @@ export function ProjectsSection() {
                   </div>
                 </CardContent>
               </Card>
+              </HoverLift>
             </StaggerItem>
           ))}
         </StaggerContainer>

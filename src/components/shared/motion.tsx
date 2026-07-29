@@ -64,6 +64,25 @@ export function StaggerContainer({
   );
 }
 
+export function HoverLift({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      className={cn("h-full", className)}
+      whileHover={{ y: -6 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ type: "spring", stiffness: 300, damping: 22 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
 export function StaggerItem({
   children,
   className,

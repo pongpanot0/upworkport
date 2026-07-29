@@ -1,5 +1,6 @@
 import { SectionHeading } from "@/components/shared/section-heading";
 import { FadeIn, StaggerContainer, StaggerItem } from "@/components/shared/motion";
+import { DrawLine } from "@/components/shared/motion-extras";
 import { processSteps } from "@/data/process";
 
 export function ProcessSection() {
@@ -15,7 +16,7 @@ export function ProcessSection() {
         </FadeIn>
 
         <StaggerContainer className="relative grid gap-6 md:grid-cols-5">
-          <div className="pointer-events-none absolute top-8 right-0 left-0 hidden h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent md:block" />
+          <DrawLine className="pointer-events-none absolute top-8 right-0 left-0 hidden h-px md:block" />
           {processSteps.map((item) => (
             <StaggerItem key={item.step} className="relative">
               <div className="flex flex-col items-start md:items-center md:text-center">
