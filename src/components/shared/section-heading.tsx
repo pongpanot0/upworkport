@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { AnimatedText } from "@/components/shared/motion-extras";
 
 type SectionHeadingProps = {
   eyebrow?: string;
@@ -35,14 +36,14 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2
+      <AnimatedText
+        as="h2"
+        text={title}
         className={cn(
           "text-3xl font-semibold tracking-tight text-balance sm:text-4xl",
           light ? "text-navy-foreground" : "text-foreground"
         )}
-      >
-        {title}
-      </h2>
+      />
       {description ? (
         <p
           className={cn(
