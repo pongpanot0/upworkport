@@ -1,4 +1,5 @@
 import { Navbar } from "@/components/layout/navbar";
+import { ScrollProgress } from "@/components/shared/motion-extras";
 import { Footer } from "@/components/layout/footer";
 import { HeroSection } from "@/components/sections/hero";
 import { ProjectsSection } from "@/components/sections/projects";
@@ -41,6 +42,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <ScrollProgress />
       <Navbar />
       <main>
         <HeroSection />

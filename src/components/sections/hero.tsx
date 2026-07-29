@@ -1,6 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import {
+  AnimatedText,
+  MouseTilt,
+  HeroScrollFade,
+} from "@/components/shared/motion-extras";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { TechBadge } from "@/components/shared/tech-badge";
@@ -83,6 +88,7 @@ function ProductIllustration() {
 }
 
 export function HeroSection() {
+  const reduce = useReducedMotion();
   return (
     <section
       id="hero"
@@ -90,9 +96,18 @@ export function HeroSection() {
     >
       <div className="pointer-events-none absolute inset-0 gradient-radial" />
       <div className="pointer-events-none absolute inset-0 grid-bg opacity-60" />
-      <div className="pointer-events-none absolute -top-24 right-0 size-[420px] rounded-full bg-primary/20 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 left-0 size-[320px] rounded-full bg-gold/10 blur-3xl" />
+      <motion.div
+        className="pointer-events-none absolute -top-24 right-0 size-[420px] rounded-full bg-primary/20 blur-3xl"
+        animate={reduce ? undefined : { x: [0, 30, 0], y: [0, 20, 0], scale: [1, 1.08, 1] }}
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="pointer-events-none absolute bottom-0 left-0 size-[320px] rounded-full bg-gold/10 blur-3xl"
+        animate={reduce ? undefined : { x: [0, -24, 0], y: [0, -16, 0], scale: [1, 1.12, 1] }}
+        transition={{ duration: 16, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+      />
 
+      <HeroScrollFade>
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <div>
           <motion.p
@@ -105,14 +120,13 @@ export function HeroSection() {
             {siteConfig.role}
           </motion.p>
 
-          <motion.h1
+          <AnimatedText
+            as="h1"
+            immediate
+            delay={0.05}
+            text={siteConfig.headline}
             className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-[3.25rem] lg:leading-[1.1]"
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.05 }}
-          >
-            {siteConfig.headline}
-          </motion.h1>
+          />
 
           <motion.p
             className="mt-5 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg"
@@ -170,9 +184,12 @@ export function HeroSection() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          <ProductIllustration />
+          <MouseTilt>
+            <ProductIllustration />
+          </MouseTilt>
         </motion.div>
       </div>
+      </HeroScrollFade>
     </section>
   );
 }
