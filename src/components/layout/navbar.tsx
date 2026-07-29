@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { siteConfig } from "@/data/site";
@@ -16,6 +17,27 @@ export function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const [active, setActive] = useState<string>("");
+
+  useEffect(() => {
+    const ids = siteConfig.nav
+      .map((n) => n.href.replace("#", ""))
+      .filter(Boolean);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px" }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -45,13 +67,25 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                "relative rounded-lg px-3 py-2 text-sm font-medium transition-colors",
                 scrolled
                   ? "text-muted-foreground hover:text-foreground"
-                  : "text-white/75 hover:text-white"
+                  : "text-white/75 hover:text-white",
+                active === item.href &&
+                  (scrolled ? "text-foreground" : "text-white")
               )}
             >
               {item.label}
+              {active === item.href ? (
+                <motion.span
+                  layoutId="nav-underline"
+                  className={cn(
+                    "absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full",
+                    scrolled ? "bg-primary" : "bg-gold"
+                  )}
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                />
+              ) : null}
             </a>
           ))}
         </nav>
