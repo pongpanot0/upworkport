@@ -1,14 +1,12 @@
 export const siteConfig = {
   name: "Pongpanot",
-  role: "Senior Full-stack Developer",
-  tagline:
-    "I build scalable SaaS platforms, business automation systems, and AI-powered applications.",
-  headline: "Building scalable SaaS platforms and AI-powered business solutions.",
+  role: "Senior Software Engineer",
+  tagline: "Whole products, one engineer: API, database, web, iOS and Android.",
+  headline: "Whole products, one engineer",
   subheadline:
-    "I help companies transform business workflows into reliable software products using modern full-stack technologies.",
+    "From the API and database to the web, iOS and Android apps.",
   about:
-    "I am a Full-stack Developer specializing in building business applications, SaaS platforms, and automation systems. I focus on creating maintainable architecture, scalable APIs, and user-friendly interfaces.",
-  contactCta: "Let's build your next software product.",
+    "I build and ship whole software products, from the API and database to the web, iOS and Android apps people use.",
   url: "https://pongpanot.dev",
   email: "pongpanot0@gmail.com",
   links: {
@@ -18,16 +16,8 @@ export const siteConfig = {
     email: "mailto:pongpanot0@gmail.com",
   },
   techBadges: ["Next.js", "NestJS", "TypeScript", "PostgreSQL", "AI"] as const,
-  nav: [
-    { label: "Projects", href: "#projects" },
-    { label: "Case Study", href: "#case-study" },
-    { label: "Skills", href: "#skills" },
-    { label: "About", href: "#about" },
-    { label: "Process", href: "#process" },
-    { label: "Contact", href: "#contact" },
-  ] as const,
   stats: [
-    { value: "5+", label: "Years Experience" },
+    { value: "4+", label: "Years" },
     { value: "20+", label: "Business Systems Built" },
     { value: "SaaS · ERP · AI", label: "Focus Areas" },
   ] as const,

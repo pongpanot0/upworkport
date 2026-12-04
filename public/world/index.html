@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-phase="intro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pongpanot Samarkkarn — Senior Software Engineer</title>
+  <meta name="description" content="Whole products, one engineer: API, database, web, iOS and Android.">
+  <link rel="canonical" href="https://pongpanot.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pongpanot Samarkkarn — Senior Software Engineer">
+  <meta property="og:description" content="Whole products, one engineer: API, database, web, iOS and Android.">
+  <meta property="og:url" content="https://pongpanot.dev/">
+  <meta property="og:image" content="https://pongpanot.dev/opengraph-image">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pongpanot Samarkkarn — Senior Software Engineer">
+  <meta name="twitter:description" content="Whole products, one engineer: API, database, web, iOS and Android.">
+  <meta name="twitter:image" content="https://pongpanot.dev/opengraph-image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Pongpanot Samarkkarn",
+      "jobTitle": "Senior Software Engineer",
+      "url": "https://pongpanot.dev/",
+      "email": "pongpanot0@gmail.com",
+      "sameAs": [
+        "https://www.upwork.com/freelancers/~01b60c7a556066862d",
+        "https://www.linkedin.com/in/pongpanot-samarkkarn-13000b212/",
+        "https://github.com/pongpanot0"
+      ]
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script type="importmap">
+    {"imports":{"three":"/world/vendor/three.module.js"}}
+  </script>
+  <script>
+    document.documentElement.dataset.board =
+      new URLSearchParams(location.search).get('board') === 'white' ? 'white' : 'black';
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff;
+      --ink: #0f0f0f;
+      --ink-2: #3a3a3a;
+      --muted: #5c5c5c;
+      --hair: #c9c9c6;
+      --hair-soft: #e4e3df;
+      --signal: #c41e16;
+      --red-ink: #a3170f;
+      --gutter: clamp(16px, 3.2vw, 52px);
+      --sans: "Schibsted Grotesk", Anuphan, system-ui, sans-serif;
+      --thai: Anuphan, "Schibsted Grotesk", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sheet-height: min(49%, 345px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html[data-lang="en"] .th, html[data-lang="th"] .en, [hidden] { display: none !important; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.55 var(--sans); }
+    html[data-lang="th"] body { font-family: var(--thai); line-height: 1.65; }
+    h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+    button, summary, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; }
+    summary, button { cursor: pointer; }
+    button, a { touch-action: manipulation; }
+    a { color: inherit; text-underline-offset: .18em; }
+    :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+    .strip :focus-visible, .panel-head :focus-visible { outline-color: white; }
+    .part { font: 500 12px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+    .strip {
+      position: relative; z-index: 3; min-height: 54px; padding: 6px var(--gutter);
+      display: flex; align-items: center; gap: 17px; background: var(--ink); color: var(--paper);
+    }
+    .strip > .part { font-size: 13px; white-space: nowrap; }
+    .strip-role { color: #d1d1d0; font-size: 13px; }
+    .strip-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+    .strip-control, .lang button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 34px;
+      padding: 0 11px; border: 1px solid #5a5a5a; background: transparent; color: inherit;
+      white-space: nowrap; text-decoration: none; font-size: 12px; font-weight: 700;
+    }
+    .strip-control:hover, .lang button:hover { background: #2b2b2b; }
+    .lang { display: flex; }
+    .lang button { min-width: 36px; padding: 0 6px; }
+    .lang button + button { border-left: 0; }
+    .lang button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+    .email { background: var(--signal); color: var(--paper); border-color: var(--signal); }
+    .email:hover { background: var(--red-ink); border-color: var(--red-ink); }
+    .directory summary { list-style: none; gap: 7px; }
+    .directory summary::-webkit-details-marker { display: none; }
+    .directory summary::after {
+      content: ""; width: 6px; height: 6px; border-right: 1px solid; border-bottom: 1px solid;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .directory[open] summary::after { transform: translateY(1px) rotate(225deg); }
+    .directory-sheet {
+      position: absolute; z-index: 3; right: var(--gutter); top: calc(100% - 1px);
+      width: min(345px, calc(100vw - 2 * var(--gutter))); max-height: min(70dvh, 565px); overflow: auto;
+      color: var(--ink); background: var(--paper); border: 1px solid var(--ink);
+    }
+    .directory ol { padding: 0; list-style: none; }
+    .directory li + li { border-top: 1px solid var(--hair-soft); }
+    .directory li a {
+      display: grid; grid-template-columns: 37px 1fr; align-items: center;
+      min-height: 42px; padding: 9px 13px; text-decoration: none; font-weight: 700; font-size: 14px;
+    }
+    .directory li a:hover, .directory li a[aria-current] { background: var(--hair-soft); }
+    .directory li a:focus-visible { outline-color: var(--signal); outline-offset: -3px; }
+    .directory .part { color: var(--muted); }
+    .overview {
+      width: 100%; min-height: 42px; padding: 8px 13px;
+      text-align: left; font-weight: 700; font-size: 13px;
+      background: var(--paper); border: 0; border-top: 1px solid var(--hair);
+    }
+    .overview:hover { background: var(--hair-soft); }
+    .overview:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+
+    html, body { height: 100%; overflow: hidden; }
+    :root { --strip-height: 54px; }
+    .strip { position: absolute; inset: 0 0 auto; }
+    .page { height: 100vh; height: 100dvh; }
+    .mast {
+      position: absolute; z-index: 2; top: calc(var(--strip-height) + 18px); left: var(--gutter);
+      pointer-events: none; transition: opacity .18s ease-out;
+    }
+    .mast h1 {
+      font: 800 clamp(26px, 3.1vw, 46px)/1 var(--sans);
+      letter-spacing: -.052em;
+    }
+    .mast p { margin-top: 5px; font-size: clamp(13px, 1.1vw, 16px); font-weight: 600; color: var(--ink-2); }
+    html[data-following] .mast { opacity: 0; transition: none; }
+    .figure, .stage { height: 100%; }
+    .stage { position: relative; isolation: isolate; overflow: hidden; background: #ecebe7; }
+    .stage canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+    .stage canvas:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+    .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { flex-shrink: 0; }
+    .caption {
+      position: absolute; z-index: 1; right: var(--gutter); bottom: 10px;
+      padding: 6px 9px; background: #fffffff0; border: 1px solid var(--hair);
+      color: var(--ink-2); font-size: 12px; pointer-events: none;
+    }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; justify-content: end; gap: 5px 8px; }
+    .controls kbd {
+      display: inline-block; padding: 1px 5px; border: 1px solid var(--hair);
+      font: 700 11px/1.5 var(--sans); color: var(--ink); white-space: nowrap;
+    }
+    .touch-hint { display: none; }
+
+    .panel {
+      position: absolute; z-index: 2; right: 14px; top: calc(var(--strip-height) + 14px);
+      width: min(460px, 46%); max-height: calc(100% - var(--strip-height) - 74px);
+      display: flex; flex-direction: column;
+      background: var(--paper); border: 1px solid var(--ink);
+      transform: translateX(calc(100% + 16px)); opacity: 0; visibility: hidden;
+      transition: transform .24s cubic-bezier(.2,.75,.22,1), opacity .2s, visibility 0s linear .24s;
+    }
+    .panel[data-open] {
+      transform: translateX(0); opacity: 1; visibility: visible; transition-delay: 0s;
+    }
+    .panel-head {
+      background: var(--ink); color: var(--paper); display: flex;
+      align-items: center; justify-content: space-between; padding-left: 12px; gap: 9px;
+    }
+    .panel-head h2 {
+      display: flex; align-items: center; gap: 9px; min-width: 0;
+      font-size: 16px; font-weight: 800; line-height: 1.28;
+    }
+    .panel-head small { color: #c9c9c6; }
+    .panel-head button, .panel-head, .panel-footer { flex-shrink: 0; }
+    .panel-head button {
+      align-self: stretch; width: 43px; min-height: 42px; font-size: 24px; line-height: 1;
+      color: white; background: transparent; border: 0; border-left: 1px solid #5a5a5a;
+    }
+    .panel-head button:hover { background: #2b2b2b; }
+    .panel-head button:focus-visible { outline-offset: -4px; }
+    .panel-content { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+    .panel-footer {
+      display: grid; grid-template-columns: auto minmax(70px, auto) minmax(0, 1fr);
+      align-items: center; gap: 7px; padding: 5px 10px;
+      border-top: 1px solid var(--ink); background: var(--paper);
+    }
+    .panel-footer .step {
+      padding: 0 3px; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .panel-footer button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      min-height: 40px; padding: 5px 7px; font-size: 13px; font-weight: 750;
+      background: transparent; border: 1px solid transparent; line-height: 1.25;
+    }
+    .panel-footer button svg { flex: none; }
+    .panel-footer button:enabled:hover { border-color: var(--ink); }
+    .panel-footer button:disabled { color: var(--muted); cursor: default; }
+    .panel-footer #panel-next { justify-self: end; text-align: right; }
+    .tour-control {
+      position: absolute; z-index: 2; left: var(--gutter); bottom: 10px; min-height: 40px;
+      padding: 6px 11px; border: 1px solid var(--ink); background: var(--paper);
+      font-size: 13px; font-weight: 650;
+    }
+    .tour-control:hover { background: var(--hair-soft); }
+    .tour-divider { margin-inline: 3px; }
+    .tour-resume strong { text-decoration: underline; text-underline-offset: .18em; }
+    .tour-control[data-state="paused"] .tour-pause,
+    .tour-control:not([data-state="paused"]) .tour-resume { display: none; }
+    .station { padding: 15px 16px 17px; }
+    .shots { margin: 14px 0 0; padding: 0 0 6px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--ink) transparent; }
+    .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; }
+    .shots a { display: block; border: 1px solid var(--ink); background: var(--hair-soft, #e4e3df); line-height: 0; }
+    .shots a:hover, .shots a:focus-visible { border-color: var(--red, #c41e16); }
+    .shots img { display: block; height: 220px; width: auto; max-width: none; }
+    .shots figure.desktop img { height: 200px; }
+    .shots figcaption { font-size: 11.5px; line-height: 1.4; color: var(--muted); margin-top: 6px; width: 0; min-width: 100%; }
+    .station-action .ext, .ext { vertical-align: -1px; margin-left: 4px; }
+    .station h3 { font-size: 21px; font-weight: 800; letter-spacing: -.025em; line-height: 1.22; }
+    html[data-lang="th"] .station h3 { letter-spacing: 0; }
+    .station > p { margin-top: 7px; color: var(--ink-2); }
+    .station > p:first-child { margin-top: 0; }
+    .station .pitch { font-size: 16px; line-height: 1.42; font-weight: 750; }
+    .station .proof { font-size: 13px; color: var(--muted); }
+    .station .subhead { margin-top: 16px; font-size: 16px; }
+    .status { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .live-link { color: var(--red-ink); font-weight: 800; }
+    .side-build { border-top: 1px solid var(--hair); margin-top: 13px; padding-top: 11px; }
+    .side-build h3 { font-size: 16px; }
+    .side-build p { margin-top: 5px; color: var(--ink-2); font-size: 14px; }
+    .background-list { padding-left: 19px; margin-top: 7px; font-size: 13px; }
+    .availability { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; padding: 0; font-size: 13px; }
+    .availability strong { color: var(--red-ink); }
+    #contact > p { font-size: 14px; line-height: 1.45; }
+    .specs { margin-top: 14px; border-top: 1px solid var(--hair); }
+    .specs > div { display: grid; grid-template-columns: 91px minmax(0, 1fr); gap: 9px; border-bottom: 1px solid var(--hair); padding: 8px 0; }
+    .specs dt { font-weight: 700; }
+    .specs dd, .roles p { color: var(--ink-2); }
+    .specs, .roles { font-size: 13px; }
+    .roles { list-style: none; padding: 0; margin-top: 14px; border-top: 1px solid var(--hair); }
+    .roles li { border-bottom: 1px solid var(--hair); padding: 8px 0; }
+    .roles time, .roles .company { display: block; color: var(--muted); font-size: 12px; }
+    .roles h4 { font-size: 15px; line-height: 1.35; }
+    .roles p { margin-top: 4px; }
+    .station-action {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px;
+      margin-top: 15px; padding: 7px 12px; border: 1px solid var(--ink); text-decoration: none; font-weight: 800;
+    }
+    .station-action:not(.email):hover, .station-action.primary {
+      background: var(--ink); color: var(--paper);
+    }
+    .station-action.primary:hover { background: var(--ink-2); }
+    .start-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .start-actions .station-action { font-size: 13px; margin-top: 10px; }
+    .station-action.email { font-size: 16px; width: 100%; border-color: var(--signal); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-weight: 700; font-size: 13px; }
+
+    .joystick {
+      display: none; position: absolute; z-index: 1; left: 15px; bottom: 16px; width: 86px; height: 86px;
+      border: 1px solid var(--hair); border-radius: 50%; background: #ffffffe8; touch-action: none; user-select: none;
+    }
+    .joystick::before, .joystick::after { position: absolute; content: ""; background: var(--hair); pointer-events: none; }
+    .joystick::before { left: 50%; top: 7px; bottom: 7px; width: 1px; }
+    .joystick::after { top: 50%; left: 7px; right: 7px; height: 1px; }
+    .joystick i {
+      position: absolute; z-index: 1; top: 50%; left: 50%; width: 34px; height: 34px; background: var(--ink);
+      border: 2px solid var(--paper); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+    }
+    .fallback { position: absolute; inset: 0; display: grid; place-content: center; padding: 22px; text-align: center; }
+    .fallback a { font-weight: 800; }
+    .stage[data-unavailable] canvas, .stage[data-unavailable] .joystick { display: none; }
+
+    @media (pointer: coarse) {
+      .joystick { display: block; }
+      .desktop-hint { display: none; }
+      .touch-hint { display: inline; }
+    }
+    @media (max-width: 759px) {
+      :root { --strip-height: 52px; }
+      .strip { min-height: 52px; gap: 8px; padding-block: 4px; }
+      .strip-role { display: none; }
+      .strip-controls { gap: 6px; }
+      .strip-control, .lang button { min-height: 38px; padding-inline: 7px; }
+      .lang button { min-width: 33px; }
+      .mast { top: calc(var(--strip-height) + 12px); right: var(--gutter); }
+      .mast h1 { font-size: clamp(24px, 7.4vw, 34px); }
+      .mast p { margin-top: 4px; }
+      .panel {
+        top: auto; right: 0; bottom: 0; left: 0; width: auto; max-height: var(--sheet-height);
+        border-inline: 0; border-bottom: 0; transform: translateY(calc(100% + 1px));
+      }
+      .stage:has(.panel[data-open]) .joystick:not([data-dragging]) { bottom: calc(var(--panel-offset, var(--sheet-height)) + 9px); }
+      .joystick { display: block; left: 9px; bottom: 9px; width: 75px; height: 75px; }
+      .tour-control { left: auto; right: var(--gutter); bottom: auto; top: calc(var(--strip-height) + 8px); }
+      .figure:has(.panel[data-open]) .caption { display: none; }
+      .desktop-hint { display: none; }
+      .touch-hint { display: inline; }
+      .station { padding: 12px 14px 14px; }
+    }
+    @media (max-width: 365px) {
+      .strip { padding-inline: 10px; }
+      .strip-control, .lang button { padding-inline: 5px; }
+      .strip-controls { gap: 4px; }
+      .start-actions .station-action { padding-inline: 9px; }
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    html:not([data-phase="ready"]) :is(.strip, .mast, .caption, .joystick) { opacity: 0; pointer-events: none; }
+    html[data-animated-ready] :is(.strip, .caption, .joystick) { transition: opacity .4s ease-out; }
+    html[data-animated-ready] .strip:focus-within { transition: none; }
+    html[data-phase="intro"] .stage { touch-action: none; }
+    .intro-trigger {
+      position: absolute; z-index: 2; left: 50%; bottom: calc(clamp(24px, 6vh, 56px) + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 14px 26px;
+      border: 1px solid var(--ink); border-radius: 0; background: var(--ink); color: var(--paper);
+      font-size: 16px; line-height: 1.25; font-weight: 800; white-space: nowrap; transition: opacity .22s ease-out;
+    }
+    .intro-trigger:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px; box-shadow: 0 0 0 5px var(--ink); }
+    html:not([data-phase="intro"]) .intro-trigger { opacity: 0; pointer-events: none; }
+
+    html[data-board="black"] {
+      --board-page: #0c0c0d;
+      --board-text: #f2f0ea;
+      --board-secondary: #cac8c2;
+      --board-control: #17181a;
+      --board-keycap: #2a2c30;
+      --board-control-line: #797b80;
+    }
+    html[data-board="black"] :is(body, .stage) { background: var(--board-page); }
+    html[data-board="black"] :is(.mast, .fallback) { color: var(--board-text); }
+    html[data-board="black"] :is(.mast p, .caption) { color: var(--board-secondary); }
+    html[data-board="black"] :is(.caption, .joystick) {
+      background: var(--board-control); border-color: var(--board-control-line);
+    }
+    html[data-board="black"] .controls kbd {
+      color: var(--board-text); background: var(--board-keycap); border-color: var(--board-control-line);
+    }
+    html[data-board="black"] .joystick::before,
+    html[data-board="black"] .joystick::after { background: var(--board-control-line); }
+    html[data-board="black"] .joystick i { background: var(--board-secondary); border-color: var(--board-page); }
+    html[data-board="black"] .intro-trigger { border-color: var(--board-control-line); }
+    html[data-board="black"] :is(.stage canvas, .tour-control):focus-visible { outline-color: var(--board-text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
+    <symbol id="mail-icon" viewBox="0 0 20 20">
+      <rect x="2" y="4.5" width="16" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="m2.5 5.5 7.5 5.3 7.5-5.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+  </svg>
+  <header class="strip" inert>
+    <span class="part">PS-2022</span>
+    <span class="strip-role"><span class="en">Senior Software Engineer</span><span class="th">วิศวกรซอฟต์แวร์อาวุโส</span></span>
+    <div class="strip-controls">
+      <details class="directory" id="directory">
+        <summary class="strip-control"><span class="en">Stations</span><span class="th">สถานี</span></summary>
+        <div class="directory-sheet">
+          <ol>
+            <li><a href="#start"><span class="part">P1</span><span data-name><span class="en">Start</span><span class="th">จุดเริ่มต้น</span></span></a></li>
+            <li><a href="#samnuan"><span class="part">U1</span><span data-name>Samnuan</span></a></li>
+            <li><a href="#golfmigo"><span class="part">U2</span><span data-name>GolfMigo</span></a></li>
+            <li><a href="#also-built"><span class="part">U3</span><span data-name><span class="en">Also built</span><span class="th">งานอื่น ๆ</span></span></a></li>
+            <li><a href="#track-record"><span class="part">U4</span><span data-name><span class="en">Track record</span><span class="th">ประวัติการทำงาน</span></span></a></li>
+            <li><a href="#contact"><span class="part">J1</span><span data-name><span class="en">Start a project</span><span class="th">เริ่มโปรเจกต์</span></span></a></li>
+          </ol>
+          <button type="button" id="overview" class="overview"><span class="en">Board overview</span><span class="th">ดูแผงวงจรทั้งหมด</span></button>
+        </div>
+      </details>
+      <a class="strip-control" id="cv-link" href="/cv.html"><span class="en">Read the CV</span><span class="th">อ่านประวัติ</span></a>
+      <div class="lang" id="language" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="th" aria-pressed="false">TH</button>
+      </div>
+      <a class="strip-control email" href="mailto:pongpanot0@gmail.com?subject=Project%20enquiry"><span class="en">Email</span><span class="th">อีเมล</span></a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="mast" aria-labelledby="name">
+      <h1 id="name" lang="en">Pongpanot Samarkkarn</h1>
+      <p><span class="en">Senior Software Engineer</span><span class="th">วิศวกรซอฟต์แวร์อาวุโส</span></p>
+    </section>
+
+    <figure class="figure">
+      <div class="stage" id="stage">
+        <canvas id="board" tabindex="-1" aria-label="Drivable circuit board" aria-describedby="board-controls"></canvas>
+        <button class="intro-trigger" id="see-more" type="button" aria-describedby="intro-pitch" hidden><span class="en">See what I've shipped</span><span class="th">ดูงานที่ทำเสร็จจริง</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button>
+        <p class="sr-only" id="intro-pitch"><span class="en">Whole products, one engineer:<br>API, database, web, iOS and Android.</span><span class="th">ผมพัฒนาโปรดักต์ครบวงจรด้วยตัวคนเดียว<br>ตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android</span></p>
+        <button id="tour-control" class="tour-control" type="button" data-tour-control hidden>
+          <span class="tour-pause"><span class="en">Pause tour</span><span class="th">พักทัวร์</span></span>
+          <span class="tour-resume"><span><span class="en">Tour paused</span><span class="th">พักทัวร์แล้ว</span></span><span class="tour-divider" aria-hidden="true"> · </span><strong><span class="en">Resume</span><span class="th">ชมต่อ</span></strong></span>
+        </button>
+        <div class="joystick" id="joystick" aria-hidden="true" inert><i></i></div>
+        <div class="fallback" id="fallback" hidden>
+          <p><span class="en">The 3D circuit board is unavailable.</span><span class="th">ไม่สามารถเปิดแผงวงจร 3 มิติได้</span></p>
+          <p><a class="cv-fallback" href="/cv.html"><span class="en">Read the CV</span><span class="th">อ่านประวัติ</span></a></p>
+        </div>
+        <noscript><div class="fallback"><p>Enable JavaScript to drive the board, or <a href="/cv.html">read the CV</a>.</p></div></noscript>
+
+        <aside class="panel" id="station-panel" aria-labelledby="panel-title" inert>
+          <div class="panel-head">
+            <h2 id="panel-title" tabindex="-1"><span id="panel-name"></span><small class="part" id="panel-code"></small></h2>
+            <button id="close-panel" type="button" aria-label="Close station"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
+          </div>
+          <div class="panel-content" id="station-content">
+            <section class="station" id="start" hidden>
+              <h3 lang="en">Pongpanot Samarkkarn</h3>
+              <p class="pitch"><span class="en">Whole products, one engineer:<br>API, database, web, iOS and Android.</span><span class="th">ผมพัฒนาโปรดักต์ครบวงจรด้วยตัวคนเดียว<br>ตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android</span></p>
+              <p class="proof"><span class="en">4+ years · live SaaS at samnuan.com · iOS + Android app in store testing · Bangkok, UTC+7</span><span class="th">ประสบการณ์ 4+ ปี · SaaS ใช้งานจริงที่ samnuan.com · แอป iOS และ Android อยู่ระหว่างทดสอบบนสโตร์ · กรุงเทพฯ UTC+7</span></p>
+              <div class="start-actions">
+                <button class="station-action primary" id="start-tour" type="button" data-tour-control><span class="en">Take the 60-second tour</span><span class="th">ชมผลงานใน 60 วินาที</span></button>
+                <a class="station-action" href="mailto:pongpanot0@gmail.com?subject=Project%20enquiry"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#mail-icon"/></svg><span class="en">Email me</span><span class="th">ส่งอีเมลถึงผม</span></a>
+              </div>
+            </section>
+
+            <section class="station" id="samnuan" hidden>
+              <a class="live-link" href="https://samnuan.com"><span class="en">Live · samnuan.com</span><span class="th">ใช้งานจริง · samnuan.com</span><svg class="ext" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5 11l6-6M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+              <p><span class="en">Case and office management SaaS for Thai law firms, with a web app, client portal and mobile app. Built solo, June to November 2026.</span><span class="th">ระบบบริหารคดีและสำนักงานสำหรับสำนักงานกฎหมายไทย มีเว็บแอป พอร์ทัลลูกความ และแอปมือถือ พัฒนาคนเดียวช่วง มิ.ย.–พ.ย. 2026</span></p>
+              <dl class="specs">
+                <div><dt><span class="en">Workflow</span><span class="th">การทำงาน</span></dt><dd><span class="en">Court deadlines, fee calculations, Thai tax invoices, Stripe subscriptions and client updates over LINE.</span><span class="th">คำนวณกำหนดและค่าธรรมเนียมศาล ออกใบแจ้งหนี้ตามภาษีไทย รับค่าสมาชิกผ่าน Stripe และแจ้งลูกความผ่าน LINE</span></dd></div>
+                <div><dt><span class="en">Stack</span><span class="th">เทคโนโลยี</span></dt><dd>Next.js 15, NestJS 11, Prisma, PostgreSQL 16, Expo, Stripe</dd></div>
+              </dl>
+            </section>
+
+            <section class="station" id="golfmigo" hidden>
+              <span class="status"><span class="en">Beta · iOS + Android</span><span class="th">เบตา · iOS + Android</span></span>
+              <p><span class="en">A golf launch monitor that uses one phone to measure ball speed and launch angle from a swing video. In TestFlight and Google Play testing.</span><span class="th">แอปวัดความเร็วและมุมออกตัวของลูกกอล์ฟจากวิดีโอวงสวิงบนมือถือเครื่องเดียว กำลังทดสอบบน TestFlight และ Google Play</span></p>
+              <dl class="specs">
+                <div><dt><span class="en">Vision</span><span class="th">ประมวลผลภาพ</span></dt><dd><span class="en">Shared C++17 core for 240 fps ball detection, rolling-shutter correction and ball-flight physics.</span><span class="th">แกน C++17 ที่ใช้ร่วมกันสองแพลตฟอร์ม จับลูกจากวิดีโอ 240 fps แก้ภาพเพี้ยนจาก rolling shutter และคำนวณวิถีลูก</span></dd></div>
+                <div><dt><span class="en">Stack</span><span class="th">เทคโนโลยี</span></dt><dd>C++17, Swift, Kotlin, Apple Vision, MediaPipe, Supabase</dd></div>
+              </dl>
+            </section>
+
+            <section class="station" id="also-built" hidden>
+              <p><span class="en">Side builds and explorations</span><span class="th">โปรเจกต์ที่ทำควบคู่และงานทดลอง</span></p>
+              <article class="side-build" id="business-ops">
+                <h3>Business Operations SaaS</h3>
+                <span class="status"><span class="en">Reference design</span><span class="th">เคสตัวอย่าง</span></span>
+                <p><span class="en">Multi-tenant workspace for distributors with several branches, covering customers, catalog, stock, orders and approvals.</span><span class="th">ระบบหลายผู้เช่าสำหรับธุรกิจจัดจำหน่ายหลายสาขา ครอบคลุมลูกค้า แค็ตตาล็อก สต็อก ออเดอร์ และการอนุมัติ</span></p>
+              </article>
+              <article class="side-build" id="medremind">
+                <h3>medremind</h3>
+                <span class="status"><span class="en">In development</span><span class="th">กำลังพัฒนา</span></span>
+                <p><span class="en">Medicine reminders for older parents. AI reads printed or handwritten Thai medicine envelopes into a schedule the family confirms.</span><span class="th">แอปเตือนกินยาสำหรับพ่อแม่สูงวัย AI อ่านซองยาภาษาไทยทั้งแบบพิมพ์และเขียนมือ แล้วจัดตารางให้ครอบครัวตรวจและยืนยัน</span></p>
+              </article>
+              <article class="side-build" id="introverthubs">
+                <h3>IntrovertHubs</h3>
+                <span class="status"><span class="en">Prototype</span><span class="th">ต้นแบบ</span></span>
+                <p><span class="en">A project hub for small product teams. It reads docs, GitHub and Figma to show which tasks are ready to start.</span><span class="th">ศูนย์รวมงานของทีมโปรดักต์ขนาดเล็ก อ่านเอกสาร GitHub และ Figma เพื่อแสดงว่างานไหนพร้อมเริ่ม</span></p>
+              </article>
+              <article class="side-build" id="tender">
+                <h3>Tender Intelligence</h3>
+                <span class="status"><span class="en">Prototype</span><span class="th">ต้นแบบ</span></span>
+                <p><span class="en">Finds procurement tenders. Background workers fetch, parse and version each tender, then publish it through a REST API.</span><span class="th">ค้นหางานประมูลจัดซื้อจัดจ้าง โดยมี worker ดึงข้อมูล แยกรายละเอียด เก็บแต่ละเวอร์ชัน และเผยแพร่ผ่าน REST API</span></p>
+              </article>
+            </section>
+
+            <section class="station" id="track-record" hidden>
+              <p class="proof"><span class="en">4+ years · in service since May 2022</span><span class="th">ประสบการณ์ 4+ ปี · ทำงานสายซอฟต์แวร์ตั้งแต่ พ.ค. 2022</span></p>
+              <h3 class="subhead" id="experience"><span class="en">Experience</span><span class="th">ประสบการณ์</span></h3>
+              <ul class="roles">
+                <li>
+                  <time datetime="2026-05"><span class="en">May 2026 – now</span><span class="th">พ.ค. 2026 – ปัจจุบัน</span></time>
+                  <h4><span class="en">Senior Software Engineer</span><span class="th">วิศวกรซอฟต์แวร์อาวุโส</span></h4>
+                  <span class="company"><span class="en">B2B food service company · full-time</span><span class="th">บริษัทฟู้ดเซอร์วิสแบบ B2B · พนักงานประจำ</span></span>
+                  <p><span class="en">B2B commerce, ERP order sync, customer support CRM and a bilingual Flutter sales app.</span><span class="th">อีคอมเมิร์ซ B2B ซิงก์ออเดอร์กับ ERP ระบบ CRM ฝ่ายบริการลูกค้า และแอปฝ่ายขายสองภาษาด้วย Flutter</span></p>
+                </li>
+                <li>
+                  <time datetime="2025-05"><span class="en">May 2025 – May 2026</span><span class="th">พ.ค. 2025 – พ.ค. 2026</span></time>
+                  <h4><span class="en">Full-stack Developer</span><span class="th">นักพัฒนาฟูลสแตก</span></h4>
+                  <span class="company"><span class="en">Digile · contract, placed at a bank</span><span class="th">Digile · สัญญาจ้าง ประจำที่ธนาคาร</span></span>
+                  <p><span class="en">Angular front ends, NestJS API contracts, shared components and performance work.</span><span class="th">พัฒนาหน้าเว็บด้วย Angular กำหนด API contract ด้วย NestJS สร้างคอมโพเนนต์ใช้ร่วมกัน และปรับประสิทธิภาพ</span></p>
+                </li>
+                <li>
+                  <time datetime="2023-02"><span class="en">Feb 2023 – May 2025</span><span class="th">ก.พ. 2023 – พ.ค. 2025</span></time>
+                  <h4><span class="en">Back-end Developer</span><span class="th">นักพัฒนาแบ็กเอนด์</span></h4>
+                  <span class="company"><span class="en">Mconcrete · full-time · Bangkok</span><span class="th">Mconcrete · พนักงานประจำ · กรุงเทพฯ</span></span>
+                  <p><span class="en">Node.js web apps, hardware integration over APIs and WebSockets, and database design.</span><span class="th">เว็บแอป Node.js เชื่อมฮาร์ดแวร์ผ่าน API และ WebSocket และออกแบบฐานข้อมูล</span></p>
+                </li>
+                <li>
+                  <time datetime="2022-05"><span class="en">May 2022 – Feb 2023</span><span class="th">พ.ค. 2022 – ก.พ. 2023</span></time>
+                  <h4><span class="en">Programmer</span><span class="th">โปรแกรมเมอร์</span></h4>
+                  <span class="company"><span class="en">HIP Global · full-time · Bangkok</span><span class="th">HIP Global · พนักงานประจำ · กรุงเทพฯ</span></span>
+                  <p><span class="en">Node.js and Next.js apps, hardware integration, MongoDB and Windows Server.</span><span class="th">เว็บแอป Node.js และ Next.js เชื่อมฮาร์ดแวร์ ใช้ MongoDB และ Windows Server</span></p>
+                </li>
+              </ul>
+              <h3 class="subhead" id="skills"><span class="en">Skills</span><span class="th">ทักษะ</span></h3>
+              <dl class="specs">
+                <div><dt><span class="en">API &amp; data</span><span class="th">API และข้อมูล</span></dt><dd>TypeScript, NestJS, Node.js, PostgreSQL, Redis</dd></div>
+                <div><dt><span class="en">Web &amp; apps</span><span class="th">เว็บและแอป</span></dt><dd>Next.js, React, Angular, Flutter, React Native, Swift, Kotlin</dd></div>
+                <div><dt><span class="en">Vision &amp; AI</span><span class="th">ภาพและ AI</span></dt><dd>C++17, Claude, OpenAI, Gemini Vision</dd></div>
+                <div><dt><span class="en">Delivery</span><span class="th">เผยแพร่งาน</span></dt><dd>Docker, GitHub Actions, AWS, TestFlight, Google Play</dd></div>
+              </dl>
+              <h3 class="subhead"><span class="en">Education and languages</span><span class="th">การศึกษาและภาษา</span></h3>
+              <ul class="background-list">
+                <li><span class="en">B.Sc. Information Technology, Phranakhon Rajabhat University, 2024</span><span class="th">ปริญญาตรี เทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏพระนคร ปี 2024</span></li>
+                <li><span class="en">English: good reading and listening, basic conversation. Written English for daily work.</span><span class="th">ภาษาอังกฤษ: อ่านและฟังได้ดี พูดสื่อสารเบื้องต้น ใช้การเขียนเป็นหลักในงาน</span></li>
+                <li><span class="en">Thai: native</span><span class="th">ภาษาไทย: ภาษาแม่</span></li>
+              </ul>
+            </section>
+
+            <section class="station" id="contact" hidden>
+              <ul class="availability">
+                <li><strong><span class="en">Available now</span><span class="th">พร้อมรับงานตอนนี้</span></strong></li>
+                <li><span class="en">Replies within 24 hours</span><span class="th">ตอบกลับภายใน 24 ชั่วโมง</span></li>
+              </ul>
+              <p><span class="en">Bangkok, UTC+7 — overlaps European mornings and US evenings</span><span class="th">กรุงเทพฯ UTC+7 · คุยงานได้ช่วงเช้ายุโรปและช่วงเย็นสหรัฐฯ</span></p>
+              <p><span class="en">Send: what you’re building, when you need it, and a rough budget.</span><span class="th">ส่งรายละเอียดสิ่งที่อยากทำ กำหนดส่ง และงบคร่าว ๆ มาได้เลย</span></p>
+              <a class="station-action email" href="mailto:pongpanot0@gmail.com?subject=Project%20enquiry"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#mail-icon"/></svg><span class="en">Email about a project</span><span class="th">ส่งอีเมลคุยเรื่องโปรเจกต์</span></a>
+              <div class="links">
+                <a href="https://www.upwork.com/freelancers/~01b60c7a556066862d">Upwork</a>
+                <a href="https://www.linkedin.com/in/pongpanot-samarkkarn-13000b212/">LinkedIn</a>
+                <a href="https://github.com/pongpanot0">GitHub</a>
+              </div>
+            </section>
+          </div>
+          <nav class="panel-footer" id="panel-footer" aria-label="Tour stops">
+            <span class="step" id="panel-step" aria-live="polite"></span>
+            <button type="button" id="panel-prev" data-tour-control>
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m7.5 2.5-3.5 3.5 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+              <span class="en">Prev</span><span class="th">ก่อนหน้า</span>
+            </button>
+            <button type="button" id="panel-next" data-tour-control>
+              <span id="panel-next-label"></span>
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            </button>
+          </nav>
+        </aside>
+      </div>
+
+      <figcaption class="caption" inert>
+        <span class="controls" id="board-controls">
+          <span class="desktop-hint"><kbd><span class="en">Arrows</span><span class="th">ปุ่มลูกศร</span> / WASD</kbd> · <span class="en">Move</span><span class="th">เคลื่อนที่</span></span>
+          <span class="desktop-hint"><kbd>Space</kbd> <span class="en">Open</span><span class="th">เปิด</span></span>
+          <span class="touch-hint"><span class="en">Drag to drive · Tap a chip</span><span class="th">ลากเพื่อขับ · แตะชิปเพื่อดู</span></span>
+        </span>
+      </figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const board = document.getElementById('board');
+      const stage = document.getElementById('stage');
+      const introTrigger = document.getElementById('see-more');
+      const introPitch = document.getElementById('intro-pitch');
+      const strip = document.querySelector('.strip');
+      const caption = document.querySelector('.caption');
+      const fallback = document.getElementById('fallback');
+      const directory = document.getElementById('directory');
+      const summary = directory.querySelector('summary');
+      const stationLinks = [...directory.querySelectorAll('a')];
+      const panel = document.getElementById('station-panel');
+      const content = document.getElementById('station-content');
+      const close = document.getElementById('close-panel');
+      const panelName = document.getElementById('panel-name');
+      const panelTitle = document.getElementById('panel-title');
+      const panelCode = document.getElementById('panel-code');
+      const panelStep = document.getElementById('panel-step');
+      const panelFooter = document.getElementById('panel-footer');
+      const prev = document.getElementById('panel-prev');
+      const next = document.getElementById('panel-next');
+      const nextLabel = document.getElementById('panel-next-label');
+      const overview = document.getElementById('overview');
+      const startTour = document.getElementById('start-tour');
+      const tourControl = document.getElementById('tour-control');
+      const stops = stationLinks.map(link => ({
+        id: link.hash.slice(1), link, label: link.querySelector('[data-name]'),
+        code: link.querySelector('.part').textContent,
+      }));
+      const legacyStops = new Map([
+        ['business-ops', 'also-built'], ['medremind', 'also-built'],
+        ['introverthubs', 'also-built'], ['tender', 'also-built'],
+        ['experience', 'track-record'], ['skills', 'track-record'],
+        ['start-a-project', 'contact'],
+      ]);
+      const joystick = document.getElementById('joystick');
+      const stick = joystick.querySelector('i');
+      const langButtons = [...document.querySelectorAll('[data-set-lang]')];
+      const query = new URLSearchParams(location.search);
+      const skipIntro = query.get('skip') === '1';
+      let shown = null;
+      let returnFocus = null;
+      let world = null;
+      let joystickPointer = null;
+      let joystickBounds = null;
+      let focusBoardAfterIntro = false;
+      let swipeStart = null;
+      let tourState = 'idle';
+      let tourStop = null;
+      let dwellTimer = null;
+      let contentPointer = null;
+
+      function stopName(stop) {
+        return (stop.label.querySelector('.' + root.lang) || stop.label).textContent;
+      }
+
+      function updateFooter() {
+        if (!shown) return;
+        const index = stops.findIndex(stop => stop.id === shown.id);
+        const upcoming = stops[index + 1];
+        panelName.textContent = stopName(stops[index]);
+        panelStep.textContent = (index + 1) + ' / ' + stops.length;
+        prev.disabled = index === 0;
+        next.hidden = !upcoming;
+        if (upcoming) {
+          const prefix = upcoming.id === 'contact' ? '' : root.lang === 'th' ? 'ถัดไป: ' : 'Next: ';
+          nextLabel.textContent = prefix + stopName(upcoming);
+        }
+      }
+
+      function setLang(lang, store = false) {
+        root.lang = root.dataset.lang = lang;
+        langButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.setLang === lang)));
+        document.getElementById('language').setAttribute('aria-label', lang === 'th' ? 'ภาษา' : 'Language');
+        board.setAttribute('aria-label', lang === 'th' ? 'แผงวงจรสำหรับขับสำรวจ' : 'Drivable circuit board');
+        close.setAttribute('aria-label', lang === 'th' ? 'ปิดแผง' : 'Close panel');
+        panelFooter.setAttribute('aria-label', lang === 'th' ? 'ลำดับการชมผลงาน' : 'Tour stops');
+        world?.setLanguage(lang);
+        updateFooter();
+        document.querySelectorAll('#cv-link, .cv-fallback').forEach(link => {
+          link.href = lang === 'th' ? '/cv.html?lang=th' : '/cv.html';
+        });
+        if (store) {
+          try { localStorage.setItem('cv-lang', lang); } catch {}
+        }
+      }
+
+      let saved;
+      try { saved = localStorage.getItem('cv-lang'); } catch {}
+      const requested = query.get('lang');
+      setLang(requested === 'th' || requested === 'en' ? requested : saved === 'th' ? 'th' : 'en');
+      langButtons.forEach(button => button.addEventListener('click', () => setLang(button.dataset.setLang, true)));
+
+      function setPhase(phase, { animate = false } = {}) {
+        const ready = phase === 'ready';
+        const available = !stage.hasAttribute('data-unavailable');
+        root.toggleAttribute('data-animated-ready', animate);
+        root.dataset.phase = phase;
+        introTrigger.hidden = phase !== 'intro' && phase !== 'reveal';
+        introTrigger.inert = phase !== 'intro';
+        strip.inert = caption.inert = !ready;
+        joystick.inert = !ready || !available;
+        board.inert = !available;
+        board.tabIndex = ready ? 0 : -1;
+        introPitch.hidden = phase !== 'intro';
+        if (ready && focusBoardAfterIntro) {
+          focusBoardAfterIntro = false;
+          (available ? board : fallback.querySelector('a')).focus({ preventScroll: true });
+        }
+      }
+
+      function requestIntro(focusBoard = false) {
+        if (!world || root.dataset.phase !== 'intro') return;
+        focusBoardAfterIntro ||= focusBoard || document.activeElement === introTrigger;
+        world.playIntro();
+      }
+
+      introTrigger.addEventListener('click', event => requestIntro(event.detail === 0));
+      document.addEventListener('keydown', event => {
+        if (root.dataset.phase !== 'intro' || event.altKey || event.ctrlKey || event.metaKey ||
+            !['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        requestIntro(true);
+      });
+      stage.addEventListener('wheel', event => {
+        if (root.dataset.phase !== 'intro' || event.deltaY <= 0 || event.ctrlKey) return;
+        event.preventDefault();
+        requestIntro();
+      }, { passive: false });
+      stage.addEventListener('pointerdown', event => {
+        if (root.dataset.phase !== 'intro' || !event.isPrimary || event.pointerType !== 'touch' ||
+            introTrigger.contains(event.target)) return;
+        swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        stage.setPointerCapture(event.pointerId);
+      });
+      stage.addEventListener('pointerup', event => {
+        if (swipeStart?.id !== event.pointerId) return;
+        const rise = swipeStart.y - event.clientY;
+        const sideways = Math.abs(swipeStart.x - event.clientX);
+        swipeStart = null;
+        if (rise >= 36 && rise > sideways) requestIntro();
+        else if (Math.abs(rise) < 12 && sideways < 12 && world?.stationAt(event.clientX, event.clientY) === 'start') requestIntro();
+      });
+      stage.addEventListener('lostpointercapture', event => {
+        if (swipeStart?.id === event.pointerId) swipeStart = null;
+      });
+
+      function hashStation() {
+        const slug = location.hash.slice(1).toLowerCase();
+        const id = legacyStops.get(slug) || slug;
+        if (stops.some(stop => stop.id === id)) return { id, slug };
+      }
+
+      function openHashStation(destination) {
+        if (!destination) return;
+        const { id, slug } = destination;
+        setTourState('idle');
+        if (world) {
+          world.skipIntro();
+          world.jumpTo(id, 'hash');
+        } else if (stage.hasAttribute('data-unavailable')) {
+          showStation(id, 'hash');
+        }
+        const target = slug === id ? null : document.getElementById(slug);
+        if (target && shown?.contains(target)) {
+          content.scrollTop = target.getBoundingClientRect().top - content.getBoundingClientRect().top;
+        }
+      }
+
+      window.addEventListener('hashchange', () => openHashStation(hashStation()));
+      window.addEventListener('pageshow', event => {
+        if (event.persisted && world && root.dataset.phase !== 'intro' && !skipIntro && !hashStation()) location.reload();
+      });
+
+      function showStation(id, source) {
+        const stop = stops.find(entry => entry.id === id);
+        const station = document.getElementById(id);
+        if (!station || !stop) return;
+        content.querySelectorAll('.station').forEach(section => { section.hidden = section !== station; });
+        shown = station;
+        panelCode.textContent = stop.code;
+        updateFooter();
+        stops.forEach(entry => entry.link.removeAttribute('aria-current'));
+        stop.link.setAttribute('aria-current', 'location');
+        panel.inert = false;
+        panel.setAttribute('data-open', '');
+        content.scrollTop = 0;
+        if (['directory', 'keyboard', 'intro', 'navigation'].includes(source)) {
+          returnFocus = source === 'directory' || !world ? summary : board;
+          panelTitle.focus({ preventScroll: true });
+        }
+        if (source === 'tour' && tourState === 'running') {
+          const index = stops.indexOf(stop);
+          if (index === stops.length - 1) {
+            if (document.activeElement === tourControl) panelTitle.focus({ preventScroll: true });
+            setTourState('idle');
+          } else {
+            clearTimeout(dwellTimer);
+            dwellTimer = setTimeout(() => visit(index + 1, 'tour'), 8000);
+          }
+        }
+      }
+
+      function hideStation(restoreFocus = false) {
+        const focusInPanel = panel.contains(document.activeElement);
+        panel.removeAttribute('data-open');
+        panel.inert = true;
+        content.querySelectorAll('.station').forEach(section => { section.hidden = true; });
+        shown = null;
+        stops.forEach(entry => entry.link.removeAttribute('aria-current'));
+        if (restoreFocus || focusInPanel) {
+          (returnFocus || (world ? board : summary)).focus({ preventScroll: true });
+        }
+        returnFocus = null;
+      }
+
+      function setTourState(state) {
+        clearTimeout(dwellTimer);
+        dwellTimer = null;
+        tourState = state;
+        tourControl.hidden = state === 'idle';
+        tourControl.dataset.state = state;
+        if (state === 'idle') tourStop = null;
+      }
+
+      function pauseTour() {
+        if (tourState !== 'running') return;
+        world?.cancelTravel();
+        setTourState('paused');
+      }
+
+      function visit(index, source) {
+        const stop = stops[index];
+        if (!stop) return;
+        clearTimeout(dwellTimer);
+        dwellTimer = null;
+        if (tourState !== 'idle') tourStop = index;
+        if (!world) showStation(stop.id, source);
+        else if (!world.travelTo(stop.id, source)) world.jumpTo(stop.id, source);
+      }
+
+      function moveInStory(offset) {
+        if (!shown) return;
+        const index = stops.findIndex(stop => stop.id === shown.id);
+        visit(index + offset, tourState === 'running' ? 'tour' : 'navigation');
+      }
+
+      startTour.addEventListener('click', () => {
+        setTourState('running');
+        visit(1, 'tour');
+      });
+      tourControl.addEventListener('click', () => {
+        if (tourState === 'running') {
+          pauseTour();
+        } else if (tourState === 'paused') {
+          const stop = stops[tourStop];
+          if (!stop) return;
+          const offset = shown?.id === stop.id ? 1 : 0;
+          if (tourStop + offset >= stops.length) {
+            panelTitle.focus({ preventScroll: true });
+            setTourState('idle');
+            return;
+          }
+          setTourState('running');
+          visit(tourStop + offset, 'tour');
+        }
+      });
+      prev.addEventListener('click', () => moveInStory(-1));
+      next.addEventListener('click', () => moveInStory(1));
+
+      function dismiss() {
+        pauseTour();
+        world?.dismiss();
+        hideStation(true);
+      }
+
+      directory.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link) return;
+        event.preventDefault();
+        directory.open = false;
+        pauseTour();
+        const id = link.hash.slice(1);
+        if (world) world.jumpTo(id);
+        else showStation(id, 'directory');
+      });
+      overview.addEventListener('click', () => {
+        directory.open = false;
+        pauseTour();
+        world?.showOverview();
+        board.focus({ preventScroll: true });
+      });
+      content.addEventListener('wheel', pauseTour, { passive: true });
+      content.addEventListener('pointerdown', event => {
+        contentPointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      });
+      content.addEventListener('pointermove', event => {
+        if (contentPointer?.id !== event.pointerId) return;
+        if (Math.hypot(event.clientX - contentPointer.x, event.clientY - contentPointer.y) < 7) return;
+        contentPointer = null;
+        pauseTour();
+      });
+      window.addEventListener('pointerup', () => { contentPointer = null; });
+      window.addEventListener('pointercancel', () => { contentPointer = null; });
+      new ResizeObserver(() => stage.style.setProperty('--panel-offset', panel.offsetHeight + 'px')).observe(panel);
+      document.addEventListener('pointerdown', event => {
+        if (directory.open && !directory.contains(event.target)) directory.open = false;
+      });
+      close.addEventListener('click', dismiss);
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        if (directory.open) {
+          directory.open = false;
+          summary.focus();
+        } else if (panel.hasAttribute('data-open')) {
+          dismiss();
+        }
+      });
+
+      function moveStick(event) {
+        if (event.pointerId !== joystickPointer) return;
+        const rect = joystickBounds;
+        const radius = rect.width * 0.30;
+        const dx = (event.clientX - rect.left - rect.width / 2) / radius;
+        const dy = (event.clientY - rect.top - rect.height / 2) / radius;
+        const cutoff = Math.max(1, Math.hypot(dx, dy));
+        const x = dx / cutoff;
+        const y = dy / cutoff;
+        stick.style.translate = (x * radius) + 'px ' + (y * radius) + 'px';
+        world?.setJoystick(x, y);
+      }
+
+      function resetStick(event) {
+        if (event && event.pointerId !== joystickPointer) return;
+        joystickPointer = null;
+        joystickBounds = null;
+        joystick.removeAttribute('data-dragging');
+        joystick.style.bottom = '';
+        stick.style.translate = '0 0';
+        world?.setJoystick(0, 0);
+      }
+
+      joystick.addEventListener('pointerdown', event => {
+        if (joystickPointer !== null || event.button !== 0) return;
+        pauseTour();
+        joystickPointer = event.pointerId;
+        joystickBounds = joystick.getBoundingClientRect();
+        // Keep the joystick under the same finger if a station opens during a turn.
+        joystick.style.bottom = (stage.getBoundingClientRect().bottom - joystickBounds.bottom - stage.clientTop) + 'px';
+        joystick.setAttribute('data-dragging', '');
+        joystick.setPointerCapture(joystickPointer);
+        moveStick(event);
+      });
+      joystick.addEventListener('pointermove', moveStick);
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => joystick.addEventListener(type, resetStick));
+      window.addEventListener('blur', () => resetStick());
+
+      function showFallback() {
+        setTourState('idle');
+        world?.dispose();
+        world = null;
+        overview.hidden = startTour.hidden = true;
+        root.removeAttribute('data-following');
+        stage.setAttribute('data-unavailable', '');
+        fallback.hidden = false;
+        document.getElementById('board-controls').hidden = true;
+        focusBoardAfterIntro ||= document.activeElement === introTrigger || document.activeElement === board;
+        setPhase('ready');
+        if (!shown) openHashStation(hashStation());
+      }
+
+      import('/world/world.js?v=ad30cf3ed670').then(({ createWorld }) => {
+        world = createWorld(board, {
+          theme: root.dataset.board,
+          mast: document.querySelector('.mast'), header: strip, stationPanel: panel, tourControl,
+          onInspect: showStation, onDepart: hideStation, onUnavailable: showFallback, onPhase: setPhase,
+          onManualInput: pauseTour, onOverviewChange: overview => root.toggleAttribute('data-following', !overview),
+        });
+        world.setLanguage(root.lang);
+        const destination = hashStation();
+        if (destination) openHashStation(destination);
+        else if (skipIntro) world.skipIntro();
+      }).catch(showFallback);
+    })();
+  </script>
+  <script>
+    // Real screenshots per station, from shots/shots.json (demo data only).
+    fetch('/world/shots/shots.json').then(r => r.ok ? r.json() : {}).then(manifest => {
+      Object.entries(manifest).forEach(([id, shots]) => {
+        const station = document.getElementById(id);
+        if (!station || !shots.length) return;
+        const strip = document.createElement('div');
+        strip.className = 'shots';
+        strip.setAttribute('role', 'list');
+        shots.forEach(shot => {
+          const fig = document.createElement('figure');
+          fig.className = shot.kind;
+          fig.setAttribute('role', 'listitem');
+          const link = document.createElement('a');
+          link.href = '/world/shots/' + shot.file;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          const img = document.createElement('img');
+          img.src = '/world/shots/' + shot.file;
+          img.width = shot.w; img.height = shot.h;
+          img.loading = 'lazy'; img.decoding = 'async';
+          img.alt = shot.caption_en;
+          link.append(img);
+          const cap = document.createElement('figcaption');
+          cap.innerHTML = '<span class="en"></span><span class="th"></span>';
+          cap.querySelector('.en').textContent = shot.caption_en;
+          cap.querySelector('.th').textContent = shot.caption_th;
+          fig.append(link, cap);
+          strip.append(fig);
+        });
+        const after = station.querySelector(':scope > p') || station.querySelector('h2');
+        after.after(strip);
+      });
+    }).catch(() => {});
+  </script>
+</body>
+</html>
