@@ -1,81 +1,67 @@
 import * as THREE from 'three';
 
-const BOARD_THEMES = {
-  white: {
-    background: 0xecebe7,
-    ambient: [0xffffff, 0xc8c4bc, 1.72],
-    key: [0xffffff, 1.95],
-    materials: {
-      mask: { color: 0xf4f3ee, roughness: 0.87 },
-      edge: { color: 0xe4e3df, roughness: 0.96 },
-      bench: { color: 0xffffff, roughness: 1 },
-      chip: { color: 0x0f0f0f, roughness: 0.9, flatShading: true },
-      red: { color: 0xc41e16, roughness: 0.74, flatShading: true },
-      steel: { color: 0x898983, roughness: 0.65, flatShading: true },
-      trim: { color: 0x393936, roughness: 0.95 },
-      trace: { color: 0x0f0f0f, unlit: true },
-      ticks: { color: 0xc9c9c6, unlit: true },
-      pad: { color: 0xa7a7a1, unlit: true },
-      pour: { color: 0xe6e4dc, roughness: 0.72 },
-      buried: { color: 0xc2bfb3, roughness: 0.76 },
-      via: { color: 0xa69c83, roughness: 0.63 },
-      viaHole: { color: 0x504c45, unlit: true },
-      headlight: { color: 0xffffff, unlit: true },
-      heading: { color: 0x0f0f0f, unlit: true, transparent: true, opacity: 0, depthWrite: false },
-      avenue: { color: 0x9e9280, unlit: true },
-      lot: { color: 0xe6e2d7, roughness: 0.9 },
-    },
-    print: {
-      chipInk: '#fff', chipRule: 'rgba(255,255,255,.55)',
-      sticker: '#fbfaf6', stickerRule: '#1e1e1e', stickerInk: '#252523',
-      bus: '#343431', arrows: '#575753', detail: '#615f56', district: '#746b5c',
-      road: '#cbc4b8', shoulder: '#858077', mat: '#d8dad7', grid: '#cfd2ce', ruler: '#bec3be',
-    },
-    traceHeight: 0.012,
-    j1: { fingerY: 0.1, idle: 0x7b110c, lit: 0xffd7af, emission: 0xc41e16, off: 0x000000 },
+const BRAND_BLUE = 0x2563eb;
+const BRAND_EDGE = ['#6ed8ff', '#3b82f6', '#8176f6'];
+const BOARD_FONT = 'Inter, "Noto Sans Thai", sans-serif';
+
+const PHOSIQ_BOARD = {
+  background: 0x070e20,
+  ambient: [0xf4f7ff, 0x9aaac7, 1.32],
+  key: [0xf4f7ff, 2.55],
+  rim: [0xe0e9ff, 0.72],
+  materials: {
+    mask: { color: 0x101d42, roughness: 0.9 },
+    edge: { color: 0x0b1530, roughness: 0.81 },
+    bench: { color: 0xffffff, roughness: 1 },
+    chip: { color: 0x151d2e, roughness: 0.77, flatShading: true },
+    action: { color: BRAND_BLUE, roughness: 0.78, flatShading: true },
+    steel: { color: 0x898d98, roughness: 0.65, flatShading: true },
+    trim: { color: 0x101726, roughness: 0.87 },
+    trace: { color: 0x8b8067, roughness: 0.6, metalness: 0.2 },
+    ticks: { color: 0xdce4f0, unlit: true },
+    pad: { color: 0xb5a271, roughness: 0.48, metalness: 0.55 },
+    bore: { color: 0x070e20, unlit: true },
+    pour: { color: 0x172646, roughness: 0.73 },
+    buried: { color: 0x293956, roughness: 0.72 },
+    via: { color: 0x776e5c, roughness: 0.63 },
+    viaHole: { color: 0x0b1530, unlit: true },
+    headlight: { color: 0xf4f7ff, unlit: true },
+    heading: { color: 0x6ed8ff, unlit: true, transparent: true, opacity: 0, depthWrite: false },
+    avenue: { color: 0x7d725a, unlit: true },
+    lot: { color: 0x1b2a48, roughness: 0.86 },
   },
-  black: {
-    background: 0x0c0c0d,
-    ambient: [0xf4f3f0, 0xbabcc0, 1.32],
-    key: [0xffe6cc, 2.55],
-    rim: [0xe0e9ff, 0.72],
-    materials: {
-      mask: { color: 0x121315, roughness: 0.9 },
-      edge: { color: 0x242528, roughness: 0.81 },
-      bench: { color: 0xffffff, roughness: 1 },
-      chip: { color: 0x1c1d20, roughness: 0.77, flatShading: true },
-      red: { color: 0xc41e16, roughness: 0.78, flatShading: true },
-      steel: { color: 0x898983, roughness: 0.65, flatShading: true },
-      trim: { color: 0x18191b, roughness: 0.87 },
-      trace: { color: 0x575a60, roughness: 0.6, metalness: 0.2 },
-      ticks: { color: 0xf2f0ea, unlit: true },
-      pad: { color: 0xc9a24a, roughness: 0.48, metalness: 0.55 },
-      bore: { color: 0x0c0c0d, unlit: true },
-      pour: { color: 0x1a1c1f, roughness: 0.73 },
-      buried: { color: 0x303236, roughness: 0.72 },
-      via: { color: 0x736447, roughness: 0.63 },
-      viaHole: { color: 0x131316, unlit: true },
-      headlight: { color: 0xffffff, unlit: true },
-      heading: { color: 0xf2f0ea, unlit: true, transparent: true, opacity: 0, depthWrite: false },
-      avenue: { color: 0x70634e, unlit: true },
-      lot: { color: 0x202124, roughness: 0.86 },
-    },
-    print: {
-      chipInk: '#f2f0ea', chipRule: 'rgba(242,240,234,.55)',
-      sticker: '#fbfaf6', stickerRule: '#1e1e1e', stickerInk: '#252523',
-      bus: '#f2f0ea', arrows: '#f2f0ea', footprint: '#f2f0ea', detail: '#96938a', district: '#b4aca0',
-      road: '#c9c2b4', shoulder: '#9a9386', mat: '#292c30', grid: '#303338', ruler: '#3b3e43',
-    },
-    traceHeight: 0.022,
-    chipBevel: 0.065,
-    plating: true,
-    j1: { fingerY: 0.25, idle: 0x7b110c, lit: 0xffd18a, emission: 0xc41e16, off: 0x000000 },
+  print: {
+    chipInk: '#f4f7ff', chipRule: 'rgba(220,228,240,.58)',
+    title: '#101d42', titleRule: '#7690b5', titleSecondary: '#dce4f0',
+    bus: '#dce4f0', arrows: '#dce4f0', footprint: '#9aaac7', detail: '#9aaac7', district: '#c0cbe1',
+    road: '#b5a98c', shoulder: '#776e5c', mat: '#0b1530', grid: '#253651', ruler: '#394c6a',
   },
+  traceHeight: 0.022,
+  chipBevel: 0.065,
+  plating: true,
+  fingerY: 0.25,
+};
+
+// Keep the original alternate-board URL with its flatter package geometry.
+const LIGHTER_BOARD = {
+  ...PHOSIQ_BOARD,
+  materials: {
+    ...PHOSIQ_BOARD.materials,
+    mask: { color: 0x1e3357, roughness: 0.87 },
+    edge: { color: 0x172646, roughness: 0.96 },
+    pour: { color: 0x25436d, roughness: 0.72 },
+    lot: { color: 0x203653, roughness: 0.9 },
+    buried: { color: 0x3b5273, roughness: 0.76 },
+  },
+  traceHeight: 0.012,
+  chipBevel: 0,
+  plating: false,
+  fingerY: 0.1,
 };
 const DETAIL_MATERIALS = {
   ceramic: { color: 0x554237, roughness: 0.68 },
   resistor: { color: 0x252426, roughness: 0.69 },
-  gold: { color: 0xa58a57, roughness: 0.54, metalness: 0.25 },
+  gold: { color: 0xa79a76, roughness: 0.54, metalness: 0.25 },
   silver: { color: 0xa2a39f, roughness: 0.4, metalness: 0.33 },
   rubber: { color: 0x151618, roughness: 0.96 },
   tread: { color: 0x38393c, roughness: 0.89 },
@@ -302,6 +288,7 @@ function routeTo(position, target, obstacles, padding = 0.13) {
 
 export function createWorld(canvas, {
   theme = 'black',
+  brandIcon = null,
   mast = null,
   header = null,
   caption = null,
@@ -314,7 +301,7 @@ export function createWorld(canvas, {
   onManualInput = () => {},
   onOverviewChange = () => {},
 } = {}) {
-  const palette = BOARD_THEMES[theme === 'white' ? 'white' : 'black'];
+  const palette = theme === 'white' ? LIGHTER_BOARD : PHOSIQ_BOARD;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;
@@ -418,7 +405,7 @@ export function createWorld(canvas, {
     ctx.fillStyle = ctx.strokeStyle = palette.print.ruler;
     ctx.lineWidth = 0.055;
     ctx.strokeRect(-20, -18, 40, 36);
-    ctx.font = '0.38px monospace';
+    ctx.font = `600 0.38px ${BOARD_FONT}`;
     ctx.textAlign = 'center';
     for (let i = -20; i <= 20; i++) {
       const tick = i % 5 === 0 ? 0.48 : 0.23;
@@ -493,8 +480,21 @@ export function createWorld(canvas, {
   for (let z = -13; z <= 13; z++) {
     for (const x of [-17.5, 17.5]) secondary.push([x, 0.019, z, 0.22, 0.01, 0.04]);
   }
-  const connector = materials.red.clone();
-  const contactLight = new THREE.MeshBasicMaterial({ color: palette.j1.idle });
+  const connector = materials.action.clone();
+  connector.emissive.setHex(BRAND_BLUE);
+  connector.emissiveIntensity = 0;
+  const edgeIdle = new THREE.Color(0x7388b5);
+  const edgeLit = new THREE.Color(0xffffff);
+  const contactLight = new THREE.MeshBasicMaterial({
+    color: edgeIdle,
+    map: printTexture(128, 4, ctx => {
+      const gradient = ctx.createLinearGradient(0, 0, 128, 0);
+      BRAND_EDGE.forEach((color, index) => gradient.addColorStop(index / (BRAND_EDGE.length - 1), color));
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 128, 4);
+    }),
+    toneMapped: false,
+  });
   const bodies = [];
   const silkLabels = [];
   const detailBoxes = new Map();
@@ -789,7 +789,7 @@ export function createWorld(canvas, {
       ctx.beginPath();
       ctx.arc(edge + 0.105, edge + 0.18, 0.07, 0, Math.PI * 2);
       ctx.fill();
-      ctx.font = '600 0.35px monospace';
+      ctx.font = `600 0.35px ${BOARD_FONT}`;
       ctx.textAlign = 'right';
       ctx.fillText(station.code, w - edge, edge + 0.18);
       ctx.fillStyle = palette.print.chipRule;
@@ -802,9 +802,9 @@ export function createWorld(canvas, {
       if (station.role) {
         const scale = Math.min(1, (d - rule) / 1.4);
         fitText(ctx, label, w / 2, center - 0.31 * scale, 0.77 * scale,
-          w - 2 * edge, size => `800 ${size}px Arial, sans-serif`);
+          w - 2 * edge, size => `800 ${size}px ${BOARD_FONT}`);
         fitText(ctx, station.role[lang === 'th' ? 1 : 0], w / 2, center + 0.37 * scale, 0.49 * scale,
-          w - 2 * edge, size => `700 ${size}px Arial, sans-serif`);
+          w - 2 * edge, size => `700 ${size}px ${BOARD_FONT}`);
         return;
       }
       const portraitLines = {
@@ -814,12 +814,14 @@ export function createWorld(canvas, {
       const lines = isTall ? portraitLines[label] || [label] : [label];
       lines.forEach((line, i) => fitText(ctx, line, w / 2,
         center + (i - (lines.length - 1) / 2) * 0.84 - (station.status ? 0.53 : 0), 0.94,
-        w - 2 * edge, size => `800 ${size}px Arial, sans-serif`));
+        w - 2 * edge, size => `800 ${size}px ${BOARD_FONT}`));
       if (station.status) {
         const status = lang === 'th' ? station.status.replace('LIVE', 'ใช้งานจริง').replace('BETA', 'เบตา') : station.status;
         const statusLines = isTall ? status.split(' · ') : [status];
-        statusLines.forEach((line, i) => fitText(ctx, line, w / 2, center + 0.6 + i * 0.67, 0.54,
-          w - 2 * edge, size => `600 ${size}px Arial, sans-serif`));
+        statusLines.forEach((line, i) => fitText(ctx, line, w / 2, center + 0.48 + i * 0.64, 0.54,
+          w - 2 * edge, size => `600 ${size}px ${BOARD_FONT}`));
+        ctx.font = `800 0.3px ${BOARD_FONT}`;
+        ctx.fillText('PHOSIQ', w / 2, center + 0.52 + statusLines.length * 0.64);
       }
     });
   }
@@ -860,7 +862,7 @@ export function createWorld(canvas, {
       const x = station.x + (pin / (count - 1) - 0.5) * (station.w - 0.75);
       if (isContact) {
         // Contact fingers sit in the edge slot and on the inward-facing landing pads.
-        edgeFingers.push([x - station.x, palette.j1.fingerY, -station.d / 2 + 0.09, 0.21, 0.13, 0.35]);
+        edgeFingers.push([x - station.x, palette.fingerY, -station.d / 2 + 0.09, 0.21, 0.13, 0.35]);
         dockFingers.push([x - station.x, 0.073, station.d / 2 + 0.51, 0.26, 0.13, 1.18]);
       } else {
         for (const side of [-1, 1]) {
@@ -897,26 +899,52 @@ export function createWorld(canvas, {
     return faceTexture(w, d, ctx => {
       const margin = tall ? 0.31 : 0.38;
       const left = margin + 0.23;
-      ctx.fillStyle = palette.print.sticker;
+      const maxWidth = w - 2 * left;
+      const thai = lang === 'th';
+      const headingY = tall ? 1.45 : 1.12;
+      const iconSize = tall ? 1.08 : 1.02;
+      // Measure and draw at texture-pixel font sizes, with positions in board units.
+      const pixelScale = ctx.canvas.height / d;
+      function drawLine(line, x, y, size, width, weight) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(1 / pixelScale, 1 / pixelScale);
+        fitText(ctx, line, 0, 0, size * pixelScale, width * pixelScale,
+          pixels => `${weight} ${pixels}px ${BOARD_FONT}`);
+        ctx.restore();
+      }
+      ctx.fillStyle = palette.print.title;
       ctx.fillRect(0, 0, w, d);
-      ctx.strokeStyle = palette.print.stickerRule;
+      ctx.strokeStyle = palette.print.titleRule;
       ctx.lineWidth = 0.042;
       ctx.strokeRect(margin, margin, w - 2 * margin, d - 2 * margin);
-      ctx.fillStyle = palette.print.stickerInk;
+      ctx.fillStyle = palette.print.chipInk;
       ctx.textBaseline = 'middle';
-      ctx.font = '600 0.34px monospace';
-      ctx.fillText('PS-2022', left, tall ? 1.1 : 0.86);
-      ctx.fillRect(left, tall ? 1.7 : 1.22, w - 2 * left, 0.028);
-      const name = tall ? ['Pongpanot', 'Samarkkarn'] : ['Pongpanot Samarkkarn'];
-      name.forEach((line, i) => fitText(ctx, line, left, (tall ? 2.65 : 2.05) + i * 0.91,
-        0.97, w - 2 * left, size => `800 ${size}px Arial, sans-serif`));
-      const pitch = lang === 'th'
-        ? (tall ? ['ผมพัฒนาโปรดักต์ครบวงจร', 'ด้วยตัวคนเดียว ตั้งแต่', 'API ฐานข้อมูล เว็บไซต์', 'ไปจนถึง iOS และ Android']
-          : ['ผมพัฒนาโปรดักต์ครบวงจรด้วยตัวคนเดียว', 'ตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android'])
+      if (brandIcon) ctx.drawImage(brandIcon, left, headingY - iconSize / 2, iconSize, iconSize);
+      const nameX = left + (brandIcon ? iconSize + 0.21 : 0);
+      drawLine('PHOSIQ', nameX, headingY, tall ? 1.03 : 1.02, w - left - nameX, 800);
+      ctx.fillStyle = palette.print.titleSecondary;
+      const descriptor = thai
+        ? (tall ? ['สตูดิโอซอฟต์แวร์ที่ดูแล', 'โดยวิศวกรคนเดียว'] : ['สตูดิโอซอฟต์แวร์ที่ดูแลโดยวิศวกรคนเดียว'])
+        : (tall ? ['One-Person', 'Software Studio'] : ['One-Person Software Studio']);
+      descriptor.forEach((line, i) => drawLine(line, left, (tall ? 2.63 : 1.86) + i * 0.67,
+        tall ? 0.52 : 0.44, maxWidth, 800));
+      ctx.fillStyle = palette.print.titleRule;
+      ctx.fillRect(left, tall ? 4.02 : 2.38, maxWidth, 0.028);
+      ctx.fillStyle = palette.print.chipInk;
+      const pitch = thai
+        ? (tall ? ['พัฒนาผลิตภัณฑ์ครบวงจร', 'โดยวิศวกรคนเดียว', 'ตั้งแต่ API ฐานข้อมูล เว็บไซต์', 'ไปจนถึง iOS และ Android']
+          : ['พัฒนาผลิตภัณฑ์ครบวงจรโดยวิศวกรคนเดียว', 'ตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android'])
         : (tall ? ['Whole products,', 'one engineer:', 'API, database, web,', 'iOS and Android.']
           : ['Whole products, one engineer:', 'API, database, web, iOS and Android.']);
-      pitch.forEach((line, i) => fitText(ctx, line, left, (tall ? 5.13 : 3.16) + i * (tall ? 0.83 : 0.62),
-        tall ? 0.49 : 0.48, w - 2 * left, size => `600 ${size}px Arial, sans-serif`));
+      pitch.forEach((line, i) => drawLine(line, left, (tall ? 4.7 : 2.93) + i * (tall ? 0.71 : 0.58),
+        0.48, maxWidth, 600));
+      ctx.fillStyle = palette.print.titleSecondary;
+      const founder = thai
+        ? (tall ? ['ก่อตั้งโดย', 'Pongpanot Samarkkarn'] : ['ก่อตั้งโดย Pongpanot Samarkkarn'])
+        : (tall ? ['Founded by', 'Pongpanot Samarkkarn'] : ['Founded by Pongpanot Samarkkarn']);
+      founder.forEach((line, i) => drawLine(line, left, (tall ? 8.02 : 3.98) + i * 0.6,
+        tall ? 0.35 : 0.32, maxWidth, 600));
     });
   }
 
@@ -935,7 +963,7 @@ export function createWorld(canvas, {
       ctx.fillStyle = palette.print.bus;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      fitText(ctx, label, w / 2, d / 2, 0.55, w, size => `700 ${size}px Arial, sans-serif`);
+      fitText(ctx, label, w / 2, d / 2, 0.55, w, size => `700 ${size}px ${BOARD_FONT}`);
     });
     const face = print(scene, texture, landscape[0], 0.034, landscape[1], w, d);
     return { face, landscape, portrait };
@@ -954,7 +982,7 @@ export function createWorld(canvas, {
       ctx.fillStyle = palette.print.district;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      fitText(ctx, label, w / 2, d / 2, 0.43, w - 0.14, size => `600 ${size}px monospace`);
+      fitText(ctx, label, w / 2, d / 2, 0.43, w - 0.14, size => `600 ${size}px ${BOARD_FONT}`);
     });
     const face = print(scene, texture, landscape[0], 0.035, landscape[1], w, d);
     return { face, landscape, portrait };
@@ -962,7 +990,7 @@ export function createWorld(canvas, {
   const switchableLabels = [...busLabels, ...districtLabels];
 
   const fiducials = [[-15.58, -13.64], [15.62, -13.64], [15.62, 13.67]];
-  silkLabels.push(['PS-2022 REV 2026-12', 13.1, -12.75, 0.38, 4.8, 0.79],
+  silkLabels.push(['PHOSIQ', 13.1, -12.75, 0.38, 4.8, 0.79],
     ['Designed in Bangkok', 13.1, -13.55, 0.32, 4.8]);
   // Keep board text and markings in one substrate texture.
   const silk = printTexture(2304, 2048, ctx => {
@@ -1015,7 +1043,7 @@ export function createWorld(canvas, {
       const dz = side * normalZ;
       paintTrace([[x + 0.54 * dx, z + 0.54 * dz], [x + 0.81 * dx, z + 0.81 * dz]]);
       fitText(ctx, label, x + 1.12 * dx, z + 1.12 * dz, 0.31, 2.8,
-        size => `600 ${size}px monospace`);
+        size => `600 ${size}px ${BOARD_FONT}`);
     });
     if (palette.print.footprint) {
       ctx.strokeStyle = palette.print.footprint;
@@ -1033,7 +1061,7 @@ export function createWorld(canvas, {
     ctx.textBaseline = 'middle';
     for (const [label, x, z, size, w = 2.5, d] of silkLabels) {
       if (d) ctx.strokeRect(x - w / 2, z - d / 2, w, d);
-      if (label) fitText(ctx, label, x, z, size, w - 0.15, value => `600 ${value}px monospace`);
+      if (label) fitText(ctx, label, x, z, size, w - 0.15, value => `600 ${value}px ${BOARD_FONT}`);
     }
     for (const [x, z] of fiducials) {
       ctx.beginPath();
@@ -1107,7 +1135,7 @@ export function createWorld(canvas, {
   rover.position.set(ENTRY_X, -0.75, ENTRY_Z);
   rover.rotation.y = Math.PI / 2;
   scene.add(rover);
-  const shell = box(rover, materials.red, 0, 0.49, -0.04, 1, 1, 1, true);
+  const shell = box(rover, materials.action, 0, 0.49, -0.04, 1, 1, 1, true);
   shell.geometry = bevelChip(0.98, 0.41, 1.19, 0.065);
   box(rover, materials.trim, 0, 0.245, 0.07, 0.82, 0.16, 1.07, true);
   box(rover, materials.trim, 0, 0.719, 0.08, 0.24, 0.07, 0.25);
@@ -1117,7 +1145,7 @@ export function createWorld(canvas, {
   cameraHead.position.set(0, 0.953, 0.08);
   rover.add(cameraHead);
   box(cameraHead, materials.trim, 0, 0, 0, 0.59, 0.225, 0.39, true);
-  box(cameraHead, materials.red, 0, 0.121, -0.007, 0.57, 0.049, 0.36);
+  box(cameraHead, materials.action, 0, 0.121, -0.007, 0.57, 0.049, 0.36);
   const forwardCylinder = new THREE.CylinderGeometry(0.5, 0.5, 1, 16).rotateX(Math.PI / 2);
   batch(forwardCylinder, materials.steel, [[-0.11, 0.018, 0.205, 0.194, 0.194, 0.048]], false, cameraHead);
   batch(forwardCylinder, materials.lens, [[-0.11, 0.018, 0.234, 0.145, 0.145, 0.023]], false, cameraHead);
@@ -1182,7 +1210,7 @@ export function createWorld(canvas, {
   rollTracks(0, 0);
 
   const scan = new THREE.Mesh(planeGeometry, new THREE.MeshBasicMaterial({
-    color: 0xf6eddb, transparent: true, opacity: 0, depthWrite: false,
+    color: 0xdce4f0, transparent: true, opacity: 0, depthWrite: false,
   }));
   scan.rotation.x = -Math.PI / 2;
   scan.renderOrder = 1;
@@ -1691,11 +1719,10 @@ export function createWorld(canvas, {
     const elapsed = (time - dockedAt) / 1000;
     const pulsing = dockedAt !== 0 && elapsed < PULSE_SECONDS && !motion.matches;
     if (!pulsing) dockedAt = 0;
-    const lit = active?.id === 'contact' && !motion.matches;
+    const lit = active?.id === 'contact';
     const flash = pulsing ? Math.sin(Math.PI * Math.max(0, elapsed) / PULSE_SECONDS) : 0;
-    connector.emissive.setHex(lit || pulsing ? palette.j1.emission : palette.j1.off);
-    connector.emissiveIntensity = 0.25 + flash * 0.62;
-    contactLight.color.setHex(lit || pulsing ? palette.j1.lit : palette.j1.idle);
+    connector.emissiveIntensity = lit ? 0.1 + flash * 0.32 : flash * 0.32;
+    contactLight.color.copy(edgeIdle).lerp(edgeLit, Math.max(lit ? 0.62 : 0, flash));
   }
 
   function updateRobotDetail(time, dt, travel, turn) {
@@ -1785,7 +1812,7 @@ export function createWorld(canvas, {
           ? targetY : group.position.y + lift * Math.min(1, dt * 12);
         renderer.shadowMap.needsUpdate = true;
       }
-      if (!isContact) body.material = selected ? materials.red : materials.chip;
+      if (!isContact) body.material = selected ? materials.action : materials.chip;
     }
     updateClosingBeat(time);
     updateBoardActivity(time);

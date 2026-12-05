@@ -16,10 +16,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | ${siteConfig.role}`,
+    default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
   },
-  description: siteConfig.tagline,
+  description: siteConfig.description,
   keywords: [
     "Full-stack Developer",
     "SaaS Developer",
@@ -30,20 +30,20 @@ export const metadata: Metadata = {
     "Upwork Freelancer",
     "Business Automation",
   ],
-  authors: [{ name: siteConfig.name }],
-  creator: siteConfig.name,
+  authors: [{ name: siteConfig.founder }],
+  creator: siteConfig.founder,
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | ${siteConfig.role}`,
-    description: siteConfig.tagline,
+    title: siteConfig.title,
+    description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | ${siteConfig.role}`,
-    description: siteConfig.tagline,
+    title: siteConfig.title,
+    description: siteConfig.description,
   },
   robots: {
     index: true,
