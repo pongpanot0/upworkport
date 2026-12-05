@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="en" data-lang="en" data-phase="intro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pongpanot Samarkkarn — Senior Software Engineer</title>
+  <meta name="description" content="Whole products, one engineer: API, database, web, iOS and Android.">
+  <link rel="canonical" href="https://pongpanot.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pongpanot Samarkkarn — Senior Software Engineer">
+  <meta property="og:description" content="Whole products, one engineer: API, database, web, iOS and Android.">
+  <meta property="og:url" content="https://pongpanot.dev/">
+  <meta property="og:image" content="https://pongpanot.dev/opengraph-image">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pongpanot Samarkkarn — Senior Software Engineer">
+  <meta name="twitter:description" content="Whole products, one engineer: API, database, web, iOS and Android.">
+  <meta name="twitter:image" content="https://pongpanot.dev/opengraph-image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Pongpanot Samarkkarn",
+      "jobTitle": "Senior Software Engineer",
+      "url": "https://pongpanot.dev/",
+      "email": "pongpanot0@gmail.com",
+      "sameAs": [
+        "https://www.upwork.com/freelancers/~01b60c7a556066862d",
+        "https://www.linkedin.com/in/pongpanot-samarkkarn-13000b212/",
+        "https://github.com/pongpanot0"
+      ]
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <script type="importmap">
+    {"imports":{"three":"/world/vendor/three.module.js"}}
+  </script>
+  <script>
+    document.documentElement.dataset.board =
+      new URLSearchParams(location.search).get('board') === 'white' ? 'white' : 'black';
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fff;
+      --ink: #0f0f0f;
+      --ink-2: #3a3a3a;
+      --muted: #5c5c5c;
+      --hair: #c9c9c6;
+      --hair-soft: #e4e3df;
+      --signal: #c41e16;
+      --red-ink: #a3170f;
+      --gutter: clamp(16px, 3.2vw, 52px);
+      --sans: "Schibsted Grotesk", Anuphan, system-ui, sans-serif;
+      --thai: Anuphan, "Schibsted Grotesk", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sheet-height: min(49%, 345px);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html[data-lang="en"] .th, html[data-lang="th"] .en, [hidden] { display: none !important; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.55 var(--sans); }
+    html[data-lang="th"] body { font-family: var(--thai); line-height: 1.65; }
+    h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+    button, summary, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; }
+    summary, button { cursor: pointer; }
+    button, a { touch-action: manipulation; }
+    a { color: inherit; text-underline-offset: .18em; }
+    :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+    .strip :focus-visible, .panel-head :focus-visible { outline-color: white; }
+    .part { font: 500 12px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+    .strip {
+      position: relative; z-index: 3; min-height: 54px; padding: 6px var(--gutter);
+      display: flex; align-items: center; gap: 17px; background: var(--ink); color: var(--paper);
+    }
+    .strip > .part { font-size: 13px; white-space: nowrap; }
+    .strip-role { color: #d1d1d0; font-size: 13px; }
+    .strip-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+    .strip-control, .lang button {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 34px;
+      padding: 0 11px; border: 1px solid #5a5a5a; background: transparent; color: inherit;
+      white-space: nowrap; text-decoration: none; font-size: 12px; font-weight: 700;
+    }
+    .strip-control:hover, .lang button:hover { background: #2b2b2b; }
+    .lang { display: flex; }
+    .lang button { min-width: 36px; padding: 0 6px; }
+    .lang button + button { border-left: 0; }
+    .lang button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+    .email { background: var(--signal); color: var(--paper); border-color: var(--signal); }
+    .email:hover { background: var(--red-ink); border-color: var(--red-ink); }
+    .directory summary { list-style: none; gap: 7px; }
+    .directory summary::-webkit-details-marker { display: none; }
+    .directory summary::after {
+      content: ""; width: 6px; height: 6px; border-right: 1px solid; border-bottom: 1px solid;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .directory[open] summary::after { transform: translateY(1px) rotate(225deg); }
+    .directory-sheet {
+      position: absolute; z-index: 3; right: var(--gutter); top: calc(100% - 1px);
+      width: min(345px, calc(100vw - 2 * var(--gutter))); max-height: min(70dvh, 565px); overflow: auto;
+      color: var(--ink); background: var(--paper); border: 1px solid var(--ink);
+    }
+    .directory ol { padding: 0; list-style: none; }
+    .directory-heading {
+      padding: 8px 13px 3px; color: var(--muted); font-size: 12px; font-weight: 750;
+    }
+    .directory ol + .directory-heading, .directory-contact { border-top: 1px solid var(--hair); }
+    .directory li + li { border-top: 1px solid var(--hair-soft); }
+    .directory li a {
+      display: grid; grid-template-columns: 37px 1fr; align-items: center;
+      min-height: 42px; padding: 9px 13px; text-decoration: none; font-weight: 700; font-size: 14px;
+    }
+    .directory li a:hover, .directory li a[aria-current] { background: var(--hair-soft); }
+    .directory li a:focus-visible { outline-color: var(--signal); outline-offset: -3px; }
+    .directory .part { color: var(--muted); }
+    .overview {
+      width: 100%; min-height: 42px; padding: 8px 13px;
+      text-align: left; font-weight: 700; font-size: 13px;
+      background: var(--paper); border: 0; border-top: 1px solid var(--hair);
+    }
+    .overview:hover { background: var(--hair-soft); }
+    .overview:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+
+    html, body { height: 100%; overflow: hidden; }
+    :root { --strip-height: 54px; }
+    .strip { position: absolute; inset: 0 0 auto; }
+    .page { height: 100vh; height: 100dvh; }
+    .mast {
+      position: absolute; z-index: 2; top: calc(var(--strip-height) + 18px); left: var(--gutter);
+      pointer-events: none; transition: opacity .18s ease-out;
+    }
+    .mast h1 {
+      font: 800 clamp(26px, 3.1vw, 46px)/1 var(--sans);
+      letter-spacing: -.052em;
+    }
+    .mast p { margin-top: 5px; font-size: clamp(13px, 1.1vw, 16px); font-weight: 600; color: var(--ink-2); }
+    html[data-following] .mast { opacity: 0; transition: none; }
+    .figure, .stage { height: 100%; }
+    .stage { position: relative; isolation: isolate; overflow: hidden; background: #ecebe7; }
+    .stage canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+    .stage canvas:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+    .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .icon { flex-shrink: 0; }
+    .caption {
+      position: absolute; z-index: 1; right: var(--gutter); bottom: 10px;
+      padding: 6px 9px; background: #fffffff0; border: 1px solid var(--hair);
+      color: var(--ink-2); font-size: 12px; pointer-events: none;
+    }
+    .controls { display: flex; align-items: center; flex-wrap: wrap; justify-content: end; gap: 5px 8px; }
+    .controls kbd {
+      display: inline-block; padding: 1px 5px; border: 1px solid var(--hair);
+      font: 700 11px/1.5 var(--sans); color: var(--ink); white-space: nowrap;
+    }
+    .touch-hint { display: none; }
+
+    .panel {
+      position: absolute; z-index: 2; right: 14px; top: calc(var(--strip-height) + 14px);
+      width: min(460px, 46%); max-height: calc(100% - var(--strip-height) - 74px);
+      display: flex; flex-direction: column;
+      background: var(--paper); border: 1px solid var(--ink);
+      transform: translateX(calc(100% + 16px)); opacity: 0; visibility: hidden;
+      transition: transform .24s cubic-bezier(.2,.75,.22,1), opacity .2s, visibility 0s linear .24s;
+    }
+    .panel[data-open] {
+      transform: translateX(0); opacity: 1; visibility: visible; transition-delay: 0s;
+    }
+    .panel-head {
+      background: var(--ink); color: var(--paper); display: flex;
+      align-items: center; justify-content: space-between; padding-left: 12px; gap: 9px;
+    }
+    .panel-head h2 {
+      display: flex; align-items: center; gap: 9px; min-width: 0;
+      font-size: 16px; font-weight: 800; line-height: 1.28;
+    }
+    .panel-head small { color: #c9c9c6; }
+    .panel-head button, .panel-head, .panel-footer { flex-shrink: 0; }
+    .panel-head button {
+      align-self: stretch; width: 43px; min-height: 42px; font-size: 24px; line-height: 1;
+      color: white; background: transparent; border: 0; border-left: 1px solid #5a5a5a;
+    }
+    .panel-head button:hover { background: #2b2b2b; }
+    .panel-head button:focus-visible { outline-offset: -4px; }
+    .panel-content { min-height: 0; overflow: auto; overscroll-behavior: contain; }
+    .panel-footer {
+      display: grid; grid-template-columns: auto minmax(70px, auto) minmax(0, 1fr);
+      align-items: center; gap: 7px; padding: 5px 10px;
+      border-top: 1px solid var(--ink); background: var(--paper);
+    }
+    .panel-footer .step {
+      padding: 0 3px; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+    .panel-footer button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      min-height: 40px; padding: 5px 7px; font-size: 13px; font-weight: 750;
+      background: transparent; border: 1px solid transparent; line-height: 1.25;
+    }
+    .panel-footer button svg { flex: none; }
+    .panel-footer button:enabled:hover { border-color: var(--ink); }
+    .panel-footer button:disabled { color: var(--muted); cursor: default; }
+    .panel-footer #panel-next { justify-self: end; text-align: right; }
+    .tour-control {
+      position: absolute; z-index: 2; left: var(--gutter); bottom: 10px; min-height: 40px;
+      padding: 6px 11px; border: 1px solid var(--ink); background: var(--paper);
+      font-size: 13px; font-weight: 650;
+    }
+    .tour-control:hover { background: var(--hair-soft); }
+    .tour-divider { margin-inline: 3px; }
+    .tour-resume strong { text-decoration: underline; text-underline-offset: .18em; }
+    .tour-control[data-state="paused"] .tour-pause,
+    .tour-control:not([data-state="paused"]) .tour-resume { display: none; }
+    .station { padding: 15px 16px 17px; }
+    .shots { margin: 14px 0 0; padding: 0 0 6px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--ink) transparent; }
+    .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; }
+    .shots a { display: block; border: 1px solid var(--ink); background: var(--hair-soft, #e4e3df); line-height: 0; }
+    .shots a:hover, .shots a:focus-visible { border-color: var(--red, #c41e16); }
+    .shots img { display: block; height: 220px; width: auto; max-width: none; }
+    .shots figure.desktop img { height: 200px; }
+    .shots figcaption { font-size: 11.5px; line-height: 1.4; color: var(--muted); margin-top: 6px; width: 0; min-width: 100%; }
+    .station-action .ext, .ext { vertical-align: -1px; margin-left: 4px; }
+    .station h3 { font-size: 21px; font-weight: 800; letter-spacing: -.025em; line-height: 1.22; }
+    html[data-lang="th"] .station h3 { letter-spacing: 0; }
+    .station > p { margin-top: 7px; color: var(--ink-2); }
+    .station > p:first-child { margin-top: 0; }
+    .station .pitch { font-size: 16px; line-height: 1.42; font-weight: 750; }
+    .station .proof { font-size: 13px; color: var(--muted); }
+    .timeline-group { margin-top: 14px; }
+    .timeline-group h3 {
+      padding-top: 9px; border-top: 1px solid var(--hair-soft);
+      font-size: 13px; letter-spacing: 0;
+    }
+    .timeline-list { padding: 0; list-style: none; font-size: 13px; line-height: 1.45; }
+    .timeline-list li { margin-top: 7px; color: var(--ink-2); }
+    .timeline-list strong { color: var(--ink); }
+    .timeline-stack { color: var(--muted); }
+    .timeline-link {
+      padding: 3px 0; border: 0; background: transparent; font-size: 12px;
+      text-decoration: underline; text-underline-offset: .18em;
+    }
+    .timeline-list li:has(.timeline-link) { margin-top: 3px; }
+    .station .subhead { margin-top: 16px; font-size: 16px; }
+    .status { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
+    .live-link { color: var(--red-ink); font-weight: 800; }
+    .side-build { border-top: 1px solid var(--hair); margin-top: 13px; padding-top: 11px; }
+    .side-build h3 { font-size: 16px; }
+    .side-build p { margin-top: 5px; color: var(--ink-2); font-size: 14px; }
+    .background-list { padding-left: 19px; margin-top: 7px; font-size: 13px; }
+    .availability { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; padding: 0; font-size: 13px; }
+    .availability strong { color: var(--red-ink); }
+    #contact > p { font-size: 14px; line-height: 1.45; }
+    .specs { margin-top: 14px; border-top: 1px solid var(--hair); }
+    .specs > div { display: grid; grid-template-columns: 91px minmax(0, 1fr); gap: 9px; border-bottom: 1px solid var(--hair); padding: 8px 0; }
+    .specs dt { font-weight: 700; }
+    .specs dd, .roles .background-list { color: var(--ink-2); }
+    .specs, .roles { font-size: 13px; }
+    .roles { list-style: none; padding: 0; }
+    .roles > li { border-bottom: 1px solid var(--hair); padding-bottom: 10px; }
+    .roles time, .roles .company { display: block; color: var(--muted); font-size: 12px; }
+    .roles h3 { font-size: 18px; line-height: 1.35; }
+    .roles .background-list { margin-top: 4px; }
+    .station-action {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px;
+      margin-top: 15px; padding: 7px 12px; border: 1px solid var(--ink); text-decoration: none; font-weight: 800;
+    }
+    .station-action:not(.email):hover, .station-action.primary {
+      background: var(--ink); color: var(--paper);
+    }
+    .station-action.primary:hover { background: var(--ink-2); }
+    .start-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+    .start-actions .station-action { font-size: 13px; margin-top: 10px; }
+    .station-action.email { font-size: 16px; width: 100%; border-color: var(--signal); }
+    .links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-weight: 700; font-size: 13px; }
+
+    .joystick {
+      display: none; position: absolute; z-index: 1; left: 15px; bottom: 16px; width: 86px; height: 86px;
+      border: 1px solid var(--hair); border-radius: 50%; background: #ffffffe8; touch-action: none; user-select: none;
+    }
+    .joystick::before, .joystick::after { position: absolute; content: ""; background: var(--hair); pointer-events: none; }
+    .joystick::before { left: 50%; top: 7px; bottom: 7px; width: 1px; }
+    .joystick::after { top: 50%; left: 7px; right: 7px; height: 1px; }
+    .joystick i {
+      position: absolute; z-index: 1; top: 50%; left: 50%; width: 34px; height: 34px; background: var(--ink);
+      border: 2px solid var(--paper); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+    }
+    .fallback { position: absolute; inset: 0; display: grid; place-content: center; padding: 22px; text-align: center; }
+    .fallback a { font-weight: 800; }
+    .stage[data-unavailable] canvas, .stage[data-unavailable] .joystick { display: none; }
+
+    @media (pointer: coarse) {
+      .joystick { display: block; }
+      .desktop-hint { display: none; }
+      .touch-hint { display: inline; }
+    }
+    @media (max-width: 759px) {
+      :root { --strip-height: 52px; }
+      .strip { min-height: 52px; gap: 8px; padding-block: 4px; }
+      .strip-role { display: none; }
+      .strip-controls { gap: 6px; }
+      .strip-control, .lang button { min-height: 38px; padding-inline: 7px; }
+      .lang button { min-width: 33px; }
+      .mast { top: calc(var(--strip-height) + 12px); right: var(--gutter); }
+      .mast h1 { font-size: clamp(24px, 7.4vw, 34px); }
+      .mast p { margin-top: 4px; }
+      .panel {
+        top: auto; right: 0; bottom: 0; left: 0; width: auto; max-height: var(--sheet-height);
+        border-inline: 0; border-bottom: 0; transform: translateY(calc(100% + 1px));
+      }
+      .stage:has(.panel[data-open]) .joystick:not([data-dragging]) { bottom: calc(var(--panel-offset, var(--sheet-height)) + 9px); }
+      .joystick { display: block; left: 9px; bottom: 9px; width: 75px; height: 75px; }
+      .tour-control { left: auto; right: var(--gutter); bottom: auto; top: calc(var(--strip-height) + 8px); }
+      .figure:has(.panel[data-open]) .caption { display: none; }
+      .desktop-hint { display: none; }
+      .touch-hint { display: inline; }
+      .station { padding: 12px 14px 14px; }
+    }
+    @media (max-width: 365px) {
+      .strip { padding-inline: 10px; }
+      .strip-control, .lang button { padding-inline: 5px; }
+      .strip-controls { gap: 4px; }
+      .start-actions .station-action { padding-inline: 9px; }
+    }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+    }
+    html:not([data-phase="ready"]) :is(.strip, .mast, .caption, .joystick) { opacity: 0; pointer-events: none; }
+    html[data-animated-ready] :is(.strip, .caption, .joystick) { transition: opacity .4s ease-out; }
+    html[data-animated-ready] .strip:focus-within { transition: none; }
+    html[data-phase="intro"] .stage { touch-action: none; }
+    .intro-trigger {
+      position: absolute; z-index: 2; left: 50%; bottom: calc(clamp(24px, 6vh, 56px) + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 14px 26px;
+      border: 1px solid var(--ink); border-radius: 0; background: var(--ink); color: var(--paper);
+      font-size: 16px; line-height: 1.25; font-weight: 800; white-space: nowrap; transition: opacity .22s ease-out;
+    }
+    .intro-trigger:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px; box-shadow: 0 0 0 5px var(--ink); }
+    html:not([data-phase="intro"]) .intro-trigger { opacity: 0; pointer-events: none; }
+
+    html[data-board="black"] {
+      --board-page: #0c0c0d;
+      --board-text: #f2f0ea;
+      --board-secondary: #cac8c2;
+      --board-control: #17181a;
+      --board-keycap: #2a2c30;
+      --board-control-line: #797b80;
+    }
+    html[data-board="black"] :is(body, .stage) { background: var(--board-page); }
+    html[data-board="black"] :is(.mast, .fallback) { color: var(--board-text); }
+    html[data-board="black"] :is(.mast p, .caption) { color: var(--board-secondary); }
+    html[data-board="black"] :is(.caption, .joystick) {
+      background: var(--board-control); border-color: var(--board-control-line);
+    }
+    html[data-board="black"] .controls kbd {
+      color: var(--board-text); background: var(--board-keycap); border-color: var(--board-control-line);
+    }
+    html[data-board="black"] .joystick::before,
+    html[data-board="black"] .joystick::after { background: var(--board-control-line); }
+    html[data-board="black"] .joystick i { background: var(--board-secondary); border-color: var(--board-page); }
+    html[data-board="black"] .intro-trigger { border-color: var(--board-control-line); }
+    html[data-board="black"] :is(.stage canvas, .tour-control):focus-visible { outline-color: var(--board-text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
+    <symbol id="mail-icon" viewBox="0 0 20 20">
+      <rect x="2" y="4.5" width="16" height="11" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="m2.5 5.5 7.5 5.3 7.5-5.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+    </symbol>
+  </svg>
+  <header class="strip" inert>
+    <span class="part">PS-2022</span>
+    <span class="strip-role"><span class="en">Senior Software Engineer</span><span class="th">วิศวกรซอฟต์แวร์อาวุโส</span></span>
+    <div class="strip-controls">
+      <details class="directory" id="directory">
+        <summary class="strip-control"><span class="en">Stations</span><span class="th">สถานี</span></summary>
+        <div class="directory-sheet">
+          <p class="directory-heading" id="directory-featured"><span class="en">Featured work</span><span class="th">ผลงานเด่น</span></p>
+          <ol aria-labelledby="directory-featured">
+            <li><a href="#start"><span class="part">P1</span><span data-name><span class="en">Start</span><span class="th">จุดเริ่มต้น</span></span></a></li>
+            <li><a href="#samnuan"><span class="part">U1</span><span data-name>Samnuan</span></a></li>
+            <li><a href="#golfmigo"><span class="part">U2</span><span data-name>GolfMigo</span></a></li>
+            <li><a href="#also-built"><span class="part">U3</span><span data-name><span class="en">Also built</span><span class="th">งานอื่น ๆ</span></span></a></li>
+          </ol>
+          <p class="directory-heading" id="directory-timeline"><span class="en">Timeline</span><span class="th">เส้นทางการทำงาน</span></p>
+          <ol aria-labelledby="directory-timeline">
+            <li><a href="#y2022"><span class="part">T1</span><span data-name>2022</span></a></li>
+            <li><a href="#y2023"><span class="part">T2</span><span data-name>2023–2025</span></a></li>
+            <li><a href="#y2025"><span class="part">T3</span><span data-name>2025–2026</span></a></li>
+            <li><a href="#now"><span class="part">T4</span><span data-name><span class="en">Now</span><span class="th">ปัจจุบัน</span></span></a></li>
+          </ol>
+          <ol class="directory-contact">
+            <li><a href="#contact"><span class="part">J1</span><span data-name><span class="en">Start a project</span><span class="th">เริ่มโปรเจกต์</span></span></a></li>
+          </ol>
+          <button type="button" id="overview" class="overview"><span class="en">Board overview</span><span class="th">ดูแผงวงจรทั้งหมด</span></button>
+        </div>
+      </details>
+      <a class="strip-control" id="cv-link" href="/cv.html"><span class="en">Read the CV</span><span class="th">อ่านประวัติ</span></a>
+      <div class="lang" id="language" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-set-lang="th" aria-pressed="false">TH</button>
+      </div>
+      <a class="strip-control email" href="mailto:pongpanot0@gmail.com?subject=Project%20enquiry"><span class="en">Email</span><span class="th">อีเมล</span></a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="mast" aria-labelledby="name">
+      <h1 id="name" lang="en">Pongpanot Samarkkarn</h1>
+      <p><span class="en">Senior Software Engineer</span><span class="th">วิศวกรซอฟต์แวร์อาวุโส</span></p>
+    </section>
+
+    <figure class="figure">
+      <div class="stage" id="stage">
+        <canvas id="board" tabindex="-1" aria-label="Drivable circuit board" aria-describedby="board-controls"></canvas>
+        <button class="intro-trigger" id="see-more" type="button" aria-describedby="intro-pitch" hidden><span class="en">See what I've shipped</span><span class="th">ดูงานที่ทำเสร็จจริง</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button>
+        <p class="sr-only" id="intro-pitch"><span class="en">Whole products, one engineer:<br>API, database, web, iOS and Android.</span><span class="th">ผมพัฒนาโปรดักต์ครบวงจรด้วยตัวคนเดียว<br>ตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android</span></p>
+        <button id="tour-control" class="tour-control" type="button" data-tour-control hidden>
+          <span class="tour-pause"><span class="en">Pause tour</span><span class="th">พักทัวร์</span></span>
+          <span class="tour-resume"><span><span class="en">Tour paused</span><span class="th">พักทัวร์แล้ว</span></span><span class="tour-divider" aria-hidden="true"> · </span><strong><span class="en">Resume</span><span class="th">ชมต่อ</span></strong></span>
+        </button>
+        <div class="joystick" id="joystick" aria-hidden="true" inert><i></i></div>
+        <div class="fallback" id="fallback" hidden>
+          <p><span class="en">The 3D circuit board is unavailable.</span><span class="th">ไม่สามารถเปิดแผงวงจร 3 มิติได้</span></p>
+          <p><a class="cv-fallback" href="/cv.html"><span class="en">Read the CV</span><span class="th">อ่านประวัติ</span></a></p>
+        </div>
+        <noscript><div class="fallback"><p>Enable JavaScript to drive the board, or <a href="/cv.html">read the CV</a>.</p></div></noscript>
+
+        <aside class="panel" id="station-panel" aria-labelledby="panel-title" inert>
+          <div class="panel-head">
+            <h2 id="panel-title" tabindex="-1"><span id="panel-name"></span><small class="part" id="panel-code"></small></h2>
+            <button id="close-panel" type="button" aria-label="Close station"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg></button>
+          </div>
+          <div class="panel-content" id="station-content">
+            <section class="station" id="start" hidden>
+              <h3 lang="en">Pongpanot Samarkkarn</h3>
+              <p class="pitch"><span class="en">Whole products, one engineer:<br>API, database, web, iOS and Android.</span><span class="th">ผมพัฒนาโปรดักต์ครบวงจรด้วยตัวคนเดียว<br>ตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android</span></p>
+              <p class="proof"><span class="en">4+ years · 70+ GitHub repositories since 2020 · live SaaS at samnuan.com · iOS + Android app in store testing · Bangkok, UTC+7</span><span class="th">ประสบการณ์ 4+ ปี · มี repo บน GitHub กว่า 70 รายการตั้งแต่ปี 2020 · SaaS ใช้งานจริงที่ samnuan.com · แอป iOS และ Android อยู่ระหว่างทดสอบบนสโตร์ · กรุงเทพฯ UTC+7</span></p>
+              <div class="start-actions">
+                <button class="station-action primary" id="start-tour" type="button" data-tour-control><span class="en">Take the tour</span><span class="th">เริ่มชมผลงาน</span></button>
+                <a class="station-action" href="mailto:pongpanot0@gmail.com?subject=Project%20enquiry"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#mail-icon"/></svg><span class="en">Email me</span><span class="th">ส่งอีเมลถึงผม</span></a>
+              </div>
+            </section>
+
+            <section class="station" id="samnuan" hidden>
+              <a class="live-link" href="https://samnuan.com"><span class="en">Live · samnuan.com</span><span class="th">ใช้งานจริง · samnuan.com</span><svg class="ext" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5 11l6-6M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+              <p><span class="en">Case and office management SaaS for Thai law firms, with a web app, client portal and mobile app. Built solo, June to November 2026.</span><span class="th">ระบบบริหารคดีและสำนักงานสำหรับสำนักงานกฎหมายไทย มีเว็บแอป พอร์ทัลลูกความ และแอปมือถือ พัฒนาคนเดียวช่วง มิ.ย.–พ.ย. 2026</span></p>
+              <dl class="specs">
+                <div><dt><span class="en">Thai rules</span><span class="th">กฎเกณฑ์ไทย</span></dt><dd><span class="en">Court deadlines that skip Thai public holidays; court fees from the Civil Procedure Code table</span><span class="th">คำนวณวันครบกำหนดศาลโดยข้ามวันหยุดราชการ และคิดค่าธรรมเนียมศาลตามตารางในกฎหมาย</span></dd></div>
+                <div><dt><span class="en">Billing</span><span class="th">การเรียกเก็บเงิน</span></dt><dd><span class="en">Invoices with Thai VAT classes and withholding tax; Stripe subscriptions</span><span class="th">ใบแจ้งหนี้แยกประเภท VAT และภาษีหัก ณ ที่จ่าย สมัครสมาชิกผ่าน Stripe</span></dd></div>
+                <div><dt><span class="en">Team and clients</span><span class="th">ทีมงานและลูกความ</span></dt><dd><span class="en">Role-based access, court calendar, client updates over LINE</span><span class="th">สิทธิ์ตามบทบาท ปฏิทินนัดศาล แจ้งความคืบหน้าลูกความผ่าน LINE</span></dd></div>
+                <div><dt><span class="en">Stack</span><span class="th">เทคโนโลยี</span></dt><dd>Next.js 15, NestJS 11, Prisma, PostgreSQL 16, Expo, Stripe</dd></div>
+              </dl>
+            </section>
+
+            <section class="station" id="golfmigo" hidden>
+              <span class="status"><span class="en">Beta · iOS + Android</span><span class="th">เบตา · iOS + Android</span></span>
+              <p><span class="en">A golf launch monitor that uses one phone to measure ball speed and launch angle from a swing video. In TestFlight and Google Play testing.</span><span class="th">แอปวัดความเร็วและมุมออกตัวของลูกกอล์ฟจากวิดีโอวงสวิงบนมือถือเครื่องเดียว กำลังทดสอบบน TestFlight และ Google Play</span></p>
+              <dl class="specs">
+                <div><dt><span class="en">Vision</span><span class="th">ประมวลผลภาพ</span></dt><dd><span class="en">Shared C++17 core for 240 fps ball detection, rolling-shutter correction and ball-flight physics.</span><span class="th">แกน C++17 ที่ใช้ร่วมกันสองแพลตฟอร์ม จับลูกจากวิดีโอ 240 fps แก้ภาพเพี้ยนจาก rolling shutter และคำนวณวิถีลูก</span></dd></div>
+                <div><dt><span class="en">Apps</span><span class="th">แอปมือถือ</span></dt><dd><span class="en">Native Swift and Kotlin apps: slow-motion replay, pose tracking, personal records, share clips</span><span class="th">แอป native ด้วย Swift และ Kotlin: ภาพสโลว์ จับท่าสวิง สถิติส่วนตัว และคลิปไว้แชร์</span></dd></div>
+                <div><dt><span class="en">Stack</span><span class="th">เทคโนโลยี</span></dt><dd>C++17, Swift, Kotlin, Apple Vision, MediaPipe, Supabase</dd></div>
+              </dl>
+            </section>
+
+            <section class="station" id="also-built" hidden>
+              <p><span class="en">Side builds and explorations</span><span class="th">โปรเจกต์ที่ทำควบคู่และงานทดลอง</span></p>
+              <article class="side-build" id="business-ops">
+                <h3>Business Operations SaaS</h3>
+                <span class="status"><span class="en">Reference design</span><span class="th">เคสตัวอย่าง</span></span>
+                <p><span class="en">Multi-tenant workspace for distributors with many branches: customers, catalog, stock, orders and approvals.</span><span class="th">ระบบหลายผู้เช่าสำหรับธุรกิจจัดจำหน่ายหลายสาขา รวมลูกค้า สินค้า สต็อก ออเดอร์ และการอนุมัติ</span></p>
+                <ul class="background-list">
+                  <li><span class="en">Tenant isolation with PostgreSQL row-level security; four roles; multi-step approvals</span><span class="th">แยกข้อมูลแต่ละบริษัทด้วย row-level security มี 4 บทบาท อนุมัติได้หลายขั้น</span></li>
+                  <li><span class="en">Realtime notifications, KPI dashboard, CSV import and export, audit trail</span><span class="th">แจ้งเตือนเรียลไทม์ แดชบอร์ด KPI นำเข้า/ส่งออก CSV และประวัติการแก้ไข</span></li>
+                </ul>
+                <p class="proof"><strong><span class="en">Stack</span><span class="th">เทคโนโลยี</span></strong> · Next.js, NestJS, PostgreSQL, Redis, Socket.io, MinIO</p>
+              </article>
+              <article class="side-build" id="medremind">
+                <h3>medremind</h3>
+                <span class="status"><span class="en">In development</span><span class="th">กำลังพัฒนา</span></span>
+                <p><span class="en">Medicine reminders for older parents. AI reads Thai medicine envelopes, printed or handwritten, into a schedule the family confirms.</span><span class="th">แอปเตือนกินยาสำหรับพ่อแม่สูงวัย AI อ่านซองยาภาษาไทยทั้งแบบพิมพ์และเขียนมือ แล้วจัดเป็นตารางให้ลูกตรวจและยืนยัน</span></p>
+                <ul class="background-list">
+                  <li><span class="en">Full-screen alarm until the dose is confirmed; a missed dose alerts the adult child</span><span class="th">ปลุกเต็มจอจนกว่าจะกดยืนยัน ถ้าพลาดมื้อยาจะแจ้งเตือนลูก</span></li>
+                </ul>
+                <p class="proof"><strong><span class="en">Stack</span><span class="th">เทคโนโลยี</span></strong> · Flutter, Firebase, Vision AI</p>
+              </article>
+              <article class="side-build" id="introverthubs">
+                <h3>IntrovertHubs</h3>
+                <span class="status"><span class="en">Prototype</span><span class="th">ต้นแบบ</span></span>
+                <p><span class="en">Project hub for small product teams: reads docs, GitHub and Figma, then tells the team which tasks are ready to start.</span><span class="th">ศูนย์รวมงานของทีมโปรดักต์ขนาดเล็ก อ่านเอกสาร GitHub และ Figma แล้วบอกว่างานไหนพร้อมเริ่ม</span></p>
+                <p class="proof"><strong><span class="en">Stack</span><span class="th">เทคโนโลยี</span></strong> · Next.js, pgvector, Claude API, Prisma</p>
+              </article>
+              <article class="side-build" id="tender">
+                <h3>Tender Intelligence</h3>
+                <span class="status"><span class="en">Prototype</span><span class="th">ต้นแบบ</span></span>
+                <p><span class="en">Finds procurement tenders: background workers fetch, parse and version each tender, then publish it through a REST API.</span><span class="th">ค้นหางานประมูลจัดซื้อจัดจ้าง worker ดึงข้อมูล แยกรายละเอียด เก็บแต่ละเวอร์ชัน แล้วเปิดผ่าน REST API</span></p>
+                <p class="proof"><strong><span class="en">Stack</span><span class="th">เทคโนโลยี</span></strong> · NestJS, BullMQ, PostgreSQL, Next.js, Docker</p>
+              </article>
+              <h3 class="subhead"><span class="en">Smaller builds</span><span class="th">โปรเจกต์ขนาดเล็ก</span></h3>
+              <ul class="background-list">
+                <li><strong>caloriescraft</strong> · <span class="en">Snap a meal, AI estimates calories, the user confirms. Flutter, iOS.</span><span class="th">ถ่ายรูปอาหาร AI ประเมินแคลอรี่ ผู้ใช้ยืนยัน · Flutter, iOS</span></li>
+                <li><strong><span class="en">Dormitory rentals</span><span class="th">ระบบเช่าหอพัก</span></strong> · <span class="en">Owners manage rooms, contracts and bills; tenants log in by OTP, pay invoices and upload slips. NestJS, React, Flutter.</span><span class="th">เจ้าของจัดการห้อง สัญญา และบิล ผู้เช่าเข้าระบบด้วย OTP ชำระใบแจ้งหนี้และแนบสลิป · NestJS, React, Flutter</span></li>
+                <li><strong><span class="en">Law firm website</span><span class="th">เว็บสำนักงานกฎหมาย</span></strong> · <span class="en">Bilingual one-page site, static export. Next.js, Three.js.</span><span class="th">เว็บหน้าเดียวสองภาษา export เป็น static · Next.js, Three.js</span></li>
+                <li><strong><span class="en">Short-video pipeline</span><span class="th">ระบบทำคลิปสั้น</span></strong> · <span class="en">One script file becomes a vertical clip with Thai voice-over. Node.js, Playwright.</span><span class="th">ไฟล์สคริปต์เดียวกลายเป็นคลิปแนวตั้งพร้อมเสียงพากย์ไทย · Node.js, Playwright</span></li>
+                <li><strong><span class="en">Trip-planning social app</span><span class="th">แอปโซเชียลสำหรับวางแผนเที่ยว</span></strong> — <span class="en">Trip feed with likes, interest categories and trip lists.</span><span class="th">ฟีดทริปที่กดถูกใจได้ มีหมวดตามความสนใจและรายการทริป</span> <span class="timeline-stack">· Flutter, NestJS API, <span class="en">web</span><span class="th">เว็บ</span></span></li>
+                <li><strong>AI Tech Lead</strong> — <span class="en">Web chat that asks questions, splits work into a plan, then runs coding agents in separate git worktrees.</span><span class="th">เว็บแชตที่ถามรายละเอียด แบ่งงานเป็นแผน แล้วให้ coding agent ทำงานใน Git worktree แยกกัน</span> <span class="timeline-stack">· Node.js</span></li>
+                <li><strong><span class="en">This portfolio</span><span class="th">พอร์ตโฟลิโอนี้</span></strong> — <span class="en">The circuit-board city you are driving.</span><span class="th">เมืองบนแผงวงจรที่คุณกำลังขับสำรวจ</span> <span class="timeline-stack">· three.js</span></li>
+              </ul>
+            </section>
+
+            <section class="station" id="y2022" hidden>
+              <ul class="roles">
+                <li>
+                  <time datetime="2022-05"><span class="en">May 2022 – Feb 2023</span><span class="th">พ.ค. 2022 – ก.พ. 2023</span></time>
+                  <h3><span class="en">Programmer</span><span class="th">โปรแกรมเมอร์</span></h3>
+                  <span class="company"><span class="en">HIP Global · full-time · Bangkok</span><span class="th">HIP Global · พนักงานประจำ · กรุงเทพฯ</span></span>
+                  <ul class="background-list">
+                    <li><span class="en">Node.js and Next.js web apps, hardware integration over APIs and WebSockets, MongoDB, Windows Server</span><span class="th">เว็บแอปด้วย Node.js และ Next.js เชื่อมฮาร์ดแวร์ผ่าน API และ WebSocket ใช้ MongoDB และ Windows Server</span></li>
+                  </ul>
+                </li>
+              </ul>
+              <div class="timeline-group">
+                <h3><span class="en">Built in 2022</span><span class="th">ผลงานปี 2022</span></h3>
+                <ul class="timeline-list" role="list">
+                  <li><strong><span class="en">Parking management</span><span class="th">ระบบจัดการที่จอดรถ</span></strong> — <span class="en">QR payment and PDF invoices.</span><span class="th">ชำระเงินด้วย QR และออกใบแจ้งหนี้เป็น PDF</span> <span class="timeline-stack">· Node.js, Express, Next.js, MUI</span></li>
+                  <li><strong><span class="en">QR door-lock access</span><span class="th">ระบบเปิดประตูด้วย QR</span></strong> — <span class="en">API, admin dashboard and mobile app.</span><span class="th">มี API แดชบอร์ดสำหรับผู้ดูแล และแอปมือถือ</span> <span class="timeline-stack">· Express, MySQL, React, React Native (Expo)</span></li>
+                  <li><strong><span class="en">CRM with PDF invoices</span><span class="th">CRM พร้อมใบแจ้งหนี้ PDF</span></strong> — <span class="en">Customer records and documents.</span><span class="th">จัดเก็บข้อมูลลูกค้าและเอกสาร</span> <span class="timeline-stack">· Express, MySQL, React</span></li>
+                  <li><strong><span class="en">Scheduling calendar</span><span class="th">ปฏิทินนัดหมาย</span></strong> — <span class="en">Booking calendar web app.</span><span class="th">เว็บแอปสำหรับจองคิวผ่านปฏิทิน</span> <span class="timeline-stack">· React, FullCalendar</span></li>
+                  <li><strong><span class="en">Windows integration service</span><span class="th">บริการเชื่อมระบบบน Windows</span></strong> — <span class="en">Node.js calling .NET libraries through edge-js, with scheduled CSV jobs.</span><span class="th">ใช้ Node.js เรียกไลบรารี .NET ผ่าน edge-js และตั้งเวลาให้ประมวลผลไฟล์ CSV</span> <span class="timeline-stack">· Node.js, edge-js</span></li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="station" id="y2023" hidden>
+              <ul class="roles">
+                <li>
+                  <time datetime="2023-02"><span class="en">Feb 2023 – May 2025</span><span class="th">ก.พ. 2023 – พ.ค. 2025</span></time>
+                  <h3><span class="en">Back-end Developer</span><span class="th">นักพัฒนาแบ็กเอนด์</span></h3>
+                  <span class="company"><span class="en">Mconcrete · full-time · Bangkok</span><span class="th">Mconcrete · พนักงานประจำ · กรุงเทพฯ</span></span>
+                  <ul class="background-list">
+                    <li><span class="en">Web apps with a Node.js back end and React or Angular front ends</span><span class="th">เว็บแอป backend ด้วย Node.js และ frontend ด้วย React หรือ Angular</span></li>
+                    <li><span class="en">Hardware connected to software over APIs and WebSockets; MongoDB and SQL Server design; Windows Server and Ubuntu deployment</span><span class="th">เชื่อมฮาร์ดแวร์กับซอฟต์แวร์ผ่าน API และ WebSocket ออกแบบ MongoDB และ SQL Server และ deploy บน Windows Server กับ Ubuntu</span></li>
+                  </ul>
+                </li>
+              </ul>
+              <p class="proof"><span class="en">Company code is private.</span><span class="th">โค้ดเป็นข้อมูลภายในบริษัท</span></p>
+              <h3 class="subhead"><span class="en">Education</span><span class="th">การศึกษา</span></h3>
+              <p><span class="en">B.Sc. Information Technology, Phranakhon Rajabhat University, 2024</span><span class="th">ปริญญาตรี เทคโนโลยีสารสนเทศ มหาวิทยาลัยราชภัฏพระนคร ปี 2024</span></p>
+              <div class="timeline-group">
+                <h3><span class="en">Side builds</span><span class="th">โปรเจกต์ที่ทำเอง</span></h3>
+                <ul class="timeline-list" role="list">
+                  <li><strong><span class="en">Law office calendar app</span><span class="th">แอปปฏิทินสำนักงานกฎหมาย</span></strong> (<time>2024</time>) — <span class="en">Mobile app with its own server, the first version of the Samnuan idea.</span><span class="th">แอปมือถือที่มีเซิร์ฟเวอร์ของตัวเอง เป็นรุ่นแรกของแนวคิด Samnuan</span> <span class="timeline-stack">· Flutter, Node.js</span></li>
+                  <li><strong><span class="en">Travel booking site</span><span class="th">เว็บจองทริป</span></strong> (<time>2024</time>) — <span class="en">Sign-in and PromptPay QR payments.</span><span class="th">มีระบบเข้าสู่ระบบและชำระเงินด้วย QR พร้อมเพย์</span> <span class="timeline-stack">· Next.js, NextAuth, MySQL</span></li>
+                  <li><strong><span class="en">Road association website</span><span class="th">เว็บไซต์สมาคมด้านถนน</span></strong> (<time>2024</time>) — <span class="en">News, e-books as PDF and charts.</span><span class="th">มีข่าวสาร อีบุ๊กแบบ PDF และกราฟ</span> <span class="timeline-stack">· Next.js, MUI</span></li>
+                  <li><strong>LawFlow</strong> (<time>2025</time>) — <span class="en">Law-office dashboard with calendar and charts, an early step toward Samnuan.</span><span class="th">แดชบอร์ดสำนักงานกฎหมายพร้อมปฏิทินและกราฟ เป็นงานช่วงแรกก่อนพัฒนา Samnuan</span> <span class="timeline-stack">· Next.js, Chart.js</span></li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="station" id="y2025" hidden>
+              <ul class="roles">
+                <li>
+                  <time datetime="2025-05"><span class="en">May 2025 – May 2026</span><span class="th">พ.ค. 2025 – พ.ค. 2026</span></time>
+                  <h3><span class="en">Full-stack Developer</span><span class="th">นักพัฒนาฟูลสแตก</span></h3>
+                  <span class="company"><span class="en">Digile · contract, placed at a bank</span><span class="th">Digile · สัญญาจ้าง ประจำที่ธนาคาร</span></span>
+                  <ul class="background-list">
+                    <li><span class="en">Angular front ends with a structured service layer; API contracts defined with NestJS DTOs</span><span class="th">พัฒนา Frontend ด้วย Angular และออกแบบ Service Layer อย่างเป็นระบบ กำหนด API Contract ด้วย DTO จาก NestJS</span></li>
+                    <li><span class="en">UI structure and API fields designed to match business requirements; shared, reusable components</span><span class="th">ออกแบบโครงสร้าง UI และ field ของ API ให้ตรง Business Requirement สร้าง shared functions และ reusable components</span></li>
+                    <li><span class="en">Front-end and API performance work; code review, mentoring and solution design</span><span class="th">Optimize ประสิทธิภาพทั้ง Frontend และ API รีวิวโค้ด ให้คำแนะนำทีม และร่วมออกแบบ solution</span></li>
+                  </ul>
+                </li>
+              </ul>
+              <div class="timeline-group">
+                <h3><span class="en">Side builds</span><span class="th">โปรเจกต์ที่ทำเอง</span></h3>
+                <ul class="timeline-list" role="list">
+                  <li><strong><span class="en">LINE Official Account bot</span><span class="th">บอต LINE Official Account</span></strong> (<time>2025</time>) — <span class="en">Webhook service for a LINE OA.</span><span class="th">บริการ webhook สำหรับบัญชี LINE OA</span> <span class="timeline-stack">· Node.js, Express</span></li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="station" id="now" hidden>
+              <ul class="roles" id="experience">
+                <li>
+                  <time datetime="2026-05"><span class="en">May 2026 – now</span><span class="th">พ.ค. 2026 – ปัจจุบัน</span></time>
+                  <h3><span class="en">Senior Software Engineer</span><span class="th">วิศวกรซอฟต์แวร์อาวุโส</span></h3>
+                  <span class="company"><span class="en">B2B food service company · full-time</span><span class="th">บริษัทฟู้ดเซอร์วิสแบบ B2B · พนักงานประจำ</span></span>
+                  <ul class="background-list">
+                    <li><span class="en">AI tooling: chatbot prototype, Gemini Vision photo checks, AI coding agents from plan to deploy</span><span class="th">เครื่องมือ AI: ต้นแบบแชตบอต ตรวจรูปสินค้าด้วย Gemini Vision และให้ AI coding agent ทำงานตั้งแต่วางแผนถึง deploy</span></li>
+                  </ul>
+                </li>
+              </ul>
+              <div class="timeline-group">
+                <h3><span class="en">Company systems</span><span class="th">ระบบของบริษัท</span></h3>
+                <p class="proof"><span class="en">Company systems; names and code are private.</span><span class="th">ระบบของบริษัท ชื่อระบบและโค้ดเป็นข้อมูลภายใน</span></p>
+                <ul class="timeline-list" role="list">
+                  <li><strong><span class="en">B2B e-commerce platform</span><span class="th">แพลตฟอร์มอีคอมเมิร์ซ B2B</span></strong> — <span class="en">Shop, admin and warehouse web apps plus a React Native shop, on a NestJS API with PostgreSQL and job queues; Stripe payments; ERP order sync.</span><span class="th">API ด้วย NestJS + PostgreSQL และ job queue, เว็บร้านค้า หลังบ้าน และระบบคลังด้วย Next.js, แอป React Native, ชำระเงินผ่าน Stripe และซิงก์ออเดอร์กับ ERP</span> <span class="timeline-stack">· NestJS, PostgreSQL, Next.js, React Native, Stripe</span></li>
+                  <li><strong><span class="en">Commerce API</span><span class="th">API สำหรับระบบการค้า</span></strong> — <span class="en">Standalone API split out of the legacy backend.</span><span class="th">แยก commerce API ออกจาก backend เดิมให้ทำงานได้อิสระ</span> <span class="timeline-stack">· NestJS, PostgreSQL</span></li>
+                  <li><strong><span class="en">Customer support CRM</span><span class="th">CRM ฝ่ายบริการลูกค้า</span></strong> — <span class="en">Live chat and links to ERP, warehouse, transport and finance systems.</span><span class="th">แชตสด และเชื่อมระบบ ERP คลัง ขนส่ง และการเงิน</span> <span class="timeline-stack">· Angular, NestJS microservices</span></li>
+                  <li><strong><span class="en">Sales team app</span><span class="th">แอปฝ่ายขาย</span></strong> — <span class="en">Field sales app in English and Thai.</span><span class="th">แอปสำหรับทีมขายภาคสนาม ใช้ได้ทั้งภาษาไทยและอังกฤษ</span> <span class="timeline-stack">· Flutter</span></li>
+                  <li><strong><span class="en">Product photo checks</span><span class="th">ระบบตรวจรูปสินค้า</span></strong> — <span class="en">Compares new product photos against approved references with Gemini Vision.</span><span class="th">ตรวจรูปสินค้าด้วย Gemini Vision โดยเทียบภาพใหม่กับภาพอ้างอิงที่อนุมัติแล้ว</span> <span class="timeline-stack">· Gemini Vision, Node.js</span></li>
+                  <li><strong><span class="en">Product search and recommendation</span><span class="th">ระบบค้นหาและแนะนำสินค้า</span></strong> — <span class="en">Hybrid search for the product catalogue (contributor).</span><span class="th">ร่วมพัฒนาระบบค้นหาแบบผสมสำหรับแค็ตตาล็อกสินค้า</span> <span class="timeline-stack">· PostgreSQL, React</span></li>
+                </ul>
+              </div>
+              <div class="timeline-group">
+                <h3><span class="en">Also in 2026</span><span class="th">ผลงานอื่นในปี 2026</span></h3>
+                <ul class="timeline-list" role="list">
+                  <li><strong>Samnuan</strong> · <button class="timeline-link" type="button" data-open-station="samnuan"><span class="en">Open station</span><span class="th">เปิดสถานี</span> U1</button></li>
+                  <li><strong>GolfMigo</strong> <span class="en">+ live round board web page</span><span class="th">+ หน้าเว็บแสดงผลรอบกอล์ฟแบบสด</span> · <button class="timeline-link" type="button" data-open-station="golfmigo"><span class="en">Open station</span><span class="th">เปิดสถานี</span> U2</button></li>
+                  <li><strong><span class="en">Also built</span><span class="th">งานอื่น ๆ</span></strong> · <button class="timeline-link" type="button" data-open-station="also-built"><span class="en">Open station</span><span class="th">เปิดสถานี</span> U3</button></li>
+                </ul>
+              </div>
+              <h3 class="subhead"><span class="en">Strengths</span><span class="th">จุดแข็ง</span></h3>
+              <ul class="background-list">
+                <li><span class="en"><strong>Whole products, one engineer:</strong> API, database, web app, iOS and Android, release pipeline</span><span class="th"><strong>ทำได้ครบทั้งผลิตภัณฑ์:</strong> API ฐานข้อมูล เว็บแอป iOS และ Android ไปจนถึงขั้นปล่อยงาน</span></li>
+                <li><span class="en"><strong>Live in production:</strong> law-firm SaaS at <a href="https://samnuan.com" rel="noopener">samnuan.com</a></span><span class="th"><strong>ใช้งานจริงแล้ว:</strong> ระบบสำนักงานกฎหมายที่ <a href="https://samnuan.com" rel="noopener">samnuan.com</a></span></li>
+                <li><span class="en"><strong>On-device computer vision</strong> in a shared C++17 core</span><span class="th"><strong>ประมวลผลภาพบนเครื่อง</strong> ด้วยแกน C++17 ที่ใช้ร่วมกันสองแพลตฟอร์ม</span></li>
+                <li><span class="en"><strong>Thai business rules</strong> done right: court deadlines, VAT, withholding tax</span><span class="th"><strong>เข้าใจกฎธุรกิจไทย</strong>: วันนัดศาล VAT ภาษีหัก ณ ที่จ่าย</span></li>
+                <li><span class="en"><strong>AI features with a human check</strong> before anything is saved</span><span class="th"><strong>ฟีเจอร์ AI ที่ให้คนตรวจ</strong> ก่อนบันทึกทุกครั้ง</span></li>
+              </ul>
+              <p class="proof"><span class="en">4+ years · in service since May 2022</span><span class="th">ประสบการณ์ 4+ ปี · ทำงานสายซอฟต์แวร์ตั้งแต่ พ.ค. 2022</span></p>
+              <h3 class="subhead" id="skills"><span class="en">Skills</span><span class="th">ทักษะ</span></h3>
+              <dl class="specs">
+                <div><dt><span class="en">API &amp; data</span><span class="th">API และข้อมูล</span></dt><dd>TypeScript, NestJS, Node.js, PostgreSQL, Redis</dd></div>
+                <div><dt><span class="en">Web &amp; apps</span><span class="th">เว็บและแอป</span></dt><dd>Next.js, React, Angular, Flutter, React Native, Swift, Kotlin</dd></div>
+                <div><dt><span class="en">Vision &amp; AI</span><span class="th">ภาพและ AI</span></dt><dd>C++17, Claude, OpenAI, Gemini Vision</dd></div>
+                <div><dt><span class="en">Delivery</span><span class="th">เผยแพร่งาน</span></dt><dd>Docker, GitHub Actions, AWS, TestFlight, Google Play</dd></div>
+              </dl>
+            </section>
+
+            <section class="station" id="contact" hidden>
+              <ul class="availability">
+                <li><strong><span class="en">Available now</span><span class="th">พร้อมรับงานตอนนี้</span></strong></li>
+                <li><span class="en">Replies within 24 hours</span><span class="th">ตอบกลับภายใน 24 ชั่วโมง</span></li>
+              </ul>
+              <p><span class="en">Bangkok, UTC+7 — overlaps European mornings and US evenings</span><span class="th">กรุงเทพฯ UTC+7 · คุยงานได้ช่วงเช้ายุโรปและช่วงเย็นสหรัฐฯ</span></p>
+              <p class="proof"><span class="en">English: good reading and listening, basic conversation. Written English for daily work. · Thai: native</span><span class="th">ภาษาอังกฤษ: อ่านและฟังได้ดี พูดสื่อสารเบื้องต้น ใช้การเขียนเป็นหลักในงาน · ภาษาไทย: ภาษาแม่</span></p>
+              <p><span class="en">Send: what you’re building, when you need it, and a rough budget.</span><span class="th">ส่งรายละเอียดสิ่งที่อยากทำ กำหนดส่ง และงบคร่าว ๆ มาได้เลย</span></p>
+              <a class="station-action email" href="mailto:pongpanot0@gmail.com?subject=Project%20enquiry"><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#mail-icon"/></svg><span class="en">Email about a project</span><span class="th">ส่งอีเมลคุยเรื่องโปรเจกต์</span></a>
+              <div class="links">
+                <a href="https://www.upwork.com/freelancers/~01b60c7a556066862d">Upwork</a>
+                <a href="https://www.linkedin.com/in/pongpanot-samarkkarn-13000b212/">LinkedIn</a>
+                <a href="https://github.com/pongpanot0">GitHub</a>
+              </div>
+              <h3 class="subhead"><span class="en">Good fit for</span><span class="th">เหมาะกับงาน</span></h3>
+              <ul class="background-list">
+                <li><span class="en">SaaS platforms with roles, billing and portals — Samnuan · Business Operations SaaS</span><span class="th">ระบบ SaaS ที่มีสิทธิ์ผู้ใช้ ระบบสมาชิก และพอร์ทัล — Samnuan · Business Operations SaaS</span></li>
+                <li><span class="en">Mobile apps with native or camera features — GolfMigo · medremind</span><span class="th">แอปมือถือที่ใช้ฟีเจอร์ native หรือกล้อง — GolfMigo · medremind</span></li>
+                <li><span class="en">Back ends, integrations and data pipelines — ERP sync · Tender Intelligence</span><span class="th">ระบบหลังบ้าน การเชื่อมระบบ และ data pipeline — เชื่อม ERP · Tender Intelligence</span></li>
+              </ul>
+            </section>
+          </div>
+          <nav class="panel-footer" id="panel-footer" aria-label="Tour stops">
+            <span class="step" id="panel-step" aria-live="polite"></span>
+            <button type="button" id="panel-prev" data-tour-control>
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m7.5 2.5-3.5 3.5 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+              <span class="en">Prev</span><span class="th">ก่อนหน้า</span>
+            </button>
+            <button type="button" id="panel-next" data-tour-control>
+              <span id="panel-next-label"></span>
+              <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="m4.5 2.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg>
+            </button>
+          </nav>
+        </aside>
+      </div>
+
+      <figcaption class="caption" inert>
+        <span class="controls" id="board-controls">
+          <span class="desktop-hint"><kbd><span class="en">Arrows</span><span class="th">ปุ่มลูกศร</span> / WASD</kbd> · <span class="en">Move</span><span class="th">เคลื่อนที่</span></span>
+          <span class="desktop-hint"><kbd>Space</kbd> <span class="en">Open</span><span class="th">เปิด</span></span>
+          <span class="touch-hint"><span class="en">Drag to drive · Tap a chip</span><span class="th">ลากเพื่อขับ · แตะชิปเพื่อดู</span></span>
+        </span>
+      </figcaption>
+    </figure>
+  </main>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const board = document.getElementById('board');
+      const stage = document.getElementById('stage');
+      const introTrigger = document.getElementById('see-more');
+      const introPitch = document.getElementById('intro-pitch');
+      const strip = document.querySelector('.strip');
+      const caption = document.querySelector('.caption');
+      const fallback = document.getElementById('fallback');
+      const directory = document.getElementById('directory');
+      const summary = directory.querySelector('summary');
+      const stationLinks = [...directory.querySelectorAll('a')];
+      const panel = document.getElementById('station-panel');
+      const content = document.getElementById('station-content');
+      const close = document.getElementById('close-panel');
+      const panelName = document.getElementById('panel-name');
+      const panelTitle = document.getElementById('panel-title');
+      const panelCode = document.getElementById('panel-code');
+      const panelStep = document.getElementById('panel-step');
+      const panelFooter = document.getElementById('panel-footer');
+      const prev = document.getElementById('panel-prev');
+      const next = document.getElementById('panel-next');
+      const nextLabel = document.getElementById('panel-next-label');
+      const overview = document.getElementById('overview');
+      const startTour = document.getElementById('start-tour');
+      const tourControl = document.getElementById('tour-control');
+      const stops = stationLinks.map(link => ({
+        id: link.hash.slice(1), link, label: link.querySelector('[data-name]'),
+        code: link.querySelector('.part').textContent,
+        dwell: link.closest('#directory-timeline + ol') ? 10000 : 12000,
+      }));
+      const eraAliases = new Map([['track-record', 'now'], ['archive', 'y2022']]);
+      const legacyStops = new Map([
+        ['business-ops', 'also-built'], ['medremind', 'also-built'],
+        ['introverthubs', 'also-built'], ['tender', 'also-built'],
+        ['experience', 'now'], ['skills', 'now'],
+        ['start-a-project', 'contact'],
+      ]);
+      const joystick = document.getElementById('joystick');
+      const stick = joystick.querySelector('i');
+      const langButtons = [...document.querySelectorAll('[data-set-lang]')];
+      const query = new URLSearchParams(location.search);
+      const skipIntro = query.get('skip') === '1';
+      let shown = null;
+      let returnFocus = null;
+      let world = null;
+      let joystickPointer = null;
+      let joystickBounds = null;
+      let focusBoardAfterIntro = false;
+      let swipeStart = null;
+      let tourState = 'idle';
+      let tourStop = null;
+      let dwellTimer = null;
+      let contentPointer = null;
+
+      function stopName(stop) {
+        return (stop.label.querySelector('.' + root.lang) || stop.label).textContent;
+      }
+
+      function updateFooter() {
+        if (!shown) return;
+        const index = stops.findIndex(stop => stop.id === shown.id);
+        const upcoming = stops[index + 1];
+        const stop = stops[index];
+        panelName.textContent = stopName(stop);
+        panelStep.textContent = (index + 1) + ' / ' + stops.length;
+        prev.disabled = index === 0;
+        const previous = stops[index - 1];
+        const previousLabel = root.lang === 'th' ? 'ก่อนหน้า' : 'Prev';
+        prev.setAttribute('aria-label', previous ? previousLabel + ': ' + stopName(previous) : previousLabel);
+        next.hidden = !upcoming;
+        if (upcoming) {
+          const prefix = upcoming.id === 'contact' ? '' : root.lang === 'th' ? 'ถัดไป: ' : 'Next: ';
+          nextLabel.textContent = prefix + stopName(upcoming);
+        }
+      }
+
+      function setLang(lang, store = false) {
+        root.lang = root.dataset.lang = lang;
+        langButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.setLang === lang)));
+        document.getElementById('language').setAttribute('aria-label', lang === 'th' ? 'ภาษา' : 'Language');
+        board.setAttribute('aria-label', lang === 'th' ? 'แผงวงจรสำหรับขับสำรวจ' : 'Drivable circuit board');
+        close.setAttribute('aria-label', lang === 'th' ? 'ปิดแผง' : 'Close panel');
+        panelFooter.setAttribute('aria-label', lang === 'th' ? 'ลำดับการชมผลงาน' : 'Tour stops');
+        world?.setLanguage(lang);
+        updateFooter();
+        document.querySelectorAll('#cv-link, .cv-fallback').forEach(link => {
+          link.href = lang === 'th' ? '/cv.html?lang=th' : '/cv.html';
+        });
+        if (store) {
+          try { localStorage.setItem('cv-lang', lang); } catch {}
+        }
+      }
+
+      let saved;
+      try { saved = localStorage.getItem('cv-lang'); } catch {}
+      const requested = query.get('lang');
+      setLang(requested === 'th' || requested === 'en' ? requested : saved === 'th' ? 'th' : 'en');
+      langButtons.forEach(button => button.addEventListener('click', () => setLang(button.dataset.setLang, true)));
+
+      function setPhase(phase, { animate = false } = {}) {
+        const ready = phase === 'ready';
+        const available = !stage.hasAttribute('data-unavailable');
+        root.toggleAttribute('data-animated-ready', animate);
+        root.dataset.phase = phase;
+        introTrigger.hidden = phase !== 'intro' && phase !== 'reveal';
+        introTrigger.inert = phase !== 'intro';
+        strip.inert = caption.inert = !ready;
+        joystick.inert = !ready || !available;
+        board.inert = !available;
+        board.tabIndex = ready ? 0 : -1;
+        introPitch.hidden = phase !== 'intro';
+        if (ready && focusBoardAfterIntro) {
+          focusBoardAfterIntro = false;
+          (available ? board : fallback.querySelector('a')).focus({ preventScroll: true });
+        }
+      }
+
+      function requestIntro(focusBoard = false) {
+        if (!world || root.dataset.phase !== 'intro') return;
+        focusBoardAfterIntro ||= focusBoard || document.activeElement === introTrigger;
+        world.playIntro();
+      }
+
+      introTrigger.addEventListener('click', event => requestIntro(event.detail === 0));
+      document.addEventListener('keydown', event => {
+        if (root.dataset.phase !== 'intro' || event.altKey || event.ctrlKey || event.metaKey ||
+            !['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        requestIntro(true);
+      });
+      stage.addEventListener('wheel', event => {
+        if (root.dataset.phase !== 'intro' || event.deltaY <= 0 || event.ctrlKey) return;
+        event.preventDefault();
+        requestIntro();
+      }, { passive: false });
+      stage.addEventListener('pointerdown', event => {
+        if (root.dataset.phase !== 'intro' || !event.isPrimary || event.pointerType !== 'touch' ||
+            introTrigger.contains(event.target)) return;
+        swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+        stage.setPointerCapture(event.pointerId);
+      });
+      stage.addEventListener('pointerup', event => {
+        if (swipeStart?.id !== event.pointerId) return;
+        const rise = swipeStart.y - event.clientY;
+        const sideways = Math.abs(swipeStart.x - event.clientX);
+        swipeStart = null;
+        if (rise >= 36 && rise > sideways) requestIntro();
+        else if (Math.abs(rise) < 12 && sideways < 12 && world?.stationAt(event.clientX, event.clientY) === 'start') requestIntro();
+      });
+      stage.addEventListener('lostpointercapture', event => {
+        if (swipeStart?.id === event.pointerId) swipeStart = null;
+      });
+
+      function hashStation() {
+        const slug = location.hash.slice(1).toLowerCase();
+        const id = eraAliases.get(slug) || legacyStops.get(slug) || slug;
+        if (stops.some(stop => stop.id === id)) return { id, slug };
+      }
+
+      function openHashStation(destination) {
+        if (!destination) return;
+        const { id, slug } = destination;
+        if (eraAliases.has(slug)) history.replaceState(history.state, '', '#' + id);
+        setTourState('idle');
+        if (world) {
+          world.skipIntro();
+          world.jumpTo(id, 'hash');
+        } else if (stage.hasAttribute('data-unavailable')) {
+          showStation(id, 'hash');
+        }
+        const target = slug === id ? null : document.getElementById(slug);
+        if (target && shown?.contains(target)) {
+          content.scrollTop = target.getBoundingClientRect().top - content.getBoundingClientRect().top;
+        }
+      }
+
+      window.addEventListener('hashchange', () => openHashStation(hashStation()));
+      window.addEventListener('pageshow', event => {
+        if (event.persisted && world && root.dataset.phase !== 'intro' && !skipIntro && !hashStation()) location.reload();
+      });
+
+      function showStation(id, source) {
+        const stop = stops.find(entry => entry.id === id);
+        const station = document.getElementById(id);
+        if (!station || !stop) return;
+        content.querySelectorAll('.station').forEach(section => { section.hidden = section !== station; });
+        shown = station;
+        panelCode.textContent = stop.code;
+        updateFooter();
+        stops.forEach(entry => entry.link.removeAttribute('aria-current'));
+        stop.link.setAttribute('aria-current', 'location');
+        panel.inert = false;
+        panel.setAttribute('data-open', '');
+        content.scrollTop = 0;
+        if (['directory', 'keyboard', 'intro', 'navigation'].includes(source)) {
+          returnFocus = source === 'directory' || !world ? summary : board;
+          panelTitle.focus({ preventScroll: true });
+        }
+        if (source === 'tour' && tourState === 'running') {
+          const index = stops.indexOf(stop);
+          if (index === stops.length - 1) {
+            if (document.activeElement === tourControl) panelTitle.focus({ preventScroll: true });
+            setTourState('idle');
+          } else {
+            clearTimeout(dwellTimer);
+            const dwell = stop.id === 'start' ? 8000 : stop.dwell;
+            dwellTimer = setTimeout(() => visit(index + 1, 'tour'), dwell);
+          }
+        }
+      }
+
+      function hideStation(restoreFocus = false) {
+        const focusInPanel = panel.contains(document.activeElement);
+        panel.removeAttribute('data-open');
+        panel.inert = true;
+        content.querySelectorAll('.station').forEach(section => { section.hidden = true; });
+        shown = null;
+        stops.forEach(entry => entry.link.removeAttribute('aria-current'));
+        if (restoreFocus || focusInPanel) {
+          (returnFocus || (world ? board : summary)).focus({ preventScroll: true });
+        }
+        returnFocus = null;
+      }
+
+      function setTourState(state) {
+        clearTimeout(dwellTimer);
+        dwellTimer = null;
+        tourState = state;
+        tourControl.hidden = state === 'idle';
+        tourControl.dataset.state = state;
+        if (state === 'idle') tourStop = null;
+      }
+
+      function pauseTour() {
+        if (tourState !== 'running') return;
+        world?.cancelTravel();
+        setTourState('paused');
+      }
+
+      function visit(index, source) {
+        const stop = stops[index];
+        if (!stop) return;
+        clearTimeout(dwellTimer);
+        dwellTimer = null;
+        if (tourState !== 'idle') tourStop = index;
+        if (!world) showStation(stop.id, source);
+        else if (!world.travelTo(stop.id, source)) world.jumpTo(stop.id, source);
+      }
+
+      function moveInStory(offset) {
+        if (!shown) return;
+        const index = stops.findIndex(stop => stop.id === shown.id);
+        visit(index + offset, tourState === 'running' ? 'tour' : 'navigation');
+      }
+
+      startTour.addEventListener('click', () => {
+        setTourState('running');
+        visit(1, 'tour');
+      });
+      tourControl.addEventListener('click', () => {
+        if (tourState === 'running') {
+          pauseTour();
+        } else if (tourState === 'paused') {
+          const stop = stops[tourStop];
+          if (!stop) return;
+          const offset = shown?.id === stop.id ? 1 : 0;
+          if (tourStop + offset >= stops.length) {
+            panelTitle.focus({ preventScroll: true });
+            setTourState('idle');
+            return;
+          }
+          setTourState('running');
+          visit(tourStop + offset, 'tour');
+        }
+      });
+      prev.addEventListener('click', () => moveInStory(-1));
+      next.addEventListener('click', () => moveInStory(1));
+
+      function dismiss() {
+        pauseTour();
+        world?.dismiss();
+        hideStation(true);
+      }
+
+      function jumpToStation(id) {
+        directory.open = false;
+        pauseTour();
+        if (world) world.jumpTo(id);
+        else showStation(id, 'directory');
+      }
+
+      directory.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link) return;
+        event.preventDefault();
+        jumpToStation(link.hash.slice(1));
+      });
+      content.addEventListener('click', event => {
+        const button = event.target.closest('[data-open-station]');
+        if (button) jumpToStation(button.dataset.openStation);
+      });
+      overview.addEventListener('click', () => {
+        directory.open = false;
+        pauseTour();
+        world?.showOverview();
+        board.focus({ preventScroll: true });
+      });
+      content.addEventListener('wheel', pauseTour, { passive: true });
+      content.addEventListener('touchmove', pauseTour, { passive: true });
+      content.addEventListener('scroll', () => {
+        // Opening a new station resets the scroll position to the top.
+        if (content.scrollTop !== 0) pauseTour();
+      }, { passive: true });
+      content.addEventListener('pointerdown', event => {
+        contentPointer = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      });
+      content.addEventListener('pointermove', event => {
+        if (contentPointer?.id !== event.pointerId) return;
+        if (Math.hypot(event.clientX - contentPointer.x, event.clientY - contentPointer.y) < 7) return;
+        contentPointer = null;
+        pauseTour();
+      });
+      window.addEventListener('pointerup', () => { contentPointer = null; });
+      window.addEventListener('pointercancel', () => { contentPointer = null; });
+      new ResizeObserver(() => stage.style.setProperty('--panel-offset', panel.offsetHeight + 'px')).observe(panel);
+      document.addEventListener('pointerdown', event => {
+        if (directory.open && !directory.contains(event.target)) directory.open = false;
+      });
+      close.addEventListener('click', dismiss);
+      document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape') return;
+        if (directory.open) {
+          directory.open = false;
+          summary.focus();
+        } else if (panel.hasAttribute('data-open')) {
+          dismiss();
+        }
+      });
+
+      function moveStick(event) {
+        if (event.pointerId !== joystickPointer) return;
+        const rect = joystickBounds;
+        const radius = rect.width * 0.30;
+        const dx = (event.clientX - rect.left - rect.width / 2) / radius;
+        const dy = (event.clientY - rect.top - rect.height / 2) / radius;
+        const cutoff = Math.max(1, Math.hypot(dx, dy));
+        const x = dx / cutoff;
+        const y = dy / cutoff;
+        stick.style.translate = (x * radius) + 'px ' + (y * radius) + 'px';
+        world?.setJoystick(x, y);
+      }
+
+      function resetStick(event) {
+        if (event && event.pointerId !== joystickPointer) return;
+        joystickPointer = null;
+        joystickBounds = null;
+        joystick.removeAttribute('data-dragging');
+        joystick.style.bottom = '';
+        stick.style.translate = '0 0';
+        world?.setJoystick(0, 0);
+      }
+
+      joystick.addEventListener('pointerdown', event => {
+        if (joystickPointer !== null || event.button !== 0) return;
+        pauseTour();
+        joystickPointer = event.pointerId;
+        joystickBounds = joystick.getBoundingClientRect();
+        // Keep the joystick under the same finger if a station opens during a turn.
+        joystick.style.bottom = (stage.getBoundingClientRect().bottom - joystickBounds.bottom - stage.clientTop) + 'px';
+        joystick.setAttribute('data-dragging', '');
+        joystick.setPointerCapture(joystickPointer);
+        moveStick(event);
+      });
+      joystick.addEventListener('pointermove', moveStick);
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(type => joystick.addEventListener(type, resetStick));
+      window.addEventListener('blur', () => resetStick());
+
+      function showFallback() {
+        setTourState('idle');
+        world?.dispose();
+        world = null;
+        overview.hidden = startTour.hidden = true;
+        root.removeAttribute('data-following');
+        stage.setAttribute('data-unavailable', '');
+        fallback.hidden = false;
+        document.getElementById('board-controls').hidden = true;
+        focusBoardAfterIntro ||= document.activeElement === introTrigger || document.activeElement === board;
+        setPhase('ready');
+        if (!shown) openHashStation(hashStation());
+      }
+
+      import('/world/world.js?v=f1bc9f1480bf').then(({ createWorld }) => {
+        world = createWorld(board, {
+          theme: root.dataset.board,
+          mast: document.querySelector('.mast'), header: strip, caption, stationPanel: panel, tourControl,
+          onInspect: showStation, onDepart: hideStation, onUnavailable: showFallback, onPhase: setPhase,
+          onManualInput: pauseTour, onOverviewChange: overview => root.toggleAttribute('data-following', !overview),
+        });
+        world.setLanguage(root.lang);
+        const destination = hashStation();
+        if (destination) openHashStation(destination);
+        else if (skipIntro) world.skipIntro();
+      }).catch(showFallback);
+    })();
+  </script>
+  <script>
+    // Real screenshots per station, from shots/shots.json (demo data only).
+    fetch('/world/shots/shots.json').then(r => r.ok ? r.json() : {}).then(manifest => {
+      Object.entries(manifest).forEach(([id, shots]) => {
+        const station = document.getElementById(id);
+        if (!station || !shots.length) return;
+        const strip = document.createElement('div');
+        strip.className = 'shots';
+        strip.setAttribute('role', 'list');
+        shots.forEach(shot => {
+          const fig = document.createElement('figure');
+          fig.className = shot.kind;
+          fig.setAttribute('role', 'listitem');
+          const link = document.createElement('a');
+          link.href = '/world/shots/' + shot.file;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          const img = document.createElement('img');
+          img.src = '/world/shots/' + shot.file;
+          img.width = shot.w; img.height = shot.h;
+          img.loading = 'lazy'; img.decoding = 'async';
+          img.alt = shot.caption_en;
+          link.append(img);
+          const cap = document.createElement('figcaption');
+          cap.innerHTML = '<span class="en"></span><span class="th"></span>';
+          cap.querySelector('.en').textContent = shot.caption_en;
+          cap.querySelector('.th').textContent = shot.caption_th;
+          fig.append(link, cap);
+          strip.append(fig);
+        });
+        const after = station.querySelector(':scope > p') || station.querySelector('h2');
+        after.after(strip);
+      });
+    }).catch(() => {});
+  </script>
+</body>
+</html>

@@ -4,3 +4,9 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# The Next.js runtime cannot rewrite to files in public/ on Netlify.
+[[redirects]]
+  from = "/"
+  to = "/world/index.html"
+  status = 200

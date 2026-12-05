@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-04T00:00:00Z",
+  "title": "Design System: Pongpanot Samarkkarn",
+  "extensions": {
+    "scope": "Applies to public/cv.html only; the Next.js landing page in src/ is an older, separate look.",
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ffffff", "tonalRamp": ["oklch(15% 0 0)", "oklch(26% 0 0)", "oklch(38% 0 0)", "oklch(50% 0 0)", "oklch(62% 0 0)", "oklch(74% 0 0)", "oklch(86% 0 0)", "oklch(100% 0 0)"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0f0f0f", "tonalRamp": ["oklch(15% 0 0)", "oklch(26% 0 0)", "oklch(38% 0 0)", "oklch(50% 0 0)", "oklch(62% 0 0)", "oklch(74% 0 0)", "oklch(86% 0 0)", "oklch(95% 0 0)"] },
+      "ink-2": { "role": "neutral", "displayName": "Ink 2", "canonical": "#3a3a3a", "tonalRamp": ["oklch(15% 0 0)", "oklch(26% 0 0)", "oklch(35% 0 0)", "oklch(50% 0 0)", "oklch(62% 0 0)", "oklch(74% 0 0)", "oklch(86% 0 0)", "oklch(95% 0 0)"] },
+      "muted": { "role": "neutral", "displayName": "Muted", "canonical": "#5c5c5c", "tonalRamp": ["oklch(15% 0 0)", "oklch(26% 0 0)", "oklch(38% 0 0)", "oklch(47% 0 0)", "oklch(62% 0 0)", "oklch(74% 0 0)", "oklch(86% 0 0)", "oklch(95% 0 0)"] },
+      "hair": { "role": "neutral", "displayName": "Hair", "canonical": "#c9c9c6", "tonalRamp": ["oklch(15% 0.003 110)", "oklch(26% 0.003 110)", "oklch(38% 0.003 110)", "oklch(50% 0.003 110)", "oklch(62% 0.003 110)", "oklch(74% 0.003 110)", "oklch(83% 0.003 110)", "oklch(95% 0.003 110)"] },
+      "hair-soft": { "role": "neutral", "displayName": "Hair Soft", "canonical": "#e4e3df", "tonalRamp": ["oklch(15% 0.005 90)", "oklch(26% 0.005 90)", "oklch(38% 0.005 90)", "oklch(50% 0.005 90)", "oklch(62% 0.005 90)", "oklch(74% 0.005 90)", "oklch(91% 0.005 90)", "oklch(97% 0.005 90)"] },
+      "signal-red": { "role": "primary", "displayName": "Signal Red", "canonical": "#c41e16", "tonalRamp": ["oklch(18% 0.07 29)", "oklch(28% 0.12 29)", "oklch(40% 0.17 29)", "oklch(52% 0.2 29)", "oklch(62% 0.18 29)", "oklch(74% 0.12 29)", "oklch(86% 0.06 29)", "oklch(95% 0.02 29)"] },
+      "red-ink": { "role": "primary", "displayName": "Red Ink", "canonical": "#a3170f", "tonalRamp": ["oklch(18% 0.07 29)", "oklch(28% 0.12 29)", "oklch(45% 0.17 29)", "oklch(52% 0.2 29)", "oklch(62% 0.18 29)", "oklch(74% 0.12 29)", "oklch(86% 0.06 29)", "oklch(95% 0.02 29)"] },
+      "red-tint": { "role": "primary", "displayName": "Red Tint", "canonical": "#fdecea", "tonalRamp": ["oklch(18% 0.07 29)", "oklch(28% 0.12 29)", "oklch(40% 0.17 29)", "oklch(52% 0.2 29)", "oklch(62% 0.18 29)", "oklch(74% 0.12 29)", "oklch(86% 0.06 29)", "oklch(95% 0.02 29)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The name across the top rule; text-wrap balance." },
+      "headline": { "displayName": "Headline", "purpose": "Figure titles in Typical applications." },
+      "title": { "displayName": "Title", "purpose": "Role line under the name." },
+      "body": { "displayName": "Body", "purpose": "All Latin reading text; tables at 15px." },
+      "body-thai": { "displayName": "Body (Thai)", "purpose": "Body when html[data-lang=th]; Anuphan leads, line-height 1.75." },
+      "label": { "displayName": "Label", "purpose": "Section bars, uppercase in Latin; Thai: sentence case, 14px, 0.01em." },
+      "table-head": { "displayName": "Table head", "purpose": "Column headers, uppercase in Latin; Thai: sentence case, 13.5px, 0." },
+      "caption": { "displayName": "Caption", "purpose": "Figure captions, chips, block subtitles, footer." },
+      "part-number": { "displayName": "Part number", "purpose": "PS-2022 and revision codes only; tabular numerals." }
+    },
+    "rules": [
+      { "name": "rule-title", "value": "6px solid #0f0f0f", "purpose": "Under the title block." },
+      { "name": "rule-figure", "value": "3px solid #0f0f0f", "purpose": "Over each figure in Typical applications." },
+      { "name": "rule-diagram", "value": "1.5px solid #0f0f0f", "purpose": "Diagram frame, blocks and wires." },
+      { "name": "rule-hair", "value": "1px solid #c9c9c6", "purpose": "Table rows, chips, footer." },
+      { "name": "rule-hair-soft", "value": "1px solid #e4e3df", "purpose": "First-viewport list rows, caption rules." },
+      { "name": "dot-grid", "value": "radial-gradient(#c9c9c6 .8px, transparent .8px) 0 0 / 14px 14px", "purpose": "Background of the block diagram only." }
+    ],
+    "shadows": [],
+    "motion": [
+      { "name": "wire-draw", "value": "draw .7s cubic-bezier(.16,1,.3,1) both; second row delayed .25s", "purpose": "Diagram wires scale in once from top, only under prefers-reduced-motion: no-preference." },
+      { "name": "state-color", "value": ".15s to .2s ease on background-color, color, border-color", "purpose": "Block, figure, fit-row and order-button state changes." }
+    ],
+    "breakpoints": [
+      { "name": "tablet", "value": "960px" },
+      { "name": "phone", "value": "680px" },
+      { "name": "print", "value": "A4, 12mm margins, 10.5pt" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Order Button",
+      "kind": "button",
+      "refersTo": "order-button",
+      "description": "Primary email action inside the red ordering band.",
+      "html": "<div class=\"ds-band\"><a class=\"ds-btn-order\" href=\"#\">Email about a project<svg viewBox=\"0 0 20 20\" fill=\"none\" aria-hidden=\"true\"><path d=\"M4 10h11M11 5l5 5-5 5\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"square\"/></svg></a></div>",
+      "css": ".ds-band { background: #c41e16; padding: 22px; } .ds-btn-order { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: #a3170f; text-decoration: none; font: 800 17px/1.6 'Schibsted Grotesk', system-ui, sans-serif; padding: 14px 20px; transition: background-color .15s ease; } .ds-btn-order svg { width: 18px; height: 18px; } .ds-btn-order:hover { background: #0f0f0f; color: #fff; } .ds-btn-order:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Strip Email",
+      "kind": "button",
+      "refersTo": "strip-email",
+      "description": "Pinned Email action in the ink header strip.",
+      "html": "<div class=\"ds-strip\"><a class=\"ds-btn-mail\" href=\"#\">Email</a></div>",
+      "css": ".ds-strip { background: #0f0f0f; padding: 8px 16px; font: 400 13px/1.6 'Schibsted Grotesk', system-ui, sans-serif; } .ds-btn-mail { color: #fff; font-weight: 600; text-decoration: none; background: #c41e16; padding: 7px 12px; } .ds-btn-mail:hover { background: #a3170f; } .ds-btn-mail:focus-visible { outline: 2px solid #c41e16; outline-offset: 3px; }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "nav",
+      "refersTo": "segment-toggle",
+      "description": "EN/TH segmented control in the header strip.",
+      "html": "<div class=\"ds-strip2\"><div class=\"ds-seg\" role=\"group\" aria-label=\"Language\"><button aria-pressed=\"true\">EN</button><button aria-pressed=\"false\">TH</button></div></div>",
+      "css": ".ds-strip2 { background: #0f0f0f; padding: 8px 16px; } .ds-seg { display: inline-flex; border: 1px solid #5a5a5a; } .ds-seg button { font: 600 12px/1 'Schibsted Grotesk', system-ui, sans-serif; color: #fff; background: transparent; border: 0; padding: 8px 10px; min-height: 32px; min-width: 40px; cursor: pointer; } .ds-seg button[aria-pressed='true'] { background: #fff; color: #0f0f0f; } .ds-seg button:hover:not([aria-pressed='true']) { background: #2b2b2b; } .ds-seg button:focus-visible { outline: 2px solid #c41e16; outline-offset: 3px; }"
+    },
+    {
+      "name": "Section Bar",
+      "kind": "custom",
+      "refersTo": "section-bar",
+      "description": "Ink-filled section heading that opens every section.",
+      "html": "<h2 class=\"ds-bar\">Typical applications</h2>",
+      "css": ".ds-bar { margin: 0 0 14px; background: #0f0f0f; color: #fff; font: 700 13px/1.6 'Schibsted Grotesk', system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; padding: 6px 10px; }"
+    },
+    {
+      "name": "Spec Table",
+      "kind": "card",
+      "refersTo": "table-header",
+      "description": "Parameter/value table with ink header and hairline rows.",
+      "html": "<table class=\"ds-spec\"><thead><tr><th>Parameter</th><th>Typical</th></tr></thead><tbody><tr><td>Backend</td><td>NestJS, Node.js, TypeScript</td></tr><tr><td>Data</td><td>PostgreSQL, Prisma, Redis</td></tr></tbody></table>",
+      "css": ".ds-spec { width: 100%; border-collapse: collapse; font: 400 15px/1.6 'Schibsted Grotesk', system-ui, sans-serif; color: #0f0f0f; } .ds-spec th { background: #0f0f0f; color: #fff; text-align: left; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; font-weight: 700; padding: 8px 12px; } .ds-spec td { padding: 14px 12px; border-bottom: 1px solid #c9c9c6; vertical-align: top; } .ds-spec td:first-child { font-weight: 700; width: 13rem; }"
+    },
+    {
+      "name": "Diagram Block",
+      "kind": "custom",
+      "refersTo": "diagram-block",
+      "description": "Signature block-diagram button on a dot grid; fills red when in hand.",
+      "html": "<div class=\"ds-diagram\"><button class=\"ds-blk\" aria-pressed=\"false\">API and business logic<small>NestJS · Node.js · queues</small></button><button class=\"ds-blk\" aria-pressed=\"true\">Vision core<small>C++17 · 240 fps</small></button></div>",
+      "css": ".ds-diagram { display: grid; gap: 16px; border: 1.5px solid #0f0f0f; padding: 22px 20px 16px; background-image: radial-gradient(#c9c9c6 .8px, transparent .8px); background-size: 14px 14px; } .ds-blk { font: 700 15px/1.25 'Schibsted Grotesk', system-ui, sans-serif; border: 1.5px solid #0f0f0f; background: #fff; color: #0f0f0f; padding: 12px 10px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: background-color .18s ease, color .18s ease, border-color .18s ease; } .ds-blk small { font-weight: 500; font-size: 12.5px; color: #5c5c5c; } .ds-blk:hover, .ds-blk:focus-visible, .ds-blk[aria-pressed='true'] { background: #c41e16; border-color: #c41e16; color: #fff; } .ds-blk:hover small, .ds-blk:focus-visible small, .ds-blk[aria-pressed='true'] small { color: #ffe3e0; } .ds-blk:focus-visible { outline: 2px solid #c41e16; outline-offset: 2px; }"
+    },
+    {
+      "name": "Application Figure",
+      "kind": "card",
+      "refersTo": "figure",
+      "description": "Project figure under a 3px ink rule, with BOM chips and caption; marked state in red tint.",
+      "html": "<article class=\"ds-fig\"><div class=\"ds-fig-head\"><h3>Samnuan</h3><span>Production</span></div><p>Case and office management SaaS for Thai law firms.</p><ul class=\"ds-bom\"><li>Next.js 15</li><li>NestJS 11</li><li>PostgreSQL 16</li></ul><p class=\"ds-figcap\">Figure 2. Samnuan, law-firm SaaS</p></article>",
+      "css": ".ds-fig { border-top: 3px solid #0f0f0f; padding: 14px 0 12px; font: 400 16px/1.6 'Schibsted Grotesk', system-ui, sans-serif; color: #3a3a3a; transition: background-color .2s ease; } .ds-fig:hover { background: #fdecea; border-top-color: #c41e16; padding-inline: 12px; } .ds-fig-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; } .ds-fig h3 { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; color: #0f0f0f; } .ds-fig-head span { font-size: 13px; font-weight: 700; color: #0f0f0f; } .ds-fig p { margin: 8px 0 0; } .ds-bom { display: flex; flex-wrap: wrap; margin: 14px 0 0; padding: 0; list-style: none; border-left: 1px solid #c9c9c6; } .ds-bom li { font-size: 12.5px; padding: 4px 10px; border: 1px solid #c9c9c6; border-left: 0; color: #0f0f0f; } .ds-figcap { font-size: 12.5px; color: #5c5c5c; margin-top: 14px; padding-top: 8px; border-top: 1px solid #e4e3df; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Component Datasheet",
+    "overview": "The engineer is presented the way a client would spec a part for their product: a printed datasheet with a part number, a revision, a features list, a functional block diagram, typical applications, a revision history and recommended operating conditions. White paper, black ink, a heavy top rule and hairline table rules carry the whole structure. Information sits in tables and figures, never in floating cards.\n\nDensity is high and scannable: three columns in the first viewport, ruled rows below, small uppercase bars naming each section. One signal red does the selling: it fills the ordering band and the email action, and marks the item in hand. Everything else is ink on paper, so the red always means \"this one\" or \"act here\".\n\nThe sheet is bilingual and printable by construction. Every line exists in English and Thai, and the same page goes back to A4 paper with the interactive states neutralised.",
+    "keyCharacteristics": [
+      "White paper, near-black ink, square corners everywhere, no shadows.",
+      "Black-filled bars and table headers with white type as the section system.",
+      "Hairline rules (1px) between rows; a 6px ink rule under the title block; 3px ink rules over figures.",
+      "One signal red, used as fill only for ordering and the active block.",
+      "Monospace only for part numbers and revision codes.",
+      "A drawn block diagram on a dot grid as the signature figure."
+    ],
+    "rules": [
+      { "name": "The Signal Red Rule", "body": "Red is a fill in exactly three places: the ordering band, the Email action, and the block in hand. Everywhere else it appears only as a mark (a 7px square, a list marker, a focus ring, a link hover), never as a decorative surface.", "section": "colors" },
+      { "name": "The Ink Bar Rule", "body": "Section headings and table headers are ink fills with paper type. Hierarchy comes from fills and rules, not from tinted panels.", "section": "colors" },
+      { "name": "The Thai Case Rule", "body": "Uppercase and wide tracking are for Latin only. In Thai, bars, table headers and the ordering heading switch to sentence case, 0 to 0.01em tracking, and one size step up (13 to 14px, 12.5 to 13.5px, 15 to 17px).", "section": "typography" },
+      { "name": "The Part Number Rule", "body": "Monospace marks codes (part number, revision), nothing else. Dates and periods use the sans with tabular numerals.", "section": "typography" },
+      { "name": "The Printed Page Rule", "body": "Nothing floats. If a surface needs separation, give it a rule or an ink fill, as a printed datasheet would.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do build sections from an ink bar plus a table or ruled list; reach for a table before any other container.",
+      "Do keep red to the three fills in the Signal Red Rule and use it elsewhere only as a mark.",
+      "Do keep every corner square and every surface flat.",
+      "Do write every visible line in English and Thai, and apply the Thai Case Rule to anything uppercase.",
+      "Do make every interactive state readable without colour in print: marked and active states return to ink on paper.",
+      "Do caption figures \"Figure N.\" with the number in bold ink."
+    ],
+    "donts": [
+      "Don't use box shadows, rounded corners or cards; separation is rules and ink fills.",
+      "Don't add a second accent colour or tint panels in grey.",
+      "Don't set prose, dates or labels in the mono face.",
+      "Don't set Thai text in uppercase or with wide tracking.",
+      "Don't animate content into view; motion is limited to the diagram wires drawing once and short colour transitions (0.15 to 0.2s)."
+    ]
+  }
+}

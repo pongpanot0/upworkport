@@ -1,0 +1,116 @@
+{
+  "samnuan": [
+    {
+      "file": "samnuan-1.webp",
+      "kind": "desktop",
+      "w": 1280,
+      "h": 800,
+      "caption_en": "Samnuan’s public homepage on desktop.",
+      "caption_th": "หน้าแรกของ Samnuan บนเดสก์ท็อป"
+    },
+    {
+      "file": "samnuan-2.webp",
+      "kind": "phone",
+      "w": 720,
+      "h": 1280,
+      "caption_en": "A mobile case list with stage and progress for each demo case.",
+      "caption_th": "รายการคดีตัวอย่างบนมือถือ พร้อมขั้นตอนและความคืบหน้า"
+    },
+    {
+      "file": "samnuan-3.webp",
+      "kind": "phone",
+      "w": 390,
+      "h": 844,
+      "caption_en": "Samnuan’s public homepage on a phone.",
+      "caption_th": "หน้าแรกของ Samnuan บนมือถือ"
+    }
+  ],
+  "golfmigo": [
+    {
+      "file": "golfmigo-1.webp",
+      "kind": "phone",
+      "w": 654,
+      "h": 1280,
+      "caption_en": "A sample shot shows carry, ball speed, launch angle, and estimated spin.",
+      "caption_th": "ผลช็อตตัวอย่างแสดงระยะแคร์รี่ ความเร็วลูก มุมเหิน และสปินโดยประมาณ"
+    },
+    {
+      "file": "golfmigo-2.webp",
+      "kind": "phone",
+      "w": 654,
+      "h": 1280,
+      "caption_en": "Practice history tracks carry distance across sessions.",
+      "caption_th": "ประวัติการซ้อมแสดงระยะแคร์รี่ของแต่ละครั้ง"
+    }
+  ],
+  "business-ops": [
+    {
+      "file": "business-ops-1.webp",
+      "kind": "desktop",
+      "w": 1280,
+      "h": 720,
+      "caption_en": "The demo dashboard shows revenue, inventory value, and order status.",
+      "caption_th": "แดชบอร์ดตัวอย่างแสดงรายได้ มูลค่าสต็อก และสถานะคำสั่งซื้อ"
+    },
+    {
+      "file": "business-ops-2.webp",
+      "kind": "desktop",
+      "w": 1280,
+      "h": 720,
+      "caption_en": "A demo order awaiting approval shows line items and status history.",
+      "caption_th": "คำสั่งซื้อตัวอย่างที่รออนุมัติ พร้อมรายการสินค้าและประวัติสถานะ"
+    },
+    {
+      "file": "business-ops-3.webp",
+      "kind": "desktop",
+      "w": 1280,
+      "h": 720,
+      "caption_en": "Branch inventory shows stock on hand, reserved stock, and available stock.",
+      "caption_th": "สต็อกแยกตามสาขา แสดงจำนวนคงเหลือ จำนวนที่จอง และจำนวนพร้อมขาย"
+    }
+  ],
+  "medremind": [
+    {
+      "file": "medremind-1.webp",
+      "kind": "phone",
+      "w": 590,
+      "h": 1280,
+      "caption_en": "The daily reminder shows the demo dose that’s due and a confirmation button.",
+      "caption_th": "หน้าวันนี้แสดงยาตัวอย่างที่ถึงเวลากิน พร้อมปุ่มยืนยัน"
+    },
+    {
+      "file": "medremind-2.webp",
+      "kind": "phone",
+      "w": 590,
+      "h": 1280,
+      "caption_en": "The caregiver’s demo view shows taken, missed, and upcoming doses.",
+      "caption_th": "หน้าสำหรับผู้ดูแลแสดงมื้อยาที่กินแล้ว ลืมกิน และกำลังจะถึงเวลา"
+    }
+  ],
+  "introverthubs": [
+    {
+      "file": "introverthubs-1.webp",
+      "kind": "desktop",
+      "w": 1280,
+      "h": 800,
+      "caption_en": "The demo task board groups sprint and backlog cards by status.",
+      "caption_th": "บอร์ดงานตัวอย่างจัดการ์ดในสปรินต์และงานค้างตามสถานะ"
+    },
+    {
+      "file": "introverthubs-2.webp",
+      "kind": "desktop",
+      "w": 1280,
+      "h": 800,
+      "caption_en": "The demo project overview surfaces blockers and sprint velocity.",
+      "caption_th": "ภาพรวมโปรเจกต์ตัวอย่างแสดงงานที่ติดขัดและความเร็วของทีมในสปรินต์"
+    },
+    {
+      "file": "introverthubs-3.webp",
+      "kind": "desktop",
+      "w": 1280,
+      "h": 800,
+      "caption_en": "A demo task shows missing requirements, its owner, and sprint estimates.",
+      "caption_th": "รายละเอียดงานตัวอย่างแสดงข้อมูลที่ยังขาด ผู้รับผิดชอบ และค่าประมาณของงาน"
+    }
+  ]
+}
