@@ -1,5 +1,10 @@
 export const siteConfig = {
-  name: "Pongpanot",
+  name: "PHOSIQ",
+  studioDescriptor: "One-Person Software Studio",
+  founder: "Pongpanot Samarkkarn",
+  title: "PHOSIQ — One-Person Software Studio · Pongpanot Samarkkarn",
+  description:
+    "PHOSIQ is a one-person software studio founded by Pongpanot Samarkkarn, the engineer behind Samnuan and GolfMigo. Whole products, from API and database to web, iOS and Android.",
   role: "Senior Software Engineer",
   tagline: "Whole products, one engineer: API, database, web, iOS and Android.",
   headline: "Whole products, one engineer",

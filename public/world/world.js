@@ -1,81 +1,67 @@
 import * as THREE from 'three';
 
-const BOARD_THEMES = {
-  white: {
-    background: 0xecebe7,
-    ambient: [0xffffff, 0xc8c4bc, 1.72],
-    key: [0xffffff, 1.95],
-    materials: {
-      mask: { color: 0xf4f3ee, roughness: 0.87 },
-      edge: { color: 0xe4e3df, roughness: 0.96 },
-      bench: { color: 0xffffff, roughness: 1 },
-      chip: { color: 0x0f0f0f, roughness: 0.9, flatShading: true },
-      red: { color: 0xc41e16, roughness: 0.74, flatShading: true },
-      steel: { color: 0x898983, roughness: 0.65, flatShading: true },
-      trim: { color: 0x393936, roughness: 0.95 },
-      trace: { color: 0x0f0f0f, unlit: true },
-      ticks: { color: 0xc9c9c6, unlit: true },
-      pad: { color: 0xa7a7a1, unlit: true },
-      pour: { color: 0xe6e4dc, roughness: 0.72 },
-      buried: { color: 0xc2bfb3, roughness: 0.76 },
-      via: { color: 0xa69c83, roughness: 0.63 },
-      viaHole: { color: 0x504c45, unlit: true },
-      headlight: { color: 0xffffff, unlit: true },
-      heading: { color: 0x0f0f0f, unlit: true, transparent: true, opacity: 0, depthWrite: false },
-      avenue: { color: 0x9e9280, unlit: true },
-      lot: { color: 0xe6e2d7, roughness: 0.9 },
-    },
-    print: {
-      chipInk: '#fff', chipRule: 'rgba(255,255,255,.55)',
-      sticker: '#fbfaf6', stickerRule: '#1e1e1e', stickerInk: '#252523',
-      bus: '#343431', arrows: '#575753', detail: '#615f56', district: '#746b5c',
-      road: '#cbc4b8', shoulder: '#858077', mat: '#d8dad7', grid: '#cfd2ce', ruler: '#bec3be',
-    },
-    traceHeight: 0.012,
-    j1: { fingerY: 0.1, idle: 0x7b110c, lit: 0xffd7af, emission: 0xc41e16, off: 0x000000 },
+const BRAND_BLUE = 0x2563eb;
+const BRAND_EDGE = ['#6ed8ff', '#3b82f6', '#8176f6'];
+const BOARD_FONT = 'Inter, "Noto Sans Thai", sans-serif';
+
+const PHOSIQ_BOARD = {
+  background: 0x070e20,
+  ambient: [0xf4f7ff, 0x9aaac7, 1.32],
+  key: [0xf4f7ff, 2.55],
+  rim: [0xe0e9ff, 0.72],
+  materials: {
+    mask: { color: 0x101d42, roughness: 0.9 },
+    edge: { color: 0x0b1530, roughness: 0.81 },
+    bench: { color: 0xffffff, roughness: 1 },
+    chip: { color: 0x151d2e, roughness: 0.77, flatShading: true },
+    action: { color: BRAND_BLUE, roughness: 0.78, flatShading: true },
+    steel: { color: 0x898d98, roughness: 0.65, flatShading: true },
+    trim: { color: 0x101726, roughness: 0.87 },
+    trace: { color: 0x8b8067, roughness: 0.6, metalness: 0.2 },
+    ticks: { color: 0xdce4f0, unlit: true },
+    pad: { color: 0xb5a271, roughness: 0.48, metalness: 0.55 },
+    bore: { color: 0x070e20, unlit: true },
+    pour: { color: 0x172646, roughness: 0.73 },
+    buried: { color: 0x293956, roughness: 0.72 },
+    via: { color: 0x776e5c, roughness: 0.63 },
+    viaHole: { color: 0x0b1530, unlit: true },
+    headlight: { color: 0xf4f7ff, unlit: true },
+    heading: { color: 0x6ed8ff, unlit: true, transparent: true, opacity: 0, depthWrite: false },
+    avenue: { color: 0x7d725a, unlit: true },
+    lot: { color: 0x1b2a48, roughness: 0.86 },
   },
-  black: {
-    background: 0x0c0c0d,
-    ambient: [0xf4f3f0, 0xbabcc0, 1.32],
-    key: [0xffe6cc, 2.55],
-    rim: [0xe0e9ff, 0.72],
-    materials: {
-      mask: { color: 0x121315, roughness: 0.9 },
-      edge: { color: 0x242528, roughness: 0.81 },
-      bench: { color: 0xffffff, roughness: 1 },
-      chip: { color: 0x1c1d20, roughness: 0.77, flatShading: true },
-      red: { color: 0xc41e16, roughness: 0.78, flatShading: true },
-      steel: { color: 0x898983, roughness: 0.65, flatShading: true },
-      trim: { color: 0x18191b, roughness: 0.87 },
-      trace: { color: 0x575a60, roughness: 0.6, metalness: 0.2 },
-      ticks: { color: 0xf2f0ea, unlit: true },
-      pad: { color: 0xc9a24a, roughness: 0.48, metalness: 0.55 },
-      bore: { color: 0x0c0c0d, unlit: true },
-      pour: { color: 0x1a1c1f, roughness: 0.73 },
-      buried: { color: 0x303236, roughness: 0.72 },
-      via: { color: 0x736447, roughness: 0.63 },
-      viaHole: { color: 0x131316, unlit: true },
-      headlight: { color: 0xffffff, unlit: true },
-      heading: { color: 0xf2f0ea, unlit: true, transparent: true, opacity: 0, depthWrite: false },
-      avenue: { color: 0x70634e, unlit: true },
-      lot: { color: 0x202124, roughness: 0.86 },
-    },
-    print: {
-      chipInk: '#f2f0ea', chipRule: 'rgba(242,240,234,.55)',
-      sticker: '#fbfaf6', stickerRule: '#1e1e1e', stickerInk: '#252523',
-      bus: '#f2f0ea', arrows: '#f2f0ea', footprint: '#f2f0ea', detail: '#96938a', district: '#b4aca0',
-      road: '#c9c2b4', shoulder: '#9a9386', mat: '#292c30', grid: '#303338', ruler: '#3b3e43',
-    },
-    traceHeight: 0.022,
-    chipBevel: 0.065,
-    plating: true,
-    j1: { fingerY: 0.25, idle: 0x7b110c, lit: 0xffd18a, emission: 0xc41e16, off: 0x000000 },
+  print: {
+    chipInk: '#f4f7ff', chipRule: 'rgba(220,228,240,.58)',
+    title: '#101d42', titleRule: '#7690b5', titleSecondary: '#dce4f0',
+    bus: '#dce4f0', arrows: '#dce4f0', footprint: '#9aaac7', detail: '#9aaac7', district: '#c0cbe1',
+    road: '#b5a98c', shoulder: '#776e5c', mat: '#070f25', grid: '#182744', ruler: '#293d60',
   },
+  traceHeight: 0.022,
+  chipBevel: 0.065,
+  plating: true,
+  fingerY: 0.25,
+};
+
+// Keep the original alternate-board URL with its flatter package geometry.
+const LIGHTER_BOARD = {
+  ...PHOSIQ_BOARD,
+  materials: {
+    ...PHOSIQ_BOARD.materials,
+    mask: { color: 0x1e3357, roughness: 0.87 },
+    edge: { color: 0x172646, roughness: 0.96 },
+    pour: { color: 0x25436d, roughness: 0.72 },
+    lot: { color: 0x203653, roughness: 0.9 },
+    buried: { color: 0x3b5273, roughness: 0.76 },
+  },
+  traceHeight: 0.012,
+  chipBevel: 0,
+  plating: false,
+  fingerY: 0.1,
 };
 const DETAIL_MATERIALS = {
   ceramic: { color: 0x554237, roughness: 0.68 },
   resistor: { color: 0x252426, roughness: 0.69 },
-  gold: { color: 0xa58a57, roughness: 0.54, metalness: 0.25 },
+  gold: { color: 0xa79a76, roughness: 0.54, metalness: 0.25 },
   silver: { color: 0xa2a39f, roughness: 0.4, metalness: 0.33 },
   rubber: { color: 0x151618, roughness: 0.96 },
   tread: { color: 0x38393c, roughness: 0.89 },
@@ -155,6 +141,9 @@ for (let i = 0; i < 6; i++) {
   ANTENNA.push([17.15, z + 0.24], [16.44, z + 0.24], [16.44, z + 0.52], [17.15, z + 0.52]);
 }
 const TITLE = { x: -11.7, z: 5.75, w: 9.9, d: 4.85 };
+const CITADEL = { id: 'start', x: -0.92, z: 1.7, w: 2.32, d: 2.22, dock: [-0.92, 4.05] };
+const PLAZA_RADIUS = 2.58;
+const FUTURE = { x: 13.7, z: -13.64, w: 5.7, d: 3.55 };
 const PULSE_SECONDS = 1.35;
 const SCAN_SECONDS = 0.6;
 const angleBetween = (from, to) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
@@ -302,6 +291,7 @@ function routeTo(position, target, obstacles, padding = 0.13) {
 
 export function createWorld(canvas, {
   theme = 'black',
+  brandIcon = null,
   mast = null,
   header = null,
   caption = null,
@@ -314,7 +304,7 @@ export function createWorld(canvas, {
   onManualInput = () => {},
   onOverviewChange = () => {},
 } = {}) {
-  const palette = BOARD_THEMES[theme === 'white' ? 'white' : 'black'];
+  const palette = theme === 'white' ? LIGHTER_BOARD : PHOSIQ_BOARD;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;
@@ -418,7 +408,7 @@ export function createWorld(canvas, {
     ctx.fillStyle = ctx.strokeStyle = palette.print.ruler;
     ctx.lineWidth = 0.055;
     ctx.strokeRect(-20, -18, 40, 36);
-    ctx.font = '0.38px monospace';
+    ctx.font = `600 0.38px ${BOARD_FONT}`;
     ctx.textAlign = 'center';
     for (let i = -20; i <= 20; i++) {
       const tick = i % 5 === 0 ? 0.48 : 0.23;
@@ -493,8 +483,21 @@ export function createWorld(canvas, {
   for (let z = -13; z <= 13; z++) {
     for (const x of [-17.5, 17.5]) secondary.push([x, 0.019, z, 0.22, 0.01, 0.04]);
   }
-  const connector = materials.red.clone();
-  const contactLight = new THREE.MeshBasicMaterial({ color: palette.j1.idle });
+  const connector = materials.action.clone();
+  connector.emissive.setHex(BRAND_BLUE);
+  connector.emissiveIntensity = 0;
+  const edgeIdle = new THREE.Color(0x7388b5);
+  const edgeLit = new THREE.Color(0xffffff);
+  const contactLight = new THREE.MeshBasicMaterial({
+    color: edgeIdle,
+    map: printTexture(128, 4, ctx => {
+      const gradient = ctx.createLinearGradient(0, 0, 128, 0);
+      BRAND_EDGE.forEach((color, index) => gradient.addColorStop(index / (BRAND_EDGE.length - 1), color));
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, 128, 4);
+    }),
+    toneMapped: false,
+  });
   const bodies = [];
   const silkLabels = [];
   const detailBoxes = new Map();
@@ -502,6 +505,10 @@ export function createWorld(canvas, {
   const cityCylinders = new Map();
   const coilWindings = [];
   const cityObstacles = [];
+  const towerBands = [];
+  const memoryWindows = [];
+  const roofLamps = [];
+  const windowGlass = new THREE.MeshBasicMaterial({ color: 0x3877ae, toneMapped: false });
   const passiveTypes = {
     C: [materials.ceramic, 0.34, 0.19, 0.115],
     R: [materials.resistor, 0.28, 0.15, 0.08],
@@ -531,7 +538,7 @@ export function createWorld(canvas, {
   const passiveRows = [
     [-14.1, 9.56, true, 'CRCFB', 'C12'], [-7.91, 9.02, true, 'RCCR', 'R44'],
     [5.46, 5.49, false, 'CRCCRC', 'C26'], [12.55, 0.47, true, 'CCRCRC', 'C33'],
-    [-13.8, -13.72, false, 'CRCCRRCC', 'C41'], [-0.17, -4.85, true, 'RCFBR', 'R63'],
+    [-14.52, -13.22, false, 'CRCCRRCC', 'C41'], [-0.17, -4.85, true, 'RCFBR', 'R63'],
     [0.5, -14.09, false, 'CCRCC', 'C52'],
   ];
   for (const [x, z, column, pattern, label] of passiveRows) {
@@ -639,6 +646,16 @@ export function createWorld(canvas, {
     cityCylinder(materials.trim, x, 0.085, z, diameter + 0.12, 0.14);
     cityCylinder(materials.anodized, x, height / 2 + 0.12, z, diameter, height);
     cityCylinder(materials.silver, x, height + 0.12, z, diameter * 0.92, 0.11);
+    for (const floor of [0.24, 0.39, 0.54, 0.69, 0.84]) {
+      const y = 0.12 + height * floor;
+      for (let pane = 0; pane < 12; pane++) {
+        const yaw = pane * Math.PI / 6;
+        const r = diameter * 0.504;
+        towerBands.push([x + r * Math.sin(yaw), y, z + r * Math.cos(yaw),
+          diameter * 0.19, 0.043, 0.026, yaw]);
+      }
+    }
+    roofLamps.push([x + diameter * 0.27, height + 0.18, z - diameter * 0.22, 0.12, 0.1, 0.12]);
     // The sleeve's polarity stripe wraps a short arc of the can.
     cityBox(materials.silver, x, height / 2 + 0.13, z + diameter * 0.489,
       diameter * 0.28, height * 0.94, diameter * 0.048);
@@ -679,7 +696,7 @@ export function createWorld(canvas, {
   for (const [x, z, w, d, h, leads, label, layout] of [
     [-14.61, 1.43, 3.67, 1.42, 0.83, 9, 'U5'],
     [-10.21, 1.41, 3.48, 1.48, 1.16, 9, 'U6', 'qfn'],
-    [-1.15, 1.21, 3.18, 2.27, 0.93, 9, '', 'qfn'],
+    [-11.4, -14.67, 3.18, 2.27, 0.93, 9, '', 'qfn'],
     [3.83, 1.12, 1.75, 1.98, 0.61, 6, '', 'qfn'],
     [-13.15, 14.51, 2.95, 0.94, 0.3, 8, '', 'array'],
     [-9.35, 14.51, 3.25, 0.94, 0.3, 9, '', 'array'],
@@ -692,7 +709,18 @@ export function createWorld(canvas, {
   for (const z of [-1.29, 0.45, 3.55, 10.09, 11.82]) chip(17.02, z, 0.94, 1.08, 0.24, 4, '', 'qfn');
 
   // Workshop's ordered memory bank sits in front of the U10 heatsink.
-  for (let i = 0; i < 4; i++) chip(3.85 + i * 2.88, -4.12, 2.48, 2.21, 0.69, 9, '');
+  for (let i = 0; i < 4; i++) {
+    const x = 3.85 + i * 2.88;
+    chip(x, -4.12, 2.48, 2.21, 0.69, 9, '');
+    for (const side of [-1, 1]) {
+      for (const y of [0.38, 0.62]) {
+        for (let pane = -2; pane <= 2; pane++) {
+          memoryWindows.push([x + pane * 0.43, y, -4.12 + side * 1.108, 0.34, 0.046, 0.025]);
+        }
+      }
+    }
+    roofLamps.push([x + 0.91, 0.86, -4.83, 0.12, 0.095, 0.12]);
+  }
   chip(0.97, -3.73, 2.68, 2.36, 0.72, 8, 'U7', 'qfn');
   chip(15.59, -4.36, 2.13, 2.48, 0.94, 6, 'U9', 'qfn');
   chip(5.53, -7.4, 3.72, 2.58, 1.04, 9, 'U8', 'qfn');
@@ -739,6 +767,7 @@ export function createWorld(canvas, {
     cityBox(materials.gold, -9.62 + i * 0.25, 0.567, -4.39, 0.093, 0.04, 1.06);
   }
   silkLabels.push(['J3 FPC', -6, -2.42, 0.32, 2.3]);
+  cityObstacles.push(CITADEL);
   const obstacles = [...STATIONS, ...cityObstacles];
 
   const pourRegions = [
@@ -768,12 +797,13 @@ export function createWorld(canvas, {
   function fitText(ctx, line, x, y, size, maxWidth, font) {
     ctx.font = font(size);
     const measured = ctx.measureText(line).width;
-    if (measured > maxWidth) ctx.font = font(size * maxWidth / measured);
+    const fittedSize = measured > maxWidth ? size * maxWidth / measured : size;
+    if (fittedSize !== size) ctx.font = font(fittedSize);
     ctx.fillText(line, x, y);
+    return fittedSize;
   }
 
-  function faceTexture(w, d, paint) {
-    const scale = 104;
+  function faceTexture(w, d, paint, scale = 104) {
     return printTexture(Math.round(w * scale), Math.round(d * scale), ctx => {
       ctx.scale(ctx.canvas.width / w, ctx.canvas.height / d);
       paint(ctx, w, d);
@@ -781,7 +811,22 @@ export function createWorld(canvas, {
   }
 
   function chipLabel(station, w, d, lang) {
-    return faceTexture(w, d, ctx => {
+    const ink = [];
+    const texture = faceTexture(w, d, ctx => {
+      function text(line, x, y, size, maxWidth, weight) {
+        const font = pixels => `${weight} ${pixels}px ${BOARD_FONT}`;
+        const fittedSize = fitText(ctx, line, x, y, size, maxWidth, font);
+        // Measure at texture resolution to avoid rounding the small board-unit font.
+        ctx.font = font(fittedSize * 104);
+        const metrics = ctx.measureText(line);
+        ink.push([
+          (x - metrics.actualBoundingBoxLeft / 104) / w - 0.5,
+          0.5 - (y - metrics.actualBoundingBoxAscent / 104) / d,
+          (x + metrics.actualBoundingBoxRight / 104) / w - 0.5,
+          0.5 - (y + metrics.actualBoundingBoxDescent / 104) / d,
+        ]);
+      }
+
       const edge = Math.min(w, d) * 0.105;
       const rule = edge + 0.59;
       ctx.fillStyle = palette.print.chipInk;
@@ -789,9 +834,8 @@ export function createWorld(canvas, {
       ctx.beginPath();
       ctx.arc(edge + 0.105, edge + 0.18, 0.07, 0, Math.PI * 2);
       ctx.fill();
-      ctx.font = '600 0.35px monospace';
       ctx.textAlign = 'right';
-      ctx.fillText(station.code, w - edge, edge + 0.18);
+      text(station.code, w - edge, edge + 0.18, 0.35, Infinity, 600);
       ctx.fillStyle = palette.print.chipRule;
       ctx.fillRect(edge, rule, w - 2 * edge, 0.022);
       ctx.fillStyle = palette.print.chipInk;
@@ -801,10 +845,10 @@ export function createWorld(canvas, {
       const center = (d + rule) / 2;
       if (station.role) {
         const scale = Math.min(1, (d - rule) / 1.4);
-        fitText(ctx, label, w / 2, center - 0.31 * scale, 0.77 * scale,
-          w - 2 * edge, size => `800 ${size}px Arial, sans-serif`);
-        fitText(ctx, station.role[lang === 'th' ? 1 : 0], w / 2, center + 0.37 * scale, 0.49 * scale,
-          w - 2 * edge, size => `700 ${size}px Arial, sans-serif`);
+        text(label, w / 2, center - 0.31 * scale, 0.77 * scale,
+          w - 2 * edge, 800);
+        text(station.role[lang === 'th' ? 1 : 0], w / 2, center + 0.37 * scale, 0.49 * scale,
+          w - 2 * edge, 700);
         return;
       }
       const portraitLines = {
@@ -812,16 +856,19 @@ export function createWorld(canvas, {
         'START A PROJECT': ['START A', 'PROJECT'],
       };
       const lines = isTall ? portraitLines[label] || [label] : [label];
-      lines.forEach((line, i) => fitText(ctx, line, w / 2,
+      lines.forEach((line, i) => text(line, w / 2,
         center + (i - (lines.length - 1) / 2) * 0.84 - (station.status ? 0.53 : 0), 0.94,
-        w - 2 * edge, size => `800 ${size}px Arial, sans-serif`));
+        w - 2 * edge, 800));
       if (station.status) {
         const status = lang === 'th' ? station.status.replace('LIVE', 'ใช้งานจริง').replace('BETA', 'เบตา') : station.status;
         const statusLines = isTall ? status.split(' · ') : [status];
-        statusLines.forEach((line, i) => fitText(ctx, line, w / 2, center + 0.6 + i * 0.67, 0.54,
-          w - 2 * edge, size => `600 ${size}px Arial, sans-serif`));
+        statusLines.forEach((line, i) => text(line, w / 2, center + 0.48 + i * 0.64, 0.54,
+          w - 2 * edge, 600));
+        text('PHOSIQ', w / 2, center + 0.52 + statusLines.length * 0.64, 0.3, Infinity, 800);
       }
     });
+    texture.userData.ink = ink;
+    return texture;
   }
 
   function bevelChip(w, h, d, bevel) {
@@ -860,7 +907,7 @@ export function createWorld(canvas, {
       const x = station.x + (pin / (count - 1) - 0.5) * (station.w - 0.75);
       if (isContact) {
         // Contact fingers sit in the edge slot and on the inward-facing landing pads.
-        edgeFingers.push([x - station.x, palette.j1.fingerY, -station.d / 2 + 0.09, 0.21, 0.13, 0.35]);
+        edgeFingers.push([x - station.x, palette.fingerY, -station.d / 2 + 0.09, 0.21, 0.13, 0.35]);
         dockFingers.push([x - station.x, 0.073, station.d / 2 + 0.51, 0.26, 0.13, 1.18]);
       } else {
         for (const side of [-1, 1]) {
@@ -897,26 +944,52 @@ export function createWorld(canvas, {
     return faceTexture(w, d, ctx => {
       const margin = tall ? 0.31 : 0.38;
       const left = margin + 0.23;
-      ctx.fillStyle = palette.print.sticker;
+      const maxWidth = w - 2 * left;
+      const thai = lang === 'th';
+      const headingY = tall ? 1.45 : 1.12;
+      const iconSize = tall ? 1.08 : 1.02;
+      // Measure and draw at texture-pixel font sizes, with positions in board units.
+      const pixelScale = ctx.canvas.height / d;
+      function drawLine(line, x, y, size, width, weight) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(1 / pixelScale, 1 / pixelScale);
+        fitText(ctx, line, 0, 0, size * pixelScale, width * pixelScale,
+          pixels => `${weight} ${pixels}px ${BOARD_FONT}`);
+        ctx.restore();
+      }
+      ctx.fillStyle = palette.print.title;
       ctx.fillRect(0, 0, w, d);
-      ctx.strokeStyle = palette.print.stickerRule;
+      ctx.strokeStyle = palette.print.titleRule;
       ctx.lineWidth = 0.042;
       ctx.strokeRect(margin, margin, w - 2 * margin, d - 2 * margin);
-      ctx.fillStyle = palette.print.stickerInk;
+      ctx.fillStyle = palette.print.chipInk;
       ctx.textBaseline = 'middle';
-      ctx.font = '600 0.34px monospace';
-      ctx.fillText('PS-2022', left, tall ? 1.1 : 0.86);
-      ctx.fillRect(left, tall ? 1.7 : 1.22, w - 2 * left, 0.028);
-      const name = tall ? ['Pongpanot', 'Samarkkarn'] : ['Pongpanot Samarkkarn'];
-      name.forEach((line, i) => fitText(ctx, line, left, (tall ? 2.65 : 2.05) + i * 0.91,
-        0.97, w - 2 * left, size => `800 ${size}px Arial, sans-serif`));
-      const pitch = lang === 'th'
-        ? (tall ? ['ผมพัฒนาโปรดักต์ครบวงจร', 'ด้วยตัวคนเดียว ตั้งแต่', 'API ฐานข้อมูล เว็บไซต์', 'ไปจนถึง iOS และ Android']
-          : ['ผมพัฒนาโปรดักต์ครบวงจรด้วยตัวคนเดียว', 'ตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android'])
+      if (brandIcon) ctx.drawImage(brandIcon, left, headingY - iconSize / 2, iconSize, iconSize);
+      const nameX = left + (brandIcon ? iconSize + 0.21 : 0);
+      drawLine('PHOSIQ', nameX, headingY, tall ? 1.03 : 1.02, w - left - nameX, 800);
+      ctx.fillStyle = palette.print.titleSecondary;
+      const descriptor = thai
+        ? (tall ? ['สตูดิโอซอฟต์แวร์ที่ดูแล', 'โดยวิศวกรคนเดียว'] : ['สตูดิโอซอฟต์แวร์ที่ดูแลโดยวิศวกรคนเดียว'])
+        : (tall ? ['One-Person', 'Software Studio'] : ['One-Person Software Studio']);
+      descriptor.forEach((line, i) => drawLine(line, left, (tall ? 2.63 : 1.86) + i * 0.67,
+        tall ? 0.52 : 0.44, maxWidth, 800));
+      ctx.fillStyle = palette.print.titleRule;
+      ctx.fillRect(left, tall ? 4.02 : 2.38, maxWidth, 0.028);
+      ctx.fillStyle = palette.print.chipInk;
+      const pitch = thai
+        ? (tall ? ['พัฒนาผลิตภัณฑ์ครบวงจร', 'โดยวิศวกรคนเดียว', 'ตั้งแต่ API ฐานข้อมูล เว็บไซต์', 'ไปจนถึง iOS และ Android']
+          : ['พัฒนาผลิตภัณฑ์ครบวงจรโดยวิศวกรคนเดียว', 'ตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android'])
         : (tall ? ['Whole products,', 'one engineer:', 'API, database, web,', 'iOS and Android.']
           : ['Whole products, one engineer:', 'API, database, web, iOS and Android.']);
-      pitch.forEach((line, i) => fitText(ctx, line, left, (tall ? 5.13 : 3.16) + i * (tall ? 0.83 : 0.62),
-        tall ? 0.49 : 0.48, w - 2 * left, size => `600 ${size}px Arial, sans-serif`));
+      pitch.forEach((line, i) => drawLine(line, left, (tall ? 4.7 : 2.93) + i * (tall ? 0.71 : 0.58),
+        0.48, maxWidth, 600));
+      ctx.fillStyle = palette.print.titleSecondary;
+      const founder = thai
+        ? (tall ? ['ก่อตั้งโดย', 'Pongpanot Samarkkarn'] : ['ก่อตั้งโดย Pongpanot Samarkkarn'])
+        : (tall ? ['Founded by', 'Pongpanot Samarkkarn'] : ['Founded by Pongpanot Samarkkarn']);
+      founder.forEach((line, i) => drawLine(line, left, (tall ? 8.02 : 3.98) + i * 0.6,
+        tall ? 0.35 : 0.32, maxWidth, 600));
     });
   }
 
@@ -926,7 +999,7 @@ export function createWorld(canvas, {
   const title = print(scene, titleTextures.en[0], TITLE.x, 0.033, TITLE.z, TITLE.w, TITLE.d);
 
   const busLabels = [
-    { label: 'API · PostgreSQL', landscape: [-0.3, 3.42], portrait: [-3.25, 3.2] },
+    { label: 'API · PostgreSQL', landscape: [3.65, 3.55], portrait: [2.19, 4.35] },
     { label: 'C++ vision core', landscape: [10.04, 4.68], portrait: [14.19, 2.43] },
   ].map(({ label, landscape, portrait }) => {
     const w = 4.7;
@@ -935,7 +1008,7 @@ export function createWorld(canvas, {
       ctx.fillStyle = palette.print.bus;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      fitText(ctx, label, w / 2, d / 2, 0.55, w, size => `700 ${size}px Arial, sans-serif`);
+      fitText(ctx, label, w / 2, d / 2, 0.55, w, size => `700 ${size}px ${BOARD_FONT}`);
     });
     const face = print(scene, texture, landscape[0], 0.034, landscape[1], w, d);
     return { face, landscape, portrait };
@@ -945,7 +1018,7 @@ export function createWorld(canvas, {
     ['DOWNTOWN · SHIPPED', [0.64, 5.36], [-6.58, 6.95], 4.55],
     ['WORKSHOP · SIDE BUILDS', [8.84, -2.48], [10.22, -8.74], 6.7],
     ['OLD TOWN', [-16.1, -2.3], [-17.15, -2.5], 2.7],
-    ['PORT · START A PROJECT', [-11.65, -14.88], [-0.24, -12.88], 5.55],
+    ['PORT · START A PROJECT', [-5.45, -12.14], [-0.24, -12.88], 5.55],
     ['SINCE 2022', [-16.45, -3.13], [-16.27, -2.9], 2.6, 0.65],
   ].map(([label, landscape, portrait, w, opacity = 1]) => {
     const d = 0.56;
@@ -954,16 +1027,16 @@ export function createWorld(canvas, {
       ctx.fillStyle = palette.print.district;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      fitText(ctx, label, w / 2, d / 2, 0.43, w - 0.14, size => `600 ${size}px monospace`);
+      fitText(ctx, label, w / 2, d / 2, 0.43, w - 0.14, size => `600 ${size}px ${BOARD_FONT}`);
     });
     const face = print(scene, texture, landscape[0], 0.035, landscape[1], w, d);
     return { face, landscape, portrait };
   });
   const switchableLabels = [...busLabels, ...districtLabels];
 
-  const fiducials = [[-15.58, -13.64], [15.62, -13.64], [15.62, 13.67]];
-  silkLabels.push(['PS-2022 REV 2026-12', 13.1, -12.75, 0.38, 4.8, 0.79],
-    ['Designed in Bangkok', 13.1, -13.55, 0.32, 4.8]);
+  const fiducials = [[-15.58, -13.64], [17.14, -13.64], [15.62, 13.67]];
+  silkLabels.push(['PHOSIQ', 8.7, -9.13, 0.38, 3.15, 0.79],
+    ['Designed in Bangkok', 8.7, -9.65, 0.29, 3.15]);
   // Keep board text and markings in one substrate texture.
   const silk = printTexture(2304, 2048, ctx => {
     ctx.scale(64, 64);
@@ -1015,7 +1088,7 @@ export function createWorld(canvas, {
       const dz = side * normalZ;
       paintTrace([[x + 0.54 * dx, z + 0.54 * dz], [x + 0.81 * dx, z + 0.81 * dz]]);
       fitText(ctx, label, x + 1.12 * dx, z + 1.12 * dz, 0.31, 2.8,
-        size => `600 ${size}px monospace`);
+        size => `600 ${size}px ${BOARD_FONT}`);
     });
     if (palette.print.footprint) {
       ctx.strokeStyle = palette.print.footprint;
@@ -1033,7 +1106,7 @@ export function createWorld(canvas, {
     ctx.textBaseline = 'middle';
     for (const [label, x, z, size, w = 2.5, d] of silkLabels) {
       if (d) ctx.strokeRect(x - w / 2, z - d / 2, w, d);
-      if (label) fitText(ctx, label, x, z, size, w - 0.15, value => `600 ${value}px monospace`);
+      if (label) fitText(ctx, label, x, z, size, w - 0.15, value => `600 ${value}px ${BOARD_FONT}`);
     }
     for (const [x, z] of fiducials) {
       ctx.beginPath();
@@ -1044,7 +1117,7 @@ export function createWorld(canvas, {
         ctx.fillRect(x - 0.0175, z + direction * 0.39 - 0.05, 0.035, 0.1);
       }
     }
-    for (const [x, z] of [[-12.2, -13.06], [9.14, -10.2], [4.02, -5.15], [7.89, -8.58]]) {
+    for (const [x, z] of [[-12.2, -12.81], [9.14, -10.2], [4.02, -5.15], [7.89, -8.58]]) {
       ctx.beginPath();
       ctx.arc(x, z, 0.068, 0, 2 * Math.PI);
       ctx.fill();
@@ -1062,6 +1135,7 @@ export function createWorld(canvas, {
     cityBox(materials.lot, x, 0.026, z, w + 0.86, 0.052, d + (id === 'also-built' ? 0.5 : 0.94));
   }
   for (const [material, parts] of cityBoxes) batch(boxGeometry, material, parts, material !== materials.lot);
+  batch(boxGeometry, windowGlass, [...towerBands, ...memoryWindows]);
   const ringGeometry = new THREE.CylinderGeometry(0.5, 0.5, 1, 12);
   const canGeometry = new THREE.CylinderGeometry(0.5, 0.5, 1, 28);
   for (const [material, parts] of cityCylinders) batch(canGeometry, material, parts, true);
@@ -1072,6 +1146,287 @@ export function createWorld(canvas, {
   batch(ringGeometry, materials.via, viaPads);
   batch(ringGeometry, materials.viaHole, viaHoles);
   batch(ringGeometry, materials.gold, fiducials.map(([x, z]) => [x, 0.017, z, 0.32, 0.022, 0.32]));
+
+  const cyan = new THREE.Color(BRAND_EDGE[0]);
+  const cyanLight = new THREE.MeshBasicMaterial({ color: cyan, toneMapped: false });
+  const roofBeacons = batch(ledGeometry, new THREE.MeshBasicMaterial({ toneMapped: false }), roofLamps);
+  const beaconIdle = new THREE.Color(0x306b9d);
+  const beaconPeak = new THREE.Color(0xa3e5ff);
+  const beaconColor = new THREE.Color();
+  beaconColor.copy(beaconIdle).lerp(beaconPeak, 0.36);
+  roofLamps.forEach((_, i) => roofBeacons.setColorAt(i, beaconColor));
+  roofBeacons.instanceColor.setUsage(THREE.DynamicDrawUsage);
+
+  function lightLines(points, color, opacity) {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+    const lines = new THREE.LineSegments(geometry, new THREE.LineBasicMaterial({
+      color, transparent: true, opacity, depthWrite: false, toneMapped: false,
+    }));
+    scene.add(lines);
+    return lines;
+  }
+
+  function outline(x, y, z, w, d, dash = Infinity) {
+    const corners = [[x - w / 2, z - d / 2], [x + w / 2, z - d / 2],
+      [x + w / 2, z + d / 2], [x - w / 2, z + d / 2]];
+    const positions = [];
+    for (let i = 0; i < corners.length; i++) {
+      const [ax, az] = corners[i];
+      const [bx, bz] = corners[(i + 1) % corners.length];
+      const count = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / dash));
+      for (let j = 0; j < count; j++) {
+        const from = j / count;
+        const to = (j + (dash === Infinity ? 1 : 0.61)) / count;
+        positions.push(THREE.MathUtils.lerp(ax, bx, from), y, THREE.MathUtils.lerp(az, bz, from),
+          THREE.MathUtils.lerp(ax, bx, to), y, THREE.MathUtils.lerp(az, bz, to));
+      }
+    }
+    return positions;
+  }
+
+  lightLines(outline(0, 0.018, 0, 35.94, 31.94), cyan, 0.64);
+  lightLines(outline(FUTURE.x, 0.032, FUTURE.z, FUTURE.w, FUTURE.d, 0.37), cyan, 0.32);
+
+  const capital = new THREE.Group();
+  capital.position.set(CITADEL.x, 0, CITADEL.z);
+  scene.add(capital);
+  const deck = new THREE.Mesh(new THREE.CircleGeometry(PLAZA_RADIUS, 8).rotateX(-Math.PI / 2),
+    new THREE.MeshStandardMaterial({ color: 0x152d51, roughness: 0.87 }));
+  deck.position.y = 0.039;
+  deck.receiveShadow = true;
+  capital.add(deck);
+  const levels = [
+    [materials.trim, 0.27, 2.32, 0.46, 2.22],
+    [materials.action, 0.54, 2.21, 0.13, 2.11],
+    [materials.package, 1.09, 1.94, 0.98, 1.84],
+    [materials.action, 1.63, 2.03, 0.12, 1.93],
+    [materials.trim, 2.18, 1.65, 1.01, 1.56],
+    [materials.action, 2.73, 1.76, 0.14, 1.68],
+    [materials.package, 3.29, 1.34, 1.02, 1.27],
+    [materials.action, 3.85, 1.47, 0.13, 1.39],
+    [materials.trim, 4.18, 0.98, 0.55, 0.92],
+  ];
+  const capitalHits = levels.map(([material, y, w, h, d]) => box(capital, material, 0, y, 0, w, h, d, true));
+  capitalHits.push(deck);
+  const capitalAccents = [];
+  for (const [y, w, d] of [[0.61, 2.16, 2.08], [1.69, 1.99, 1.89], [2.81, 1.71, 1.64], [3.92, 1.42, 1.34]]) {
+    for (const side of [-1, 1]) {
+      for (const offset of [-0.25, 0, 0.25]) {
+        capitalAccents.push([offset * w, y, side * d / 2, 0.17 * w, 0.036, 0.052]);
+        capitalAccents.push([side * w / 2, y, offset * d, 0.05, 0.036, 0.17 * d]);
+      }
+    }
+  }
+  batch(boxGeometry, cyanLight, capitalAccents, false, capital);
+
+  const gradient = BRAND_EDGE.map(color => new THREE.Color(color));
+  const ring = new THREE.TorusGeometry(0.83, 0.136, 10, 48);
+  const vertices = ring.attributes.position;
+  const ringColors = new Float32Array(vertices.count * 3);
+  const color = new THREE.Color();
+  for (let i = 0; i < vertices.count; i++) {
+    const t = THREE.MathUtils.clamp(1 + (vertices.getX(i) - vertices.getY(i)) * 0.77, 0, 2);
+    const stop = t < 1 ? 0 : 1;
+    color.copy(gradient[stop]).lerp(gradient[stop + 1], t - stop).toArray(ringColors, i * 3);
+  }
+  ring.setAttribute('color', new THREE.BufferAttribute(ringColors, 3));
+  const crown = new THREE.Group();
+  crown.position.y = 5.7;
+  capital.add(crown);
+  const crownRing = new THREE.Mesh(ring, new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false }));
+  crown.add(crownRing);
+  const sparkle = new THREE.Shape();
+  sparkle.moveTo(0, 0.48);
+  sparkle.bezierCurveTo(0.084, 0.193, 0.193, 0.084, 0.48, 0);
+  sparkle.bezierCurveTo(0.193, -0.084, 0.084, -0.193, 0, -0.48);
+  sparkle.bezierCurveTo(-0.084, -0.193, -0.193, -0.084, -0.48, 0);
+  sparkle.bezierCurveTo(-0.193, 0.084, -0.084, 0.193, 0, 0.48);
+  const crownStar = new THREE.Mesh(new THREE.ExtrudeGeometry(sparkle, {
+    depth: 0.07, bevelEnabled: false, curveSegments: 8,
+  }), materials.headlight);
+  crown.add(crownStar);
+  capitalHits.push(crownRing, crownStar);
+
+  const shield = new THREE.Mesh(new THREE.SphereGeometry(PLAZA_RADIUS, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+    new THREE.ShaderMaterial({
+      uniforms: { tint: { value: cyan } },
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+      vertexShader: `
+        varying vec3 viewNormal;
+        void main() {
+          viewNormal = normalMatrix * normal;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        uniform vec3 tint;
+        varying vec3 viewNormal;
+        void main() {
+          float edge = pow(1.0 - abs(normalize(viewNormal).z), 4.0);
+          gl_FragColor = vec4(tint, 0.008 + 0.22 * edge);
+          #include <colorspace_fragment>
+        }`,
+    }));
+  shield.position.y = 0.045;
+  capital.add(shield);
+
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.28, 4.2, 16, 1, true),
+    new THREE.ShaderMaterial({
+      uniforms: { tint: { value: cyan } },
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false,
+      vertexShader: `
+        varying float rise;
+        void main() {
+          rise = uv.y;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: `
+        uniform vec3 tint;
+        varying float rise;
+        void main() {
+          gl_FragColor = vec4(tint, 0.21 * smoothstep(0.0, 0.24, rise) * (1.0 - smoothstep(0.3, 1.0, rise)));
+          #include <colorspace_fragment>
+        }`,
+    }));
+  beam.position.y = 6.53;
+  capital.add(beam);
+
+  function boardLegend(lines, w, h, ink, background = null) {
+    return faceTexture(w, h, ctx => {
+      if (background) {
+        ctx.fillStyle = background;
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'center';
+      ctx.fillStyle = ink;
+      lines.forEach((line, index) => fitText(ctx, line, w / 2, h * (index + 0.51) / lines.length,
+        h * 0.68 / lines.length, w - 0.23, size => `800 ${size}px ${BOARD_FONT}`));
+    });
+  }
+
+  const silkscreens = [
+    {
+      poses: [[CITADEL.x, CITADEL.z + 1.86, 3.8, 0.59], [CITADEL.x - 1.98, CITADEL.z, 4.14, 0.85]],
+      en: [['PHOSIQ CITADEL'], ['PHOSIQ CITADEL']],
+      th: [['นครหลวง PHOSIQ'], ['นครหลวง PHOSIQ']],
+      ink: '#cbebff', background: '#132847', y: 0.051,
+    },
+    {
+      poses: [[FUTURE.x, FUTURE.z, 4.98, 0.66], [FUTURE.x, FUTURE.z, 3.28, 1.92]],
+      en: [['FUTURE TERRITORY'], ['FUTURE', 'TERRITORY']],
+      th: [['ดินแดนในอนาคต'], ['ดินแดน', 'ในอนาคต']],
+      ink: '#7999b9', y: 0.037,
+    },
+  ].map(({ poses, en, th, ink, background, y }) => {
+    const textures = { en: [], th: [] };
+    poses.forEach(([, , w, h], index) => {
+      textures.en.push(boardLegend(en[index], w, h, ink, background));
+      textures.th.push(boardLegend(th[index], w, h, ink, background));
+    });
+    const [x, z, w, h] = poses[0];
+    const face = print(scene, textures.en[0], x, y, z, w, h);
+    face.renderOrder = 2;
+    return { poses, textures, face };
+  });
+
+  const timeline = packages.filter(({ station }) => station.role);
+  const firstYear = timeline[0].station;
+  const lastYear = timeline.at(-1).station;
+  const timelineX = (firstYear.x + lastYear.x) / 2;
+  function chipTerritory(code) {
+    const { station, face, group } = packages.find(chip => chip.station.code === code);
+    return { x: station.x, z: station.z + face.position.z, y: face.position.y, group,
+      halfWidth: station.w / 2, halfDepth: (station.d - (code === 'J1' ? 0.38 : 0)) / 2, slope: 0 };
+  }
+  const territories = [
+    { en: 'SAMNUAN', th: 'SAMNUAN', width: 4.6, anchor: chipTerritory('U1'), node: [-2.15, 1.48, 6.18] },
+    { en: 'GOLFMIGO', th: 'GOLFMIGO', width: 4.8, anchor: chipTerritory('U2'), node: [9.0, 1.62, 6.24] },
+    { en: 'WORKSHOP', th: 'เวิร์กช็อป', width: 4.8, anchor: chipTerritory('U3'), node: [8.12, 1.46, 0.29] },
+    { en: 'CHRONICLE', th: 'เส้นทาง', width: 5.8, phoneHeight: 1.0, follow: true, node: [-9.81, 1.43, -10.92],
+      anchor: { x: timelineX, z: timelineZ(timelineX), y: timeline.at(-1).face.position.y,
+        halfWidth: (lastYear.x - firstYear.x + firstYear.w) / 2,
+        halfDepth: firstYear.d / 2, slope: TIMELINE_SLOPE } },
+    { en: 'PORT', th: 'ท่าเชื่อมต่อ', width: 4.0, phoneWidth: 5.0, follow: true,
+      anchor: chipTerritory('J1'), node: [-4.42, 1.16, -13.63] },
+  ];
+  const holograms = territories.map(({ en, th, width, phoneWidth = 5.85, phoneHeight = 1.48, anchor, follow }) => {
+    const sizes = [[width, 1.14], [phoneWidth, phoneHeight]];
+    const sign = (line, [w, h], typeSize) => faceTexture(w, h, ctx => {
+      ctx.fillStyle = 'rgba(7,20,40,.95)';
+      ctx.fillRect(0.08, 0.09, w - 0.16, h - 0.18);
+      ctx.fillStyle = 'rgba(110,216,255,.07)';
+      for (let y = 0.18; y < h - 0.12; y += 0.09) ctx.fillRect(0.1, y, w - 0.2, 0.012);
+      ctx.strokeStyle = 'rgba(110,216,255,.70)';
+      ctx.lineWidth = 0.023;
+      ctx.strokeRect(0.08, 0.09, w - 0.16, h - 0.18);
+      ctx.fillStyle = BRAND_EDGE[0];
+      ctx.fillRect(0.08, 0.09, 0.23, 0.05);
+      ctx.fillRect(w - 0.31, h - 0.14, 0.23, 0.05);
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#e2f4ff';
+      fitText(ctx, line, w / 2, h * 0.51, typeSize, w - 0.57, size => `800 ${size}px ${BOARD_FONT}`);
+    }, 78);
+    const signTextures = line => [sign(line, sizes[0], 0.58), sign(line, sizes[1], Math.min(0.89, phoneHeight * 0.65))];
+    const textures = { en: signTextures(en) };
+    textures.th = en === th ? textures.en : signTextures(th);
+    const face = new THREE.Mesh(planeGeometry, new THREE.MeshBasicMaterial({
+      map: textures.en[0], transparent: true, depthWrite: false, toneMapped: false,
+    }));
+    face.position.set(anchor.x, anchor.y, anchor.z);
+    face.visible = false;
+    face.renderOrder = 3;
+    scene.add(face);
+    return { face, textures, sizes, anchor, follow };
+  });
+
+  const arcs = territories.map(({ node }, i) => {
+    const [x, y, z] = node;
+    const dx = x - CITADEL.x;
+    const dz = z - CITADEL.z;
+    return new THREE.QuadraticBezierCurve3(new THREE.Vector3(CITADEL.x, 4.42, CITADEL.z),
+      new THREE.Vector3(CITADEL.x + dx * 0.42 - dz * 0.09, 5.55 + i * 0.2, CITADEL.z + dz * 0.45 + dx * 0.09),
+      new THREE.Vector3(x, y, z));
+  });
+  const arcPositions = arcs.flatMap(curve => {
+    const points = curve.getPoints(32);
+    return points.slice(1).flatMap((point, i) => [points[i].x, points[i].y, points[i].z, point.x, point.y, point.z]);
+  });
+  lightLines(arcPositions, cyan, 0.31);
+
+  const shuttleGeometry = new THREE.BufferGeometry();
+  const nose = [0, 0, 0.38];
+  const ridge = [0, 0.14, -0.08];
+  const leftWing = [-0.23, 0, -0.23];
+  const rightWing = [0.23, 0, -0.23];
+  const trailLeft = [-0.1, 0, -0.18];
+  const trailRight = [0.1, 0, -0.18];
+  const trailEnd = [0, 0, -1.19];
+  const hullLight = new THREE.Color(0xc2e9ff);
+  const hullShade = new THREE.Color(0x4a85e1);
+  shuttleGeometry.setAttribute('position', new THREE.Float32BufferAttribute([
+    ...nose, ...ridge, ...leftWing, ...nose, ...rightWing, ...ridge, ...leftWing, ...ridge, ...rightWing,
+    ...trailLeft, ...trailEnd, ...trailRight,
+  ], 3));
+  shuttleGeometry.setAttribute('color', new THREE.Float32BufferAttribute([
+    ...[hullLight, hullLight, hullShade, hullLight, hullShade, hullShade, hullShade, hullLight, hullShade]
+      .flatMap(tint => [tint.r, tint.g, tint.b, 1]),
+    cyan.r, cyan.g, cyan.b, 0.64, cyan.r, cyan.g, cyan.b, 0, cyan.r, cyan.g, cyan.b, 0.64,
+  ], 4));
+  const flightLanes = [arcs[1], arcs[3], arcs[4]];
+  const shuttles = new THREE.InstancedMesh(shuttleGeometry, new THREE.MeshBasicMaterial({
+    vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, toneMapped: false,
+  }), flightLanes.length);
+  const packets = new THREE.InstancedMesh(new THREE.SphereGeometry(0.11, 8, 6), cyanLight, arcs.length * 2);
+  for (const group of [shuttles, packets]) {
+    group.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    group.frustumCulled = false;
+    group.visible = false;
+    scene.add(group);
+  }
+  const flightPose = new THREE.Object3D();
+  const flightAhead = new THREE.Vector3();
 
   function traceCurve(points) {
     const curve = new THREE.CurvePath();
@@ -1107,9 +1462,19 @@ export function createWorld(canvas, {
   rover.position.set(ENTRY_X, -0.75, ENTRY_Z);
   rover.rotation.y = Math.PI / 2;
   scene.add(rover);
-  const shell = box(rover, materials.red, 0, 0.49, -0.04, 1, 1, 1, true);
+  const shell = box(rover, materials.action, 0, 0.49, -0.04, 1, 1, 1, true);
   shell.geometry = bevelChip(0.98, 0.41, 1.19, 0.065);
   box(rover, materials.trim, 0, 0.245, 0.07, 0.82, 0.16, 1.07, true);
+  batch(boxGeometry, cyanLight, [-1, 1].map(side => [side * 0.28, 0.32, 0.64, 0.19, 0.067, 0.055]), false, rover);
+  const roverGlow = print(rover, printTexture(128, 128, ctx => {
+    const glow = ctx.createRadialGradient(64, 64, 8, 64, 64, 63);
+    glow.addColorStop(0, 'rgba(110,216,255,.62)');
+    glow.addColorStop(0.57, 'rgba(59,130,246,.23)');
+    glow.addColorStop(1, 'rgba(59,130,246,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, 128, 128);
+  }), 0, 0.052, 0.04, 2.35, 2.55);
+  roverGlow.material.blending = THREE.AdditiveBlending;
   box(rover, materials.trim, 0, 0.719, 0.08, 0.24, 0.07, 0.25);
   box(rover, materials.steel, 0, 0.822, 0.08, 0.115, 0.2, 0.12);
   box(rover, materials.edge, 0, 0.701, -0.34, 0.58, 0.024, 0.11);
@@ -1117,7 +1482,7 @@ export function createWorld(canvas, {
   cameraHead.position.set(0, 0.953, 0.08);
   rover.add(cameraHead);
   box(cameraHead, materials.trim, 0, 0, 0, 0.59, 0.225, 0.39, true);
-  box(cameraHead, materials.red, 0, 0.121, -0.007, 0.57, 0.049, 0.36);
+  box(cameraHead, materials.action, 0, 0.121, -0.007, 0.57, 0.049, 0.36);
   const forwardCylinder = new THREE.CylinderGeometry(0.5, 0.5, 1, 16).rotateX(Math.PI / 2);
   batch(forwardCylinder, materials.steel, [[-0.11, 0.018, 0.205, 0.194, 0.194, 0.048]], false, cameraHead);
   batch(forwardCylinder, materials.lens, [[-0.11, 0.018, 0.234, 0.145, 0.145, 0.023]], false, cameraHead);
@@ -1182,7 +1547,7 @@ export function createWorld(canvas, {
   rollTracks(0, 0);
 
   const scan = new THREE.Mesh(planeGeometry, new THREE.MeshBasicMaterial({
-    color: 0xf6eddb, transparent: true, opacity: 0, depthWrite: false,
+    color: 0xdce4f0, transparent: true, opacity: 0, depthWrite: false,
   }));
   scan.rotation.x = -Math.PI / 2;
   scan.renderOrder = 1;
@@ -1208,7 +1573,7 @@ export function createWorld(canvas, {
   const keys = new Set();
   const horizontal = new Set(['a', 'd', 'arrowleft', 'arrowright']);
   const vertical = new Set(['w', 's', 'arrowup', 'arrowdown']);
-  const down = (...input) => input.some(key => keys.has(key));
+  const down = (letter, arrow) => keys.has(letter) || keys.has(arrow);
   const joystick = { x: 0, y: 0 };
   const aim = new THREE.Vector3();
   const nextAim = new THREE.Vector3();
@@ -1242,6 +1607,8 @@ export function createWorld(canvas, {
   let height = 1;
   let portrait = false;
   let overviewTop = FRAME_MARGIN;
+  let mastBounds = null;
+  let headerBounds = null;
   let headerBottom = FRAME_MARGIN;
   let captionReserve = 34;
   let panelWidth = 0;
@@ -1316,6 +1683,11 @@ export function createWorld(canvas, {
         distance = candidate;
       }
     }
+    const onPlaza = Math.hypot(rover.position.x - CITADEL.x, rover.position.z - CITADEL.z) <= PLAZA_RADIUS;
+    if (onPlaza) {
+      closest = CITADEL;
+      distance = 0;
+    }
     return { station: closest, distance };
   }
 
@@ -1336,7 +1708,7 @@ export function createWorld(canvas, {
     panelOpen = true;
     setOverview(false);
     scanAt = null;
-    if (!motion.matches && distance <= OPEN_DISTANCE) {
+    if (!motion.matches && station !== CITADEL && distance <= OPEN_DISTANCE) {
       const { group, face, w, d } = packages[STATIONS.indexOf(station)];
       const dx = rover.position.x - station.x;
       const dz = rover.position.z - station.z;
@@ -1386,6 +1758,10 @@ export function createWorld(canvas, {
     if (phase !== 'ready') return;
     const station = STATIONS.find(entry => entry.id === id);
     if (!station) return;
+    jumpToStation(station, source);
+  }
+
+  function jumpToStation(station, source) {
     cancelTravel();
     const { x, z } = dock(station);
     rover.position.set(x, 0, z);
@@ -1397,21 +1773,27 @@ export function createWorld(canvas, {
 
   function travelTo(id, source = 'tap') {
     if (phase !== 'ready') return false;
-    const to = STATIONS.findIndex(entry => entry.id === id);
-    const station = STATIONS[to];
+    const station = STATIONS.find(entry => entry.id === id);
     if (!station) return false;
+    return travelToStation(station, source);
+  }
+
+  function travelToStation(station, source) {
     if (motion.matches) {
-      jumpTo(id, source);
+      jumpToStation(station, source);
       return true;
     }
-    const from = STATIONS.findIndex(({ dock: [x, z] }) =>
-      Math.hypot(rover.position.x - x, rover.position.z - z) < 0.06);
-    if (from === to) {
+    const dockX = station.dock[0];
+    const dockZ = station.dock[1];
+    if (Math.hypot(rover.position.x - dockX, rover.position.z - dockZ) < 0.06) {
       cancelTravel();
       inspect(station, source);
       return true;
     }
-    const leg = from === to - 1 && from >= 0 ? ROAD_LEGS[from]
+    const to = STATIONS.indexOf(station);
+    const from = STATIONS.findIndex(({ dock: [x, z] }) =>
+      Math.hypot(rover.position.x - x, rover.position.z - z) < 0.06);
+    const leg = to < 0 ? null : from === to - 1 && from >= 0 ? ROAD_LEGS[from]
       : from === to + 1 ? [...ROAD_LEGS[to]].reverse() : null;
     const targetPath = leg ? leg.slice(1).map(([x, z]) => ({ x, z })) : routeTo(rover.position, dock(station), obstacles);
     if (!targetPath.length) return false;
@@ -1537,7 +1919,7 @@ export function createWorld(canvas, {
     const roverRight = cameraRight.dot(rover.position);
     const roverUp = cameraUp.dot(rover.position) + roverHalfHeight * cameraUp.y;
     const chipRight = cameraRight.x * active.x + cameraRight.z * active.z;
-    const chipHalfHeight = active.id === 'golfmigo' ? 0.68 : 0.56;
+    const chipHalfHeight = active === CITADEL ? 3.34 : active.id === 'golfmigo' ? 0.68 : 0.56;
     const chipUp = cameraUp.x * active.x + cameraUp.z * active.z + chipHalfHeight * cameraUp.y;
     const chipHalfWidth = active.w / 2 + 0.05;
     const chipHalfDepth = active.d / 2 + 0.43;
@@ -1625,8 +2007,15 @@ export function createWorld(canvas, {
   }
 
   function measureOverlays() {
-    const canvasTop = canvas.getBoundingClientRect().top;
-    const mastBottom = mast ? mast.getBoundingClientRect().bottom - canvasTop : 0;
+    const { left: canvasLeft, top: canvasTop } = canvas.getBoundingClientRect();
+    const bounds = element => {
+      if (!element) return null;
+      const { left, right, top, bottom } = element.getBoundingClientRect();
+      return [left - canvasLeft, top - canvasTop, right - canvasLeft, bottom - canvasTop];
+    };
+    mastBounds = bounds(mast);
+    headerBounds = bounds(header);
+    const mastBottom = mastBounds?.[3] ?? 0;
     overviewTop = THREE.MathUtils.clamp(mastBottom + 12, FRAME_MARGIN, Math.max(FRAME_MARGIN, height * 0.4));
     headerBottom = header?.offsetHeight ?? FRAME_MARGIN;
     const captionTop = caption ? caption.getBoundingClientRect().top - canvasTop : height - 28;
@@ -1649,6 +2038,18 @@ export function createWorld(canvas, {
       label.face.position.x = x;
       label.face.position.z = z;
       label.face.rotation.z = portrait ? -Math.PI / 2 : 0;
+    }
+    for (const { face, textures, poses } of silkscreens) {
+      const index = Number(portrait);
+      const [x, z, w, h] = poses[index];
+      face.position.x = x;
+      face.position.z = z;
+      face.scale.set(w, h, 1);
+      face.rotation.z = portrait ? -Math.PI / 2 : 0;
+      face.material.map = textures[language][index];
+    }
+    for (const { face, textures } of holograms) {
+      face.material.map = textures[language][Number(portrait)];
     }
   }
 
@@ -1691,11 +2092,10 @@ export function createWorld(canvas, {
     const elapsed = (time - dockedAt) / 1000;
     const pulsing = dockedAt !== 0 && elapsed < PULSE_SECONDS && !motion.matches;
     if (!pulsing) dockedAt = 0;
-    const lit = active?.id === 'contact' && !motion.matches;
+    const lit = active?.id === 'contact';
     const flash = pulsing ? Math.sin(Math.PI * Math.max(0, elapsed) / PULSE_SECONDS) : 0;
-    connector.emissive.setHex(lit || pulsing ? palette.j1.emission : palette.j1.off);
-    connector.emissiveIntensity = 0.25 + flash * 0.62;
-    contactLight.color.setHex(lit || pulsing ? palette.j1.lit : palette.j1.idle);
+    connector.emissiveIntensity = lit ? 0.1 + flash * 0.32 : flash * 0.32;
+    contactLight.color.copy(edgeIdle).lerp(edgeLit, Math.max(lit ? 0.62 : 0, flash));
   }
 
   function updateRobotDetail(time, dt, travel, turn) {
@@ -1752,6 +2152,137 @@ export function createWorld(canvas, {
     vehicles.instanceMatrix.needsUpdate = vehicleLights.instanceMatrix.needsUpdate = true;
   }
 
+  function projectInk(face) {
+    face.updateWorldMatrix(true, false);
+    return face.material.map.userData.ink.map(([left, top, right, bottom]) =>
+      [[left, top], [right, top], [right, bottom], [left, bottom]].map(([x, y]) => {
+        projected.set(x, y, 0).applyMatrix4(face.matrixWorld).project(camera);
+        return [(projected.x + 1) * width / 2, (1 - projected.y) * height / 2];
+      }));
+  }
+
+  // Find the part of a projected text quad in the banner's vertical column.
+  function inkSpan(quad, left, right) {
+    let top = Infinity;
+    let bottom = -Infinity;
+    for (let i = 0; i < quad.length; i++) {
+      const [x, y] = quad[i];
+      const [nextX, nextY] = quad[(i + 1) % quad.length];
+      if (x >= left && x <= right) {
+        top = Math.min(top, y);
+        bottom = Math.max(bottom, y);
+      }
+      for (const edge of [left, right]) {
+        if ((x < edge && nextX > edge) || (x > edge && nextX < edge)) {
+          const intersection = y + (nextY - y) * (edge - x) / (nextX - x);
+          top = Math.min(top, intersection);
+          bottom = Math.max(bottom, intersection);
+        }
+      }
+    }
+    return top <= bottom ? [top, bottom] : null;
+  }
+
+  const signUp = new THREE.Vector3();
+  function updateHolograms() {
+    const overviewSigns = overview && (phase === 'ready' || phase === 'arrive' || revealProgress > 0.76);
+    const following = !overview && phase === 'ready' && !panelOpen;
+    for (const { face } of holograms) face.visible = false;
+    const candidates = overviewSigns ? holograms : following ? holograms.filter(({ anchor, follow }) =>
+      follow && Math.hypot(anchor.x - rover.position.x, anchor.z - rover.position.z) <= 6) : [];
+    if (!candidates.length) return;
+
+    camera.updateMatrixWorld();
+    signUp.setFromMatrixColumn(camera.matrixWorld, 1);
+    const pixels = height / viewHeight;
+    const risePixels = pixels * signUp.y;
+    const groundUp = signUp.x ** 2 + signUp.z ** 2;
+    const ink = packages.flatMap(({ face }) => projectInk(face));
+    const occupied = [headerBounds, overviewVisible ? mastBounds : null].filter(Boolean);
+    const clearance = 0.75;
+    for (const { face, sizes, anchor } of candidates) {
+      const { x, z, halfWidth, halfDepth, slope } = anchor;
+      const y = anchor.y + (anchor.group?.position.y ?? 0);
+      projected.set(x, y, z).project(camera);
+      const centerX = (projected.x + 1) * width / 2;
+      const baseY = (1 - projected.y) * height / 2;
+      // A vertical lift moves the projected centre towards the back of the package.
+      // Stop inside that footprint or, for Chronicle, inside the slanted row.
+      const maxLift = 0.98 * groundUp / signUp.y * Math.min(
+        halfWidth / Math.abs(signUp.x), halfDepth / Math.abs(signUp.z + slope * signUp.x));
+      const [signWidth, signHeight] = sizes[Number(portrait)];
+      for (const scale of [0.6, 0.52, 0.44, 0.38]) {
+        // The texture has a transparent margin outside its border.
+        const halfW = (signWidth / 2 - 0.065) * scale * pixels;
+        const halfH = (signHeight / 2 - 0.075) * scale * pixels;
+        const left = centerX - halfW;
+        const right = centerX + halfW;
+        if (left < 0 || right > width) continue;
+        const spans = ink.map(quad => inkSpan(quad, left - clearance, right + clearance)).filter(Boolean);
+        for (const [l, top, r, bottom] of occupied) {
+          if (r + clearance >= left && l - clearance <= right) spans.push([top, bottom]);
+        }
+        // Start just above the chip, then lift only as far as needed to clear the ink.
+        let centerY = Math.min(height - halfH, baseY - risePixels * (signHeight * scale * signUp.y / 2 + 0.06));
+        spans.sort((a, b) => b[1] - a[1]);
+        for (const [top, bottom] of spans) {
+          if (centerY + halfH + clearance > top && centerY - halfH - clearance < bottom) {
+            centerY = top - halfH - clearance;
+          }
+        }
+        if (centerY < halfH || baseY - centerY > risePixels * maxLift) continue;
+        face.position.set(x, y + (baseY - centerY) / risePixels, z);
+        face.quaternion.copy(camera.quaternion);
+        face.scale.set(signWidth * scale, signHeight * scale, 1);
+        face.visible = true;
+        occupied.push([left, centerY - halfH, right, centerY + halfH]);
+        break;
+      }
+    }
+  }
+
+  let beaconsAnimated = false;
+  function updateKingdom(time) {
+    const reduced = motion.matches;
+    crown.quaternion.copy(camera.quaternion);
+    if (!reduced) crown.rotateY(Math.sin(time * 0.00046) * 0.46);
+    updateHolograms();
+    if (!reduced || beaconsAnimated) {
+      for (let i = 0; i < roofLamps.length; i++) {
+        const intensity = reduced ? 0.36 : 0.31 + 0.25 * Math.sin(time * 0.00105 + i * 1.37);
+        roofBeacons.setColorAt(i, beaconColor.copy(beaconIdle).lerp(beaconPeak, intensity));
+      }
+      roofBeacons.instanceColor.needsUpdate = true;
+      beaconsAnimated = !reduced;
+    }
+    packets.visible = shuttles.visible = !reduced && (phase === 'ready' || phase === 'arrive');
+    if (!packets.visible) return;
+
+    flightPose.rotation.set(0, 0, 0);
+    for (let i = 0; i < arcs.length; i++) {
+      for (let j = 0; j < 2; j++) {
+        const t = (time * (0.00023 + i * 0.000013) + i * 0.144 + j * 0.49) % 1;
+        const size = Math.max(0.001, Math.min(1, t * 14, (1 - t) * 14));
+        arcs[i].getPoint(t, flightPose.position);
+        flightPose.scale.setScalar(size);
+        flightPose.updateMatrix();
+        packets.setMatrixAt(i * 2 + j, flightPose.matrix);
+      }
+    }
+    for (let i = 0; i < flightLanes.length; i++) {
+      const curve = flightLanes[i];
+      const t = (time * (0.000097 + i * 0.000008) + 0.19 + i * 0.29) % 1;
+      curve.getPoint(t, flightPose.position);
+      curve.getPoint(t + 0.005, flightAhead);
+      flightPose.rotation.y = Math.atan2(flightAhead.x - flightPose.position.x, flightAhead.z - flightPose.position.z);
+      flightPose.position.y += 0.58 + 0.35 * Math.sin(Math.PI * t);
+      flightPose.scale.setScalar(Math.max(0.001, Math.min(1, t * 12, (1 - t) * 12)));
+      flightPose.updateMatrix();
+      shuttles.setMatrixAt(i, flightPose.matrix);
+    }
+    packets.instanceMatrix.needsUpdate = shuttles.instanceMatrix.needsUpdate = true;
+  }
+
   function tick(time) {
     const dt = lastTime ? Math.min((time - lastTime) / 1000, 0.033) : 0;
     lastTime = time;
@@ -1785,11 +2316,12 @@ export function createWorld(canvas, {
           ? targetY : group.position.y + lift * Math.min(1, dt * 12);
         renderer.shadowMap.needsUpdate = true;
       }
-      if (!isContact) body.material = selected ? materials.red : materials.chip;
+      if (!isContact) body.material = selected ? materials.action : materials.chip;
     }
     updateClosingBeat(time);
     updateBoardActivity(time);
     updateCamera(dt);
+    updateKingdom(time);
     renderer.render(scene, camera);
     if (firstFrame) {
       canvas.dataset.firstFrameDrawCalls = String(renderer.info.render.calls);
@@ -1823,14 +2355,19 @@ export function createWorld(canvas, {
     }
   }
 
-  // Station under a screen point (raycast on chip bodies only), or null.
-  function stationAt(clientX, clientY) {
+  const pickTargets = [...bodies, ...capitalHits];
+  function pickStation(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
     tapPoint.set((clientX - rect.left) / rect.width * 2 - 1, 1 - (clientY - rect.top) / rect.height * 2);
     ray.setFromCamera(tapPoint, camera);
-    const hit = ray.intersectObjects(bodies, false)[0];
-    const index = hit ? bodies.indexOf(hit.object) : -1;
-    return index >= 0 ? STATIONS[index].id : null;
+    const hit = ray.intersectObjects(phase === 'intro' ? bodies : pickTargets, false)[0];
+    if (!hit) return null;
+    if (capitalHits.includes(hit.object)) return CITADEL;
+    return STATIONS[bodies.indexOf(hit.object)];
+  }
+
+  function stationAt(clientX, clientY) {
+    return pickStation(clientX, clientY)?.id ?? null;
   }
 
   function startPointer(event) {
@@ -1872,25 +2409,22 @@ export function createWorld(canvas, {
     const rect = canvas.getBoundingClientRect();
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
-    tapPoint.set(x / rect.width * 2 - 1, 1 - y / rect.height * 2);
-    ray.setFromCamera(tapPoint, camera);
-    const hit = ray.intersectObjects(bodies, false)[0];
-    let index = hit ? bodies.indexOf(hit.object) : -1;
-    if (index < 0 && event.pointerType !== 'mouse') {
+    let station = pickStation(event.clientX, event.clientY);
+    if (!station && event.pointerType !== 'mouse') {
       let closest = 23;
-      for (let i = 0; i < STATIONS.length; i++) {
-        projected.set(STATIONS[i].x, 0.6, STATIONS[i].z).project(camera);
+      for (const candidate of STATIONS) {
+        projected.set(candidate.x, 0.6, candidate.z).project(camera);
         const distance = Math.hypot(x - (projected.x + 1) * rect.width / 2,
           y - (1 - projected.y) * rect.height / 2);
         if (distance < closest) {
           closest = distance;
-          index = i;
+          station = candidate;
         }
       }
     }
-    if (index >= 0) {
+    if (station) {
       onManualInput('tap');
-      travelTo(STATIONS[index].id);
+      travelToStation(station, 'tap');
     }
   }
 
@@ -1898,7 +2432,7 @@ export function createWorld(canvas, {
   motion.addEventListener('change', () => {
     if (!motion.matches) return;
     if (phase === 'reveal' || phase === 'arrive') finishIntro(false, true);
-    if (destination) jumpTo(destination.id, travelSource);
+    if (destination) jumpToStation(destination, travelSource);
   }, signal);
   window.addEventListener('keydown', keyDown, { ...signal, capture: true });
   window.addEventListener('keyup', event => keys.delete(event.key.toLowerCase()), signal);
@@ -1967,6 +2501,9 @@ export function createWorld(canvas, {
         Object.values(textures).flat().forEach(texture => resources.add(texture));
       }
       Object.values(titleTextures).flat().forEach(texture => resources.add(texture));
+      for (const { textures } of [...silkscreens, ...holograms]) {
+        Object.values(textures).flat().forEach(texture => resources.add(texture));
+      }
       resources.forEach(resource => resource.dispose());
       sun.shadow.dispose();
       renderer.dispose();

@@ -3,26 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pongpanot Samarkkarn — Senior Software Engineer</title>
-<meta name="description" content="Senior Software Engineer in Bangkok. Ships whole products: API, database, web, iOS and Android, including on-device computer vision.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<title>Pongpanot Samarkkarn — CV · PHOSIQ</title>
+<meta property="og:title" content="Pongpanot Samarkkarn — CV · PHOSIQ">
+<meta name="description" content="CV of Pongpanot Samarkkarn, founder and engineer at PHOSIQ and Senior Software Engineer in Bangkok. Builds whole products from API and database to web, iOS and Android, including on-device computer vision.">
+<link rel="icon" href="/world/brand/phosiq-app-icon.svg" type="image/svg+xml">
 <style>
+@font-face {
+  font-family: Inter;
+  src: url("/world/brand/inter-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Thai";
+  src: url("/world/brand/noto-thai.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0E00-0E7F;
+}
 :root {
-  --desk: #ffffff;
-  --paper: #ffffff;
-  --ink: #0f0f0f;
-  --ink-2: #3a3a3a;
-  --muted: #5c5c5c;
-  --hair: #c9c9c6;
-  --hair-soft: #e4e3df;
-  --red: #c41e16;
-  --red-ink: #a3170f;
-  --red-tint: #fdecea;
-  --sans: "Schibsted Grotesk", "Anuphan", system-ui, sans-serif;
-  --thai: "Anuphan", "Schibsted Grotesk", system-ui, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --navy: #0b1530;
+  --raised: #172646;
+  --desk: #f5f7fb;
+  --paper: #fff;
+  --ink: #101d38;
+  --ink-2: #33435f;
+  --muted: #596781;
+  --hair: #dce4f0;
+  --cta: #2563eb;
+  --cta-hover: #1e54ca;
+  --cta-tint: #edf4ff;
+  --strip-text: #c0cbe1;
+  --strip-rule: #7690b5;
+  --radius-button: 12px;
+  --radius-panel: 20px;
+  --sans: Inter, "Noto Sans Thai", system-ui, sans-serif;
+  --mono: ui-monospace, monospace;
   --gutter: clamp(16px, 4vw, 56px);
 }
 * { box-sizing: border-box; }
@@ -35,54 +53,60 @@ body {
   font: 400 16px/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
-html[data-lang="th"] body { font-family: var(--thai); line-height: 1.75; }
-::selection { background: var(--red); color: #fff; }
+html[data-lang="th"] body { line-height: 1.75; }
+::selection { background: var(--cta); color: #fff; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { color: var(--red); }
-:focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+a:hover { color: var(--cta); }
+:focus-visible { outline: 3px solid var(--cta); outline-offset: 3px; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 
 /* Page header strip, pinned like a datasheet page header */
 .strip {
   position: sticky; top: 0; z-index: 10;
-  background: var(--ink); color: #fff;
+  background: var(--navy); color: var(--paper);
   display: flex; align-items: center; gap: 16px;
   padding: 8px var(--gutter);
   font-size: 13px;
 }
-.strip .pn { font-family: var(--mono); letter-spacing: .02em; }
-.strip .grow { flex: 1; }
-.strip .rev { color: #bdbdbd; font-family: var(--mono); }
-.strip a.mail { color: #fff; font-weight: 600; text-decoration: none; background: var(--red); padding: 7px 12px; }
-.strip a.mail:hover { background: var(--red-ink); color: #fff; }
-.seg { display: inline-flex; border: 1px solid #5a5a5a; }
+.strip .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: .025em; }
+.strip .grow { flex: 1; color: var(--strip-text); }
+.strip .rev { color: var(--strip-text); font-family: var(--mono); }
+.strip a.mail {
+  color: var(--paper); font-weight: 600; text-decoration: none; background: var(--cta);
+  border-radius: var(--radius-button); padding: 7px 12px;
+}
+.strip a.mail:hover { background: var(--cta-hover); }
+.seg { display: inline-flex; border: 1px solid var(--strip-rule); border-radius: var(--radius-button); }
 .seg button, .strip .print {
   font: 600 12px/1 var(--sans); color: #fff; background: transparent; border: 0;
   padding: 8px 10px; min-height: 32px; min-width: 40px; cursor: pointer;
 }
-.seg button[aria-pressed="true"] { background: #fff; color: var(--ink); }
-.strip .print { border: 1px solid #5a5a5a; }
-.strip .print:hover, .seg button:hover:not([aria-pressed="true"]) { background: #2b2b2b; }
+.seg button:first-child { border-radius: 11px 0 0 11px; }
+.seg button:last-child { border-radius: 0 11px 11px 0; }
+.seg button:focus-visible { position: relative; z-index: 1; }
+.seg button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+.strip .print { border: 1px solid var(--strip-rule); border-radius: var(--radius-button); }
+.strip .print:hover, .seg button:hover:not([aria-pressed="true"]) { background: var(--raised); }
 
 /* The sheet */
 .sheet {
   max-width: 1180px;
   margin: 0 auto 64px;
   background: var(--paper);
+  border-radius: 0 0 var(--radius-panel) var(--radius-panel);
 }
 .pad { padding-inline: var(--gutter); }
 
 /* Title block */
-.title { padding-top: 30px; padding-bottom: 16px; border-bottom: 6px solid var(--ink); display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; align-items: end; }
-h1 { font-size: clamp(44px, 5.8vw, 72px); line-height: .92; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
+.title { padding-top: 30px; padding-bottom: 16px; border-bottom: 2px solid var(--hair); display: grid; grid-template-columns: 1fr auto; gap: 8px 32px; align-items: end; }
+h1 { font-size: clamp(44px, 5.8vw, 72px); line-height: 1.08; font-weight: 800; letter-spacing: -0.035em; text-wrap: balance; }
 .title .role { font-size: clamp(18px, 2vw, 24px); font-weight: 600; margin-top: 14px; letter-spacing: -0.01em; }
 .title .role span.dim { color: var(--muted); font-weight: 500; }
 .title .meta { text-align: right; font-size: 13px; color: var(--muted); line-height: 1.5; }
-.title .meta b { display: block; color: var(--ink); font-family: var(--mono); font-weight: 500; font-size: 14px; }
 
-/* Section header bar: black fill, white type */
+/* Datasheet section headings */
 .bar {
-  background: var(--ink); color: #fff;
+  background: var(--desk); color: var(--ink); border-bottom: 1px solid var(--hair);
   font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
   padding: 6px 10px; margin-bottom: 14px;
 }
@@ -91,7 +115,7 @@ html[data-lang="th"] .bar { letter-spacing: .01em; font-size: 14px; text-transfo
 /* First viewport: three columns */
 .front { display: grid; grid-template-columns: 1fr 1.05fr 1.15fr; gap: 0 36px; padding-top: 22px; padding-bottom: 26px; }
 .col > * + .bar { margin-top: 20px; }
-.features li, .fit li { padding: 5px 0; border-bottom: 1px solid var(--hair-soft); list-style: none; display: grid; grid-template-columns: 14px 1fr; gap: 10px; }
+.features li, .fit li { padding: 5px 0; border-bottom: 1px solid var(--hair); list-style: none; display: grid; grid-template-columns: 14px 1fr; gap: 10px; }
 .features li::before, .fit li::before { content: ""; width: 7px; height: 7px; background: var(--ink); margin-top: .62em; }
 .features, .fit { padding: 0; }
 .features strong { font-weight: 700; }
@@ -102,7 +126,7 @@ html[data-lang="th"] .bar { letter-spacing: .01em; font-size: 14px; text-transfo
 
 /* Block diagram */
 .diagram {
-  border: 1.5px solid var(--ink);
+  border: 1px solid var(--hair); border-radius: var(--radius-panel);
   padding: 22px 20px 16px;
   background-image: radial-gradient(var(--hair) .8px, transparent .8px);
   background-size: 14px 14px;
@@ -110,22 +134,21 @@ html[data-lang="th"] .bar { letter-spacing: .01em; font-size: 14px; text-transfo
 .blocks { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 34px auto 34px auto; }
 .blk {
   font: 700 15px/1.25 var(--sans);
-  border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink);
+  border: 1px solid var(--hair); border-radius: var(--radius-button); background: var(--paper); color: var(--ink);
   padding: 12px 10px; text-align: left; cursor: pointer; position: relative;
   display: flex; flex-direction: column; gap: 2px;
   transition: background-color .18s ease, color .18s ease, border-color .18s ease;
 }
-html[data-lang="th"] .blk { font-family: var(--thai); }
 .blk small { font-weight: 500; font-size: 12.5px; color: var(--muted); font-family: var(--sans); }
-.blk:hover, .blk:focus-visible, .blk[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; outline-offset: 2px; }
-.blk:hover small, .blk:focus-visible small, .blk[aria-pressed="true"] small { color: #ffe3e0; }
+.blk:hover, .blk:focus-visible, .blk[aria-pressed="true"] { background: var(--cta); border-color: var(--cta); color: #fff; outline-offset: 2px; }
+.blk:hover small, .blk:focus-visible small, .blk[aria-pressed="true"] small { color: var(--paper); }
 .b-web { grid-column: 1; grid-row: 1; margin-right: 10px; }
 .b-mob { grid-column: 2; grid-row: 1; margin-left: 10px; }
 .b-api { grid-column: 1 / 3; grid-row: 3; }
 .b-db  { grid-column: 1; grid-row: 5; margin-right: 10px; }
 .b-cv  { grid-column: 2; grid-row: 5; margin-left: 10px; }
 .wire { position: relative; }
-.wire::before, .wire::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--ink); transform-origin: top; }
+.wire::before, .wire::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1.5px; background: var(--strip-rule); transform-origin: top; }
 .w1 { grid-column: 1 / 3; grid-row: 2; }
 .w2 { grid-column: 1 / 3; grid-row: 4; }
 .wire::before { left: 25%; }
@@ -136,23 +159,22 @@ html[data-lang="th"] .blk { font-family: var(--thai); }
 .cap b { color: var(--ink); font-weight: 700; }
 
 /* Ordering band */
-.order { background: var(--red); color: #fff; display: grid; grid-template-columns: auto 1fr auto; gap: 18px 32px; align-items: center; padding-block: 22px; }
+.order { background: var(--navy); color: #fff; display: grid; grid-template-columns: auto 1fr auto; gap: 18px 32px; align-items: center; padding-block: 22px; }
 .order h2 { font-size: 15px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.3; }
 html[data-lang="th"] .order h2 { text-transform: none; letter-spacing: 0; font-size: 17px; }
-.order .pitch { font-size: 17px; color: #ffe9e6; }
+.order .pitch { font-size: 17px; color: var(--strip-text); }
 .order .pitch strong { color: #fff; }
 .order .go {
   display: inline-flex; align-items: center; gap: 10px;
-  background: #fff; color: var(--red-ink); text-decoration: none;
+  background: var(--cta); color: var(--paper); text-decoration: none; border-radius: var(--radius-button);
   font-weight: 800; font-size: 17px; padding: 14px 20px;
   transition: background-color .15s ease, transform .15s ease;
 }
-.order .go:hover { background: var(--ink); color: #fff; }
+.order .go:hover { background: var(--cta-hover); }
 .order .go svg { width: 18px; height: 18px; }
 .order .alt { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 14px; justify-content: flex-end; }
 .order .alt a { color: #fff; }
 .order .alt a:hover { color: #fff; text-decoration-thickness: 2px; }
-.order :focus-visible { outline-color: #fff; }
 
 /* Sections below */
 section.block { padding-top: 44px; }
@@ -160,8 +182,8 @@ section.block { padding-top: 44px; }
 
 /* Tables */
 table { width: 100%; border-collapse: collapse; font-size: 15px; }
-td.when, .title .meta b, .strip .rev { font-variant-numeric: tabular-nums; }
-th { background: var(--ink); color: #fff; text-align: left; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; font-weight: 700; padding: 8px 12px; }
+td.when, .title .meta, .strip .rev { font-variant-numeric: tabular-nums; }
+th { background: var(--desk); color: var(--ink); border-bottom: 1px solid var(--hair); text-align: left; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; font-weight: 700; padding: 8px 12px; }
 html[data-lang="th"] th { text-transform: none; letter-spacing: 0; font-size: 13.5px; }
 td { padding: 14px 12px; border-bottom: 1px solid var(--hair); vertical-align: top; }
 td.when { white-space: nowrap; font-weight: 600; width: 11rem; }
@@ -169,33 +191,33 @@ td.role strong { display: block; font-size: 16.5px; }
 td.role span { color: var(--muted); font-size: 14px; }
 td ul { padding-left: 16px; margin: 0; }
 td li { margin: 3px 0; }
-td li::marker { color: var(--red); }
-tr.now td.when::after { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--red); margin-left: 8px; vertical-align: middle; }
+td li::marker { color: var(--cta); }
+tr.now td.when::after { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--cta); margin-left: 8px; vertical-align: middle; }
 .spec td:first-child { font-weight: 700; width: 13rem; }
 
 /* Typical applications: figures */
 .figs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 28px 28px; }
-.fig { grid-column: span 3; border-top: 3px solid var(--ink); padding-top: 14px; transition: background-color .2s ease; scroll-margin-top: 72px; }
+.fig { grid-column: span 3; border-top: 2px solid var(--hair); padding-top: 14px; transition: background-color .2s ease; scroll-margin-top: 72px; }
 .fig.wide { grid-column: span 6; display: grid; grid-template-columns: 1.1fr 1fr; gap: 0 36px; align-items: start; }
 .fig .head { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
 .fig .status { font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .fig .status.prod { color: var(--ink); font-weight: 700; }
-.fig .figcap { font-size: 12.5px; color: var(--muted); margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--hair-soft); }
+.fig .figcap { font-size: 12.5px; color: var(--muted); margin-top: 14px; padding-top: 8px; border-top: 1px solid var(--hair); }
 .fig.wide .figcap { grid-column: 1 / 3; }
 .fig h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.2; }
-.fig h3 a { text-decoration-color: var(--red); }
+.fig h3 a { text-decoration-color: var(--cta); }
 .fig p { color: var(--ink-2); margin-top: 8px; max-width: 62ch; }
 .fig ul { padding-left: 16px; margin-top: 10px; color: var(--ink-2); }
 .fig li { margin: 4px 0; }
-.fig li::marker { color: var(--red); }
+.fig li::marker { color: var(--cta); }
 .bom { display: flex; flex-wrap: wrap; gap: 0; margin-top: 14px; padding: 0; list-style: none; border-left: 1px solid var(--hair); }
 .bom li { margin: 0; font-size: 12.5px; padding: 4px 10px; border: 1px solid var(--hair); border-left: 0; color: var(--ink); }
 .fig { padding-bottom: 12px; }
-.fig[data-on="true"] { background: var(--red-tint); border-top-color: var(--red); padding-inline: 12px; margin-inline: -12px; }
-.fig[data-on="true"] h3, .fig[data-on="true"] .figcap { color: var(--red-ink); }
-.fit li[data-on="true"] { background: var(--red-tint); color: var(--red-ink); }
-.fit li[data-on="true"] small { color: var(--red-ink); }
-.fit li[data-on="true"]::before { background: var(--red); }
+.fig[data-on="true"] { background: var(--cta-tint); border-top-color: var(--cta); padding-inline: 12px; margin-inline: -12px; }
+.fig[data-on="true"] h3, .fig[data-on="true"] .figcap { color: var(--cta-hover); }
+.fit li[data-on="true"] { background: var(--cta-tint); color: var(--cta-hover); }
+.fit li[data-on="true"] small { color: var(--cta-hover); }
+.fit li[data-on="true"]::before { background: var(--cta); }
 
 .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 0 36px; }
 .end { margin-top: 56px; }
@@ -219,6 +241,7 @@ footer .pn { font-family: var(--mono); }
   .sheet { margin: 0; box-shadow: none; }
   .strip { gap: 8px; padding-inline: 16px; }
   .strip .rev, .strip .grow > span { display: none; }
+  h1 { font-size: clamp(32px, 9vw, 44px); }
   .title { grid-template-columns: 1fr; padding-top: 28px; }
   .title .meta { text-align: left; }
   .front { grid-template-columns: 1fr; }
@@ -240,10 +263,29 @@ footer .pn { font-family: var(--mono); }
   @page { size: A4; margin: 12mm; }
   body { background: #fff; font-size: 10.5pt; }
   .strip { display: none; }
-  .sheet { margin: 0; box-shadow: none; max-width: none; }
+  .sheet {
+    --ink: #000;
+    --ink-2: #222;
+    --muted: #333;
+    --hair: #aaa;
+    --cta: #000;
+    --strip-rule: #666;
+    margin: 0; max-width: none; border-radius: 0;
+  }
   .pad { padding-inline: 0; }
-  .order { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding-inline: 14px; }
-  .bar, th, .fig .status.prod { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .title { grid-template-columns: minmax(0, 1fr) auto; }
+  h1 { font-size: 30pt; }
+  .title .role { font-size: 13pt; }
+  .diagram { background-image: none; }
+  .bar, th, .order, .order .go { background: #fff; color: #000; }
+  .order {
+    grid-template-columns: auto 1fr auto; gap: 6px 12px;
+    padding: 10px 12px; border-block: 1px solid var(--hair);
+  }
+  .order .pitch, .order .pitch strong, .order .alt a { color: var(--ink); }
+  .order .pitch, .order .go { font-size: 10.5pt; }
+  .order .go { padding: 5px 8px; border: 1px solid var(--hair); }
+  .order .alt { grid-column: 2 / 4; }
   .fig, tr, .order, .diagram { break-inside: avoid; }
   .bar { break-after: avoid; }
   .front { grid-template-columns: 1fr 1fr 1.25fr; gap: 0 18px; }
@@ -266,8 +308,8 @@ footer .pn { font-family: var(--mono); }
 <body>
 
 <header class="strip">
-  <span class="pn">PS-2022</span>
-  <span class="grow"><span class="en">Senior Software Engineer · Datasheet</span><span class="th">Senior Software Engineer · ข้อมูลจำเพาะ</span></span>
+  <span class="brand"><img src="/world/brand/phosiq-app-icon.svg" width="32" height="32" alt=""><span lang="en">PHOSIQ</span></span>
+  <span class="grow"><span class="en">One-Person Software Studio</span><span class="th">สตูดิโอซอฟต์แวร์ที่ดูแลโดยวิศวกรคนเดียว</span></span>
   <span class="rev">Rev. 2026-12</span>
   <div class="seg" role="group" aria-label="Language">
     <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
@@ -282,12 +324,11 @@ footer .pn { font-family: var(--mono); }
   <div class="title pad">
     <div>
       <h1>Pongpanot Samarkkarn</h1>
-      <p class="role">Senior Software Engineer <span class="dim"><span class="en">· web, mobile and on-device vision, end to end</span><span class="th">· เว็บ แอปมือถือ และประมวลผลภาพบนเครื่อง ครบทั้งเส้น</span></span></p>
+      <p class="role"><span class="en">Founder and engineer, PHOSIQ <span class="dim">· Senior Software Engineer</span></span><span class="th">ผู้ก่อตั้งและวิศวกรของ PHOSIQ <span class="dim">· วิศวกรซอฟต์แวร์อาวุโส</span></span></p>
     </div>
     <p class="meta">
-      <b>PS-2022</b>
-      <span class="en">4+ years · in service since May 2022<br>Bangkok, UTC+7 · Remote</span>
-      <span class="th">ประสบการณ์ 4 ปีขึ้นไป · เริ่ม พ.ค. 2022<br>กรุงเทพฯ UTC+7 · ทำงานรีโมต</span>
+      <span class="en">4+ years of experience · since May 2022<br>Bangkok, UTC+7 · Remote</span>
+      <span class="th">ประสบการณ์ทำงาน 4 ปีขึ้นไป · ตั้งแต่ พ.ค. 2022<br>กรุงเทพฯ UTC+7 · ทำงานรีโมต</span>
     </p>
   </div>
 
@@ -367,7 +408,7 @@ footer .pn { font-family: var(--mono); }
           </ul>
           <ul class="bom"><li>Next.js 15</li><li>NestJS 11</li><li>Prisma</li><li>PostgreSQL 16</li><li>Expo</li><li>Stripe</li></ul>
         </div>
-        <p class="figcap"><span class="en">Figure 2. Samnuan, law-firm SaaS</span><span class="th">รูปที่ 2 Samnuan ระบบบริหารสำนักงานกฎหมาย</span></p>
+        <p class="figcap"><span class="en">Figure 2. Samnuan, law-firm SaaS · A PHOSIQ product</span><span class="th">รูปที่ 2 Samnuan ระบบบริหารสำนักงานกฎหมาย · ผลิตภัณฑ์ของ PHOSIQ</span></p>
       </article>
 
       <article class="fig wide" id="golfmigo" data-tags="mobile cv">
@@ -383,7 +424,7 @@ footer .pn { font-family: var(--mono); }
           </ul>
           <ul class="bom"><li>C++17</li><li>Swift</li><li>Kotlin</li><li>Apple Vision</li><li>MediaPipe</li><li>Supabase</li></ul>
         </div>
-        <p class="figcap"><span class="en">Figure 3. GolfMigo, launch monitor app</span><span class="th">รูปที่ 3 GolfMigo แอปวัดลูกกอล์ฟ</span></p>
+        <p class="figcap"><span class="en">Figure 3. GolfMigo, launch monitor app · A PHOSIQ product</span><span class="th">รูปที่ 3 GolfMigo แอปวัดลูกกอล์ฟ · ผลิตภัณฑ์ของ PHOSIQ</span></p>
       </article>
 
       <article class="fig" id="business-ops" data-tags="web api db">
@@ -521,7 +562,7 @@ footer .pn { font-family: var(--mono); }
   </div>
 
   <footer class="pad">
-    <span class="pn">PS-2022 · Rev. 2026-12</span>
+    <span class="pn">PHOSIQ · Rev. 2026-12</span>
     <span><span class="en">Pongpanot Samarkkarn · Bangkok</span><span class="th">Pongpanot Samarkkarn · กรุงเทพฯ</span></span>
   </footer>
 </main>

@@ -3,36 +3,56 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Pongpanot Samarkkarn — Senior Software Engineer</title>
-  <meta name="description" content="Whole products, one engineer: API, database, web, iOS and Android.">
+  <title>PHOSIQ — One-Person Software Studio · Pongpanot Samarkkarn</title>
+  <meta name="description" content="PHOSIQ is a one-person software studio founded by Pongpanot Samarkkarn, the engineer behind Samnuan and GolfMigo. Whole products, from API and database to web, iOS and Android.">
   <link rel="canonical" href="https://pongpanot.dev/">
+  <link rel="icon" href="/world/brand/phosiq-app-icon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Pongpanot Samarkkarn — Senior Software Engineer">
-  <meta property="og:description" content="Whole products, one engineer: API, database, web, iOS and Android.">
+  <meta property="og:site_name" content="PHOSIQ">
+  <meta property="og:title" content="PHOSIQ — One-Person Software Studio · Pongpanot Samarkkarn">
+  <meta property="og:description" content="PHOSIQ is a one-person software studio founded by Pongpanot Samarkkarn, the engineer behind Samnuan and GolfMigo. Whole products, from API and database to web, iOS and Android.">
   <meta property="og:url" content="https://pongpanot.dev/">
   <meta property="og:image" content="https://pongpanot.dev/opengraph-image">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PHOSIQ — One-Person Software Studio · Pongpanot Samarkkarn">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pongpanot Samarkkarn — Senior Software Engineer">
-  <meta name="twitter:description" content="Whole products, one engineer: API, database, web, iOS and Android.">
+  <meta name="twitter:title" content="PHOSIQ — One-Person Software Studio · Pongpanot Samarkkarn">
+  <meta name="twitter:description" content="PHOSIQ is a one-person software studio founded by Pongpanot Samarkkarn, the engineer behind Samnuan and GolfMigo. Whole products, from API and database to web, iOS and Android.">
   <meta name="twitter:image" content="https://pongpanot.dev/opengraph-image">
+  <meta name="twitter:image:alt" content="PHOSIQ — One-Person Software Studio · Pongpanot Samarkkarn">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Pongpanot Samarkkarn",
-      "jobTitle": "Senior Software Engineer",
-      "url": "https://pongpanot.dev/",
-      "email": "pongpanot0@gmail.com",
-      "sameAs": [
-        "https://www.upwork.com/freelancers/~01b60c7a556066862d",
-        "https://www.linkedin.com/in/pongpanot-samarkkarn-13000b212/",
-        "https://github.com/pongpanot0"
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://pongpanot.dev/#phosiq",
+          "name": "PHOSIQ",
+          "alternateName": "โฟซิค",
+          "description": "One-Person Software Studio",
+          "slogan": "Illuminate Possibilities.",
+          "url": "https://pongpanot.dev/",
+          "logo": "https://pongpanot.dev/world/brand/phosiq-app-icon.svg",
+          "founder": { "@id": "https://pongpanot.dev/#pongpanot" }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://pongpanot.dev/#pongpanot",
+          "name": "Pongpanot Samarkkarn",
+          "jobTitle": "Founder and sole engineer",
+          "worksFor": { "@id": "https://pongpanot.dev/#phosiq" },
+          "url": "https://pongpanot.dev/",
+          "email": "pongpanot0@gmail.com",
+          "sameAs": [
+            "https://www.upwork.com/freelancers/~01b60c7a556066862d",
+            "https://www.linkedin.com/in/pongpanot-samarkkarn-13000b212/",
+            "https://github.com/pongpanot0"
+          ]
+        }
       ]
     }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Schibsted+Grotesk:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <script type="importmap">
     {"imports":{"three":"/world/vendor/three.module.js"}}
   </script>
@@ -41,54 +61,78 @@
       new URLSearchParams(location.search).get('board') === 'white' ? 'white' : 'black';
   </script>
   <style>
+    @font-face {
+      font-family: Inter;
+      src: url("/world/brand/inter-latin.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Noto Sans Thai";
+      src: url("/world/brand/noto-thai.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: swap;
+      unicode-range: U+0E00-0E7F;
+    }
     :root {
       color-scheme: light;
       --paper: #fff;
-      --ink: #0f0f0f;
-      --ink-2: #3a3a3a;
-      --muted: #5c5c5c;
-      --hair: #c9c9c6;
-      --hair-soft: #e4e3df;
-      --signal: #c41e16;
-      --red-ink: #a3170f;
+      --navy: #0b1530;
+      --navy-surface: #101d42;
+      --raised: #172646;
+      --ink: #101d38;
+      --muted: #596781;
+      --hair: #dce4f0;
+      --canvas: #f5f7fb;
+      --cta: #2563eb;
+      --cta-hover: #1e54ca;
+      --board-page: #070e20;
+      --board-secondary: #c0cbe1;
+      --board-control-line: #7690b5;
+      --radius-button: 12px;
+      --radius-panel: 20px;
       --gutter: clamp(16px, 3.2vw, 52px);
-      --sans: "Schibsted Grotesk", Anuphan, system-ui, sans-serif;
-      --thai: Anuphan, "Schibsted Grotesk", system-ui, sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, monospace;
+      --sans: Inter, "Noto Sans Thai", system-ui, sans-serif;
       --sheet-height: min(49%, 345px);
+      --strip-height: 56px;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html[data-lang="en"] .th, html[data-lang="th"] .en, [hidden] { display: none !important; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 15px/1.55 var(--sans); }
-    html[data-lang="th"] body { font-family: var(--thai); line-height: 1.65; }
+    body { margin: 0; background: var(--board-page); color: var(--ink); font: 400 15px/1.55 var(--sans); }
+    html[data-lang="th"] body { line-height: 1.7; }
     h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
     button, summary, a { -webkit-tap-highlight-color: transparent; }
     button { font: inherit; color: inherit; }
     summary, button { cursor: pointer; }
     button, a { touch-action: manipulation; }
-    a { color: inherit; text-underline-offset: .18em; }
-    :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
-    .strip :focus-visible, .panel-head :focus-visible { outline-color: white; }
-    .part { font: 500 12px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+    a { color: var(--cta); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid var(--cta); outline-offset: 3px; }
+    .strip :focus-visible, .panel-head :focus-visible, .intro-trigger:focus-visible { outline-offset: 2px; }
+    .part { font: 500 12px/1.4 var(--sans); font-variant-numeric: tabular-nums; }
     .strip {
-      position: relative; z-index: 3; min-height: 54px; padding: 6px var(--gutter);
-      display: flex; align-items: center; gap: 17px; background: var(--ink); color: var(--paper);
+      position: relative; z-index: 3; min-height: var(--strip-height); padding: 6px var(--gutter);
+      display: flex; align-items: center; gap: 16px; background: var(--navy); color: var(--paper);
     }
-    .strip > .part { font-size: 13px; white-space: nowrap; }
-    .strip-role { color: #d1d1d0; font-size: 13px; }
+    .strip-brand { display: flex; align-items: center; gap: 8px; flex: none; }
+    .strip-brand img { width: 32px; height: 32px; }
+    .wordmark { font: 800 16px/1 var(--sans); letter-spacing: .025em; }
+    .strip-role { color: var(--board-secondary); font-size: 13px; }
     .strip-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; }
     .strip-control, .lang button {
-      display: inline-flex; align-items: center; justify-content: center; min-height: 34px;
-      padding: 0 11px; border: 1px solid #5a5a5a; background: transparent; color: inherit;
+      display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
+      padding: 0 11px; border: 1px solid var(--board-control-line); border-radius: var(--radius-button); background: transparent; color: inherit;
       white-space: nowrap; text-decoration: none; font-size: 12px; font-weight: 700;
     }
-    .strip-control:hover, .lang button:hover { background: #2b2b2b; }
+    .strip-control:hover, .lang button:hover { background: var(--raised); }
     .lang { display: flex; }
     .lang button { min-width: 36px; padding: 0 6px; }
-    .lang button + button { border-left: 0; }
+    .lang button:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+    .lang button + button { border-left: 0; border-start-start-radius: 0; border-end-start-radius: 0; }
     .lang button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
-    .email { background: var(--signal); color: var(--paper); border-color: var(--signal); }
-    .email:hover { background: var(--red-ink); border-color: var(--red-ink); }
+    .email { background: var(--cta); color: var(--paper); border-color: var(--cta); }
+    .email:hover { background: var(--cta-hover); border-color: var(--cta-hover); }
     .directory summary { list-style: none; gap: 7px; }
     .directory summary::-webkit-details-marker { display: none; }
     .directory summary::after {
@@ -98,32 +142,31 @@
     .directory[open] summary::after { transform: translateY(1px) rotate(225deg); }
     .directory-sheet {
       position: absolute; z-index: 3; right: var(--gutter); top: calc(100% - 1px);
-      width: min(345px, calc(100vw - 2 * var(--gutter))); max-height: min(70dvh, 565px); overflow: auto;
-      color: var(--ink); background: var(--paper); border: 1px solid var(--ink);
+      width: min(345px, calc(100vw - 2 * var(--gutter))); max-height: min(70dvh, 565px); overflow: auto; overscroll-behavior: contain;
+      color: var(--ink); background: var(--paper); border: 1px solid var(--hair); border-radius: var(--radius-panel);
     }
     .directory ol { padding: 0; list-style: none; }
     .directory-heading {
       padding: 8px 13px 3px; color: var(--muted); font-size: 12px; font-weight: 750;
     }
     .directory ol + .directory-heading, .directory-contact { border-top: 1px solid var(--hair); }
-    .directory li + li { border-top: 1px solid var(--hair-soft); }
+    .directory li + li { border-top: 1px solid var(--canvas); }
     .directory li a {
       display: grid; grid-template-columns: 37px 1fr; align-items: center;
       min-height: 42px; padding: 9px 13px; text-decoration: none; font-weight: 700; font-size: 14px;
     }
-    .directory li a:hover, .directory li a[aria-current] { background: var(--hair-soft); }
-    .directory li a:focus-visible { outline-color: var(--signal); outline-offset: -3px; }
+    .directory li a:hover, .directory li a[aria-current] { background: var(--canvas); }
+    .directory li a:focus-visible { outline-color: var(--cta); outline-offset: -3px; }
     .directory .part { color: var(--muted); }
     .overview {
       width: 100%; min-height: 42px; padding: 8px 13px;
       text-align: left; font-weight: 700; font-size: 13px;
-      background: var(--paper); border: 0; border-top: 1px solid var(--hair);
+      background: var(--paper); color: var(--cta); border: 0; border-top: 1px solid var(--hair);
     }
-    .overview:hover { background: var(--hair-soft); }
-    .overview:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+    .overview:hover { background: var(--canvas); }
+    .overview:focus-visible { outline-offset: -3px; }
 
     html, body { height: 100%; overflow: hidden; }
-    :root { --strip-height: 54px; }
     .strip { position: absolute; inset: 0 0 auto; }
     .page { height: 100vh; height: 100dvh; }
     .mast {
@@ -131,26 +174,27 @@
       pointer-events: none; transition: opacity .18s ease-out;
     }
     .mast h1 {
-      font: 800 clamp(26px, 3.1vw, 46px)/1 var(--sans);
+      font: 800 clamp(36px, 4.5vw, 64px)/1 var(--sans);
       letter-spacing: -.052em;
     }
-    .mast p { margin-top: 5px; font-size: clamp(13px, 1.1vw, 16px); font-weight: 600; color: var(--ink-2); }
+    .mast p { margin-top: 5px; font-size: clamp(13px, 1.1vw, 16px); font-weight: 600; color: var(--board-secondary); }
+    .mast .tagline { font-size: 13px; font-weight: 500; }
     html[data-following] .mast { opacity: 0; transition: none; }
     .figure, .stage { height: 100%; }
-    .stage { position: relative; isolation: isolate; overflow: hidden; background: #ecebe7; }
+    .stage { position: relative; isolation: isolate; overflow: hidden; background: var(--board-page); }
     .stage canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
-    .stage canvas:focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+    .stage canvas:focus-visible { outline-offset: -3px; }
     .icon-library { position: absolute; width: 0; height: 0; overflow: hidden; }
     .icon { flex-shrink: 0; }
     .caption {
       position: absolute; z-index: 1; right: var(--gutter); bottom: 10px;
-      padding: 6px 9px; background: #fffffff0; border: 1px solid var(--hair);
-      color: var(--ink-2); font-size: 12px; pointer-events: none;
+      padding: 6px 9px; background: var(--navy-surface); border: 1px solid var(--board-control-line); border-radius: var(--radius-button);
+      color: var(--board-secondary); font-size: 12px; pointer-events: none;
     }
     .controls { display: flex; align-items: center; flex-wrap: wrap; justify-content: end; gap: 5px 8px; }
     .controls kbd {
       display: inline-block; padding: 1px 5px; border: 1px solid var(--hair);
-      font: 700 11px/1.5 var(--sans); color: var(--ink); white-space: nowrap;
+      font: 700 11px/1.5 var(--sans); color: var(--paper); background: var(--raised); border-color: var(--board-control-line); white-space: nowrap;
     }
     .touch-hint { display: none; }
 
@@ -158,7 +202,7 @@
       position: absolute; z-index: 2; right: 14px; top: calc(var(--strip-height) + 14px);
       width: min(460px, 46%); max-height: calc(100% - var(--strip-height) - 74px);
       display: flex; flex-direction: column;
-      background: var(--paper); border: 1px solid var(--ink);
+      overflow: hidden; background: var(--paper); border: 1px solid var(--hair); border-radius: var(--radius-panel);
       transform: translateX(calc(100% + 16px)); opacity: 0; visibility: hidden;
       transition: transform .24s cubic-bezier(.2,.75,.22,1), opacity .2s, visibility 0s linear .24s;
     }
@@ -166,45 +210,46 @@
       transform: translateX(0); opacity: 1; visibility: visible; transition-delay: 0s;
     }
     .panel-head {
-      background: var(--ink); color: var(--paper); display: flex;
+      background: var(--navy); color: var(--paper); display: flex;
       align-items: center; justify-content: space-between; padding-left: 12px; gap: 9px;
     }
     .panel-head h2 {
       display: flex; align-items: center; gap: 9px; min-width: 0;
       font-size: 16px; font-weight: 800; line-height: 1.28;
     }
-    .panel-head small { color: #c9c9c6; }
+    .panel-head small { color: var(--board-secondary); }
     .panel-head button, .panel-head, .panel-footer { flex-shrink: 0; }
     .panel-head button {
-      align-self: stretch; width: 43px; min-height: 42px; font-size: 24px; line-height: 1;
-      color: white; background: transparent; border: 0; border-left: 1px solid #5a5a5a;
+      align-self: stretch; width: 44px; min-height: 44px; font-size: 24px; line-height: 1;
+      color: var(--paper); background: transparent; border: 0; border-left: 1px solid var(--board-control-line);
     }
-    .panel-head button:hover { background: #2b2b2b; }
+    .panel-head button:hover { background: var(--raised); }
     .panel-head button:focus-visible { outline-offset: -4px; }
     .panel-content { min-height: 0; overflow: auto; overscroll-behavior: contain; }
     .panel-footer {
       display: grid; grid-template-columns: auto minmax(70px, auto) minmax(0, 1fr);
       align-items: center; gap: 7px; padding: 5px 10px;
-      border-top: 1px solid var(--ink); background: var(--paper);
+      border-top: 1px solid var(--hair); background: var(--paper);
     }
     .panel-footer .step {
       padding: 0 3px; font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap;
     }
     .panel-footer button {
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      min-height: 40px; padding: 5px 7px; font-size: 13px; font-weight: 750;
-      background: transparent; border: 1px solid transparent; line-height: 1.25;
+      min-height: 44px; padding: 5px 7px; color: var(--cta); font-size: 13px; font-weight: 750;
+      background: transparent; border: 1px solid transparent; border-radius: var(--radius-button); line-height: 1.25;
     }
     .panel-footer button svg { flex: none; }
-    .panel-footer button:enabled:hover { border-color: var(--ink); }
+    .panel-footer button:focus-visible { outline-offset: -3px; }
+    .panel-footer button:enabled:hover { border-color: var(--hair); background: var(--canvas); }
     .panel-footer button:disabled { color: var(--muted); cursor: default; }
     .panel-footer #panel-next { justify-self: end; text-align: right; }
     .tour-control {
-      position: absolute; z-index: 2; left: var(--gutter); bottom: 10px; min-height: 40px;
-      padding: 6px 11px; border: 1px solid var(--ink); background: var(--paper);
+      position: absolute; z-index: 2; left: var(--gutter); bottom: 10px; min-height: 44px;
+      padding: 6px 11px; border: 1px solid var(--hair); border-radius: var(--radius-button); background: var(--paper); color: var(--cta);
       font-size: 13px; font-weight: 650;
     }
-    .tour-control:hover { background: var(--hair-soft); }
+    .tour-control:hover { background: var(--canvas); }
     .tour-divider { margin-inline: 3px; }
     .tour-resume strong { text-decoration: underline; text-underline-offset: .18em; }
     .tour-control[data-state="paused"] .tour-pause,
@@ -212,46 +257,49 @@
     .station { padding: 15px 16px 17px; }
     .shots { margin: 14px 0 0; padding: 0 0 6px; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: var(--ink) transparent; }
     .shots figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; }
-    .shots a { display: block; border: 1px solid var(--ink); background: var(--hair-soft, #e4e3df); line-height: 0; }
-    .shots a:hover, .shots a:focus-visible { border-color: var(--red, #c41e16); }
+    .shots a { display: block; border: 1px solid var(--hair); border-radius: var(--radius-panel); overflow: hidden; background: var(--canvas); line-height: 0; }
+    .shots a:hover, .shots a:focus-visible { border-color: var(--cta); }
     .shots img { display: block; height: 220px; width: auto; max-width: none; }
     .shots figure.desktop img { height: 200px; }
     .shots figcaption { font-size: 11.5px; line-height: 1.4; color: var(--muted); margin-top: 6px; width: 0; min-width: 100%; }
     .station-action .ext, .ext { vertical-align: -1px; margin-left: 4px; }
     .station h3 { font-size: 21px; font-weight: 800; letter-spacing: -.025em; line-height: 1.22; }
     html[data-lang="th"] .station h3 { letter-spacing: 0; }
-    .station > p { margin-top: 7px; color: var(--ink-2); }
+    .station > p { margin-top: 7px; color: var(--ink); }
     .station > p:first-child { margin-top: 0; }
     .station .pitch { font-size: 16px; line-height: 1.42; font-weight: 750; }
     .station .proof { font-size: 13px; color: var(--muted); }
+    .studio-line { font-weight: 600; }
+    .product-label { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    html[data-lang="th"] :is(.station .pitch, .timeline-list, #contact > p) { line-height: 1.65; }
     .timeline-group { margin-top: 14px; }
     .timeline-group h3 {
-      padding-top: 9px; border-top: 1px solid var(--hair-soft);
+      padding-top: 9px; border-top: 1px solid var(--canvas);
       font-size: 13px; letter-spacing: 0;
     }
     .timeline-list { padding: 0; list-style: none; font-size: 13px; line-height: 1.45; }
-    .timeline-list li { margin-top: 7px; color: var(--ink-2); }
+    .timeline-list li { margin-top: 7px; color: var(--ink); }
     .timeline-list strong { color: var(--ink); }
     .timeline-stack { color: var(--muted); }
     .timeline-link {
-      padding: 3px 0; border: 0; background: transparent; font-size: 12px;
+      padding: 3px 0; border: 0; background: transparent; color: var(--cta); font-size: 12px;
       text-decoration: underline; text-underline-offset: .18em;
     }
     .timeline-list li:has(.timeline-link) { margin-top: 3px; }
     .station .subhead { margin-top: 16px; font-size: 16px; }
     .status { display: block; color: var(--muted); font-size: 12px; font-weight: 700; }
-    .live-link { color: var(--red-ink); font-weight: 800; }
+    .live-link { color: var(--cta); font-weight: 800; }
     .side-build { border-top: 1px solid var(--hair); margin-top: 13px; padding-top: 11px; }
     .side-build h3 { font-size: 16px; }
-    .side-build p { margin-top: 5px; color: var(--ink-2); font-size: 14px; }
+    .side-build p { margin-top: 5px; color: var(--ink); font-size: 14px; }
     .background-list { padding-left: 19px; margin-top: 7px; font-size: 13px; }
     .availability { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; padding: 0; font-size: 13px; }
-    .availability strong { color: var(--red-ink); }
+    .availability strong { color: var(--cta-hover); }
     #contact > p { font-size: 14px; line-height: 1.45; }
     .specs { margin-top: 14px; border-top: 1px solid var(--hair); }
     .specs > div { display: grid; grid-template-columns: 91px minmax(0, 1fr); gap: 9px; border-bottom: 1px solid var(--hair); padding: 8px 0; }
     .specs dt { font-weight: 700; }
-    .specs dd, .roles .background-list { color: var(--ink-2); }
+    .specs dd, .roles .background-list { color: var(--ink); }
     .specs, .roles { font-size: 13px; }
     .roles { list-style: none; padding: 0; }
     .roles > li { border-bottom: 1px solid var(--hair); padding-bottom: 10px; }
@@ -259,31 +307,34 @@
     .roles h3 { font-size: 18px; line-height: 1.35; }
     .roles .background-list { margin-top: 4px; }
     .station-action {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 42px;
-      margin-top: 15px; padding: 7px 12px; border: 1px solid var(--ink); text-decoration: none; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px;
+      margin-top: 15px; padding: 7px 12px; border: 1px solid var(--hair); border-radius: var(--radius-button); color: var(--cta); text-decoration: none; font-weight: 800;
     }
-    .station-action:not(.email):hover, .station-action.primary {
-      background: var(--ink); color: var(--paper);
+    .station-action:hover { background: var(--canvas); }
+    .station-action.primary, .station-action.email {
+      background: var(--cta); border-color: var(--cta); color: var(--paper);
     }
-    .station-action.primary:hover { background: var(--ink-2); }
+    .station-action.primary:hover, .station-action.email:hover {
+      background: var(--cta-hover); border-color: var(--cta-hover);
+    }
     .start-actions { display: flex; flex-wrap: wrap; gap: 7px; }
     .start-actions .station-action { font-size: 13px; margin-top: 10px; }
-    .station-action.email { font-size: 16px; width: 100%; border-color: var(--signal); }
+    .station-action.email { font-size: 16px; width: 100%; border-color: var(--cta); }
     .links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 14px; font-weight: 700; font-size: 13px; }
 
     .joystick {
       display: none; position: absolute; z-index: 1; left: 15px; bottom: 16px; width: 86px; height: 86px;
-      border: 1px solid var(--hair); border-radius: 50%; background: #ffffffe8; touch-action: none; user-select: none;
+      border: 1px solid var(--board-control-line); border-radius: 50%; background: var(--navy-surface); touch-action: none; user-select: none;
     }
-    .joystick::before, .joystick::after { position: absolute; content: ""; background: var(--hair); pointer-events: none; }
+    .joystick::before, .joystick::after { position: absolute; content: ""; background: var(--board-control-line); pointer-events: none; }
     .joystick::before { left: 50%; top: 7px; bottom: 7px; width: 1px; }
     .joystick::after { top: 50%; left: 7px; right: 7px; height: 1px; }
     .joystick i {
-      position: absolute; z-index: 1; top: 50%; left: 50%; width: 34px; height: 34px; background: var(--ink);
-      border: 2px solid var(--paper); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+      position: absolute; z-index: 1; top: 50%; left: 50%; width: 34px; height: 34px; background: var(--board-secondary);
+      border: 2px solid var(--board-page); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
     }
     .fallback { position: absolute; inset: 0; display: grid; place-content: center; padding: 22px; text-align: center; }
-    .fallback a { font-weight: 800; }
+    .fallback a { color: var(--paper); font-weight: 800; }
     .stage[data-unavailable] canvas, .stage[data-unavailable] .joystick { display: none; }
 
     @media (pointer: coarse) {
@@ -292,18 +343,16 @@
       .touch-hint { display: inline; }
     }
     @media (max-width: 759px) {
-      :root { --strip-height: 52px; }
-      .strip { min-height: 52px; gap: 8px; padding-block: 4px; }
-      .strip-role { display: none; }
+      .strip { gap: 8px; padding-block: 4px; }
       .strip-controls { gap: 6px; }
-      .strip-control, .lang button { min-height: 38px; padding-inline: 7px; }
+      .strip-control, .lang button { padding-inline: 7px; }
       .lang button { min-width: 33px; }
       .mast { top: calc(var(--strip-height) + 12px); right: var(--gutter); }
-      .mast h1 { font-size: clamp(24px, 7.4vw, 34px); }
+      .mast h1 { font-size: clamp(34px, 8.5vw, 44px); }
       .mast p { margin-top: 4px; }
       .panel {
         top: auto; right: 0; bottom: 0; left: 0; width: auto; max-height: var(--sheet-height);
-        border-inline: 0; border-bottom: 0; transform: translateY(calc(100% + 1px));
+        border-inline: 0; border-bottom: 0; border-radius: var(--radius-panel) var(--radius-panel) 0 0; transform: translateY(calc(100% + 1px));
       }
       .stage:has(.panel[data-open]) .joystick:not([data-dragging]) { bottom: calc(var(--panel-offset, var(--sheet-height)) + 9px); }
       .joystick { display: block; left: 9px; bottom: 9px; width: 75px; height: 75px; }
@@ -313,10 +362,26 @@
       .touch-hint { display: inline; }
       .station { padding: 12px 14px 14px; }
     }
-    @media (max-width: 365px) {
-      .strip { padding-inline: 10px; }
+    @media (max-width: 639px) {
+      :root { --strip-height: 90px; }
+      .strip { display: grid; grid-template-columns: auto minmax(0, 1fr); row-gap: 4px; }
+      .strip-controls { grid-column: 1 / -1; margin-left: 0; }
+    }
+    @media (max-width: 520px) {
+      :root { --strip-height: 56px; }
+      .strip { display: flex; gap: 6px; }
+      .strip-role, .directory summary::after { display: none; }
+      .strip-brand { gap: 6px; }
+      .strip-brand img { width: 28px; height: 28px; }
+      .wordmark { font-size: 14px; }
+      .strip-controls { gap: 4px; margin-left: auto; }
       .strip-control, .lang button { padding-inline: 5px; }
-      .strip-controls { gap: 4px; }
+      .lang button { min-width: 31px; }
+    }
+    @media (max-width: 365px) {
+      .strip { padding-inline: 10px; gap: 4px; }
+      .strip-control, .lang button { font-size: 11px; }
+      .lang button { min-width: 27px; }
       .start-actions .station-action { padding-inline: 9px; }
     }
 
@@ -331,34 +396,13 @@
     .intro-trigger {
       position: absolute; z-index: 2; left: 50%; bottom: calc(clamp(24px, 6vh, 56px) + env(safe-area-inset-bottom, 0px));
       transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 14px 26px;
-      border: 1px solid var(--ink); border-radius: 0; background: var(--ink); color: var(--paper);
+      border: 1px solid var(--cta); border-radius: var(--radius-button); background: var(--cta); color: var(--paper);
       font-size: 16px; line-height: 1.25; font-weight: 800; white-space: nowrap; transition: opacity .22s ease-out;
     }
-    .intro-trigger:focus-visible { outline: 2px solid var(--paper); outline-offset: 1px; box-shadow: 0 0 0 5px var(--ink); }
+    .intro-trigger:hover { border-color: var(--cta-hover); background: var(--cta-hover); }
     html:not([data-phase="intro"]) .intro-trigger { opacity: 0; pointer-events: none; }
 
-    html[data-board="black"] {
-      --board-page: #0c0c0d;
-      --board-text: #f2f0ea;
-      --board-secondary: #cac8c2;
-      --board-control: #17181a;
-      --board-keycap: #2a2c30;
-      --board-control-line: #797b80;
-    }
-    html[data-board="black"] :is(body, .stage) { background: var(--board-page); }
-    html[data-board="black"] :is(.mast, .fallback) { color: var(--board-text); }
-    html[data-board="black"] :is(.mast p, .caption) { color: var(--board-secondary); }
-    html[data-board="black"] :is(.caption, .joystick) {
-      background: var(--board-control); border-color: var(--board-control-line);
-    }
-    html[data-board="black"] .controls kbd {
-      color: var(--board-text); background: var(--board-keycap); border-color: var(--board-control-line);
-    }
-    html[data-board="black"] .joystick::before,
-    html[data-board="black"] .joystick::after { background: var(--board-control-line); }
-    html[data-board="black"] .joystick i { background: var(--board-secondary); border-color: var(--board-page); }
-    html[data-board="black"] .intro-trigger { border-color: var(--board-control-line); }
-    html[data-board="black"] :is(.stage canvas, .tour-control):focus-visible { outline-color: var(--board-text); }
+    .mast, .fallback { color: var(--paper); }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition: none !important; }
@@ -373,8 +417,11 @@
     </symbol>
   </svg>
   <header class="strip" inert>
-    <span class="part">PS-2022</span>
-    <span class="strip-role"><span class="en">Senior Software Engineer</span><span class="th">วิศวกรซอฟต์แวร์อาวุโส</span></span>
+    <span class="strip-brand">
+      <img src="/world/brand/phosiq-app-icon.svg" width="32" height="32" alt="">
+      <span class="wordmark" lang="en">PHOSIQ</span>
+    </span>
+    <span class="strip-role"><span class="en">One-Person Software Studio</span><span class="th">สตูดิโอซอฟต์แวร์ที่ดูแลโดยวิศวกรคนเดียว</span></span>
     <div class="strip-controls">
       <details class="directory" id="directory">
         <summary class="strip-control"><span class="en">Stations</span><span class="th">สถานี</span></summary>
@@ -394,7 +441,7 @@
             <li><a href="#now"><span class="part">T4</span><span data-name><span class="en">Now</span><span class="th">ปัจจุบัน</span></span></a></li>
           </ol>
           <ol class="directory-contact">
-            <li><a href="#contact"><span class="part">J1</span><span data-name><span class="en">Start a project</span><span class="th">เริ่มโปรเจกต์</span></span></a></li>
+            <li><a href="#contact"><span class="part">J1</span><span data-name><span class="en">Start a project with PHOSIQ</span><span class="th">เริ่มโปรเจกต์กับโฟซิค</span></span></a></li>
           </ol>
           <button type="button" id="overview" class="overview"><span class="en">Board overview</span><span class="th">ดูแผงวงจรทั้งหมด</span></button>
         </div>
@@ -410,15 +457,16 @@
 
   <main class="page">
     <section class="mast" aria-labelledby="name">
-      <h1 id="name" lang="en">Pongpanot Samarkkarn</h1>
-      <p><span class="en">Senior Software Engineer</span><span class="th">วิศวกรซอฟต์แวร์อาวุโส</span></p>
+      <h1 id="name" lang="en">PHOSIQ</h1>
+      <p><span class="en">One-Person Software Studio · Pongpanot Samarkkarn, founder</span><span class="th">สตูดิโอซอฟต์แวร์ที่ดูแลโดยวิศวกรคนเดียว · ก่อตั้งโดย Pongpanot Samarkkarn</span></p>
+      <p class="tagline"><span class="en">Illuminate Possibilities.</span><span class="th">เปิดความเป็นไปได้ใหม่ให้ทุกธุรกิจ</span></p>
     </section>
 
     <figure class="figure">
       <div class="stage" id="stage">
         <canvas id="board" tabindex="-1" aria-label="Drivable circuit board" aria-describedby="board-controls"></canvas>
         <button class="intro-trigger" id="see-more" type="button" aria-describedby="intro-pitch" hidden><span class="en">See what I've shipped</span><span class="th">ดูงานที่ทำเสร็จจริง</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button>
-        <p class="sr-only" id="intro-pitch"><span class="en">Whole products, one engineer:<br>API, database, web, iOS and Android.</span><span class="th">ผมพัฒนาโปรดักต์ครบวงจรด้วยตัวคนเดียว<br>ตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android</span></p>
+        <p class="sr-only" id="intro-pitch"><span class="en">PHOSIQ. One-Person Software Studio. Whole products, one engineer: API, database, web, iOS and Android. Founded by Pongpanot Samarkkarn.</span><span class="th">โฟซิค สตูดิโอซอฟต์แวร์ที่ดูแลโดยวิศวกรคนเดียว พัฒนาผลิตภัณฑ์ครบวงจรตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android ก่อตั้งโดย Pongpanot Samarkkarn</span></p>
         <button id="tour-control" class="tour-control" type="button" data-tour-control hidden>
           <span class="tour-pause"><span class="en">Pause tour</span><span class="th">พักทัวร์</span></span>
           <span class="tour-resume"><span><span class="en">Tour paused</span><span class="th">พักทัวร์แล้ว</span></span><span class="tour-divider" aria-hidden="true"> · </span><strong><span class="en">Resume</span><span class="th">ชมต่อ</span></strong></span>
@@ -437,7 +485,9 @@
           </div>
           <div class="panel-content" id="station-content">
             <section class="station" id="start" hidden>
-              <h3 lang="en">Pongpanot Samarkkarn</h3>
+              <h3 lang="en">PHOSIQ</h3>
+              <p class="studio-line"><span class="en">One-Person Software Studio — I'm Pongpanot, the engineer behind every product.</span><span class="th">ผมชื่อ Pongpanot ผู้ก่อตั้งโฟซิค และเป็นวิศวกรคนเดียวที่พัฒนาทุกผลิตภัณฑ์ของสตูดิโอ</span></p>
+              <p><span class="en">Every product here is built and run by one engineer.</span><span class="th">ทุกผลิตภัณฑ์ที่นี่พัฒนาและดูแลโดยวิศวกรคนเดียว</span></p>
               <p class="pitch"><span class="en">Whole products, one engineer:<br>API, database, web, iOS and Android.</span><span class="th">ผมพัฒนาโปรดักต์ครบวงจรด้วยตัวคนเดียว<br>ตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android</span></p>
               <p class="proof"><span class="en">4+ years · 70+ GitHub repositories since 2020 · live SaaS at samnuan.com · iOS + Android app in store testing · Bangkok, UTC+7</span><span class="th">ประสบการณ์ 4+ ปี · มี repo บน GitHub กว่า 70 รายการตั้งแต่ปี 2020 · SaaS ใช้งานจริงที่ samnuan.com · แอป iOS และ Android อยู่ระหว่างทดสอบบนสโตร์ · กรุงเทพฯ UTC+7</span></p>
               <div class="start-actions">
@@ -448,6 +498,7 @@
 
             <section class="station" id="samnuan" hidden>
               <a class="live-link" href="https://samnuan.com"><span class="en">Live · samnuan.com</span><span class="th">ใช้งานจริง · samnuan.com</span><svg class="ext" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M5 11l6-6M6 4.5h5.5V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></a>
+              <span class="product-label"><span class="en">A PHOSIQ product</span><span class="th">ผลิตภัณฑ์ของโฟซิค</span></span>
               <p><span class="en">Case and office management SaaS for Thai law firms, with a web app, client portal and mobile app. Built solo, June to November 2026.</span><span class="th">ระบบบริหารคดีและสำนักงานสำหรับสำนักงานกฎหมายไทย มีเว็บแอป พอร์ทัลลูกความ และแอปมือถือ พัฒนาคนเดียวช่วง มิ.ย.–พ.ย. 2026</span></p>
               <dl class="specs">
                 <div><dt><span class="en">Thai rules</span><span class="th">กฎเกณฑ์ไทย</span></dt><dd><span class="en">Court deadlines that skip Thai public holidays; court fees from the Civil Procedure Code table</span><span class="th">คำนวณวันครบกำหนดศาลโดยข้ามวันหยุดราชการ และคิดค่าธรรมเนียมศาลตามตารางในกฎหมาย</span></dd></div>
@@ -459,6 +510,7 @@
 
             <section class="station" id="golfmigo" hidden>
               <span class="status"><span class="en">Beta · iOS + Android</span><span class="th">เบตา · iOS + Android</span></span>
+              <span class="product-label"><span class="en">A PHOSIQ product</span><span class="th">ผลิตภัณฑ์ของโฟซิค</span></span>
               <p><span class="en">A golf launch monitor that uses one phone to measure ball speed and launch angle from a swing video. In TestFlight and Google Play testing.</span><span class="th">แอปวัดความเร็วและมุมออกตัวของลูกกอล์ฟจากวิดีโอวงสวิงบนมือถือเครื่องเดียว กำลังทดสอบบน TestFlight และ Google Play</span></p>
               <dl class="specs">
                 <div><dt><span class="en">Vision</span><span class="th">ประมวลผลภาพ</span></dt><dd><span class="en">Shared C++17 core for 240 fps ball detection, rolling-shutter correction and ball-flight physics.</span><span class="th">แกน C++17 ที่ใช้ร่วมกันสองแพลตฟอร์ม จับลูกจากวิดีโอ 240 fps แก้ภาพเพี้ยนจาก rolling shutter และคำนวณวิถีลูก</span></dd></div>
@@ -1070,9 +1122,18 @@
         if (!shown) openHashStation(hashStation());
       }
 
-      import('/world/world.js?v=f1bc9f1480bf').then(({ createWorld }) => {
+      // Canvas lettering needs the font faces before the board textures are painted.
+      const boardFonts = Promise.allSettled([
+        document.fonts.load('600 16px Inter'),
+        document.fonts.load('800 16px Inter'),
+        document.fonts.load('600 16px "Noto Sans Thai"', 'โฟซิค'),
+        document.fonts.load('800 16px "Noto Sans Thai"', 'โฟซิค'),
+      ]);
+      const icon = strip.querySelector('img');
+      const boardIcon = icon.decode().then(() => icon, () => null);
+      Promise.all([import('/world/world.js?v=945fd28598c7'), boardFonts, boardIcon]).then(([{ createWorld }, , brandIcon]) => {
         world = createWorld(board, {
-          theme: root.dataset.board,
+          theme: root.dataset.board, brandIcon,
           mast: document.querySelector('.mast'), header: strip, caption, stationPanel: panel, tourControl,
           onInspect: showStation, onDepart: hideStation, onUnavailable: showFallback, onPhase: setPhase,
           onManualInput: pauseTour, onOverviewChange: overview => root.toggleAttribute('data-following', !overview),
