@@ -487,6 +487,7 @@
             <section class="station" id="start" hidden>
               <h3 lang="en">PHOSIQ</h3>
               <p class="studio-line"><span class="en">One-Person Software Studio — I'm Pongpanot, the engineer behind every product.</span><span class="th">ผมชื่อ Pongpanot ผู้ก่อตั้งโฟซิค และเป็นวิศวกรคนเดียวที่พัฒนาทุกผลิตภัณฑ์ของสตูดิโอ</span></p>
+              <p><span class="en">Every product here is built and run by one engineer.</span><span class="th">ทุกผลิตภัณฑ์ที่นี่พัฒนาและดูแลโดยวิศวกรคนเดียว</span></p>
               <p class="pitch"><span class="en">Whole products, one engineer:<br>API, database, web, iOS and Android.</span><span class="th">ผมพัฒนาโปรดักต์ครบวงจรด้วยตัวคนเดียว<br>ตั้งแต่ API ฐานข้อมูล เว็บไซต์ ไปจนถึง iOS และ Android</span></p>
               <p class="proof"><span class="en">4+ years · 70+ GitHub repositories since 2020 · live SaaS at samnuan.com · iOS + Android app in store testing · Bangkok, UTC+7</span><span class="th">ประสบการณ์ 4+ ปี · มี repo บน GitHub กว่า 70 รายการตั้งแต่ปี 2020 · SaaS ใช้งานจริงที่ samnuan.com · แอป iOS และ Android อยู่ระหว่างทดสอบบนสโตร์ · กรุงเทพฯ UTC+7</span></p>
               <div class="start-actions">
@@ -1130,7 +1131,7 @@
       ]);
       const icon = strip.querySelector('img');
       const boardIcon = icon.decode().then(() => icon, () => null);
-      Promise.all([import('/world/world.js?v=2533961fe4a3'), boardFonts, boardIcon]).then(([{ createWorld }, , brandIcon]) => {
+      Promise.all([import('/world/world.js?v=945fd28598c7'), boardFonts, boardIcon]).then(([{ createWorld }, , brandIcon]) => {
         world = createWorld(board, {
           theme: root.dataset.board, brandIcon,
           mast: document.querySelector('.mast'), header: strip, caption, stationPanel: panel, tourControl,
